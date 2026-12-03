@@ -67,7 +67,7 @@ export interface TelegramResetChallenge {
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   private http = inject(HttpClient);
- 
+
   // catalogue
   categories(): Observable<Category[]> {
     return this.http.get<Category[]>(`${API_URL}/categories/`);
@@ -217,7 +217,8 @@ export class ApiService {
   }
 
   setCartQuantity(productId: number, quantity: number, size = ''): Observable<Cart> {
-    return this.http.post<Cart>(`${API_URL}/cart/`, { product_id: productId, quantity, size });
+    const body = size ? { product_id: productId, quantity, size } : { product_id: productId, quantity };
+    return this.http.post<Cart>(`${API_URL}/cart/`, body);
   }
 
   checkout(addressId: number, method: string, promoCode = '', card?: CardInput, installmentMonths?: number,
@@ -322,5 +323,5 @@ export class ApiService {
   }
 }
 
-  
+
 

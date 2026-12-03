@@ -29,7 +29,7 @@ export class CartService {
   /** All sizes together when size is not given. */
   quantityOf(productId: number, size?: string): number {
     return (this.cart()?.items ?? [])
-      .filter(i => i.product.id === productId && (size === undefined || i.size === size))
+      .filter(i => i.product.id === productId && (size === undefined || (i.size ?? '') === size))
       .reduce((sum, i) => sum + i.quantity, 0);
   }
 

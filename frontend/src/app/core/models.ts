@@ -97,7 +97,7 @@ export interface Address {
 export interface CartItem {
   id: number;
   product: Product;
-  size: string;
+  size?: string;
   quantity: number;
   line_total: string;
 }
