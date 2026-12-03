@@ -82,12 +82,24 @@ import { ProductCardComponent } from '../shared/product-card.component';
                 }
               </div>
 
+              @if (p.stock_quantity > 0 && p.sizes?.length) {
+                <div class="sizes" role="radiogroup" [attr.aria-label]="sizeCopy().label">
+                  <span class="sizes-title">{{ sizeCopy().label }}@if (p.sku.startsWith('SH-')) { (EU)}</span>
+                  <div class="size-list">
+                    @for (s of p.sizes; track s) {
+                      <button type="button" role="radio" class="size" [class.on]="size() === s" [attr.aria-checked]="size() === s"
+                              (click)="size.set(s); cartError.set('')">{{ s }}</button>
+                    }
+                  </div>
+                </div>
+              }
+
               @if (p.stock_quantity > 0) {
                 <div class="buy-row">
                   <div class="stepper">
                     <button type="button" (click)="qty.set(qty() - 1)" [disabled]="qty() <= 1" aria-label="−">−</button>
                     <span>{{ qty() }}</span>
-                    <button type="button" (click)="qty.set(qty() + 1)" [disabled]="qty() >= p.stock_quantity" aria-label="+">+</button>
+                    <button type="button" (click)="qty.set(qty() + 1)" [disabled]="qty() >= p.stock_quantity - cart.quantityOf(p.id)" aria-label="+">+</button>
                   </div>
                   <button class="btn btn-sun grow" type="button" (click)="addToCart(p)" [disabled]="busy()">
                     {{ auth.isLoggedIn() ? i.t('product.add') : i.t('product.loginToBuy') }}
@@ -289,7 +301,7 @@ import { ProductCardComponent } from '../shared/product-card.component';
 
     h1 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin: .6rem 0 .4rem; }
     .chip { text-decoration: none; }
-    .desc { margin-top: 1rem; font-size: 1.08rem; }
+    .desc { margin-top: 1rem; font-size: 1.08rem; white-space: pre-line; }
     .small { font-size: .88rem; }
     .buy { margin-top: 1.2rem; }
     .price-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
@@ -300,6 +312,15 @@ import { ProductCardComponent } from '../shared/product-card.component';
     .stock.out { background: #fbe9ec; color: var(--berry); }
     .buy-row { display: flex; gap: .8rem; }
     .grow { flex: 1; }
+    .sizes { margin: .2rem 0 1rem; }
+    .sizes-title { display: block; font-weight: 700; margin-bottom: .45rem; }
+    .size-list { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .size {
+      min-width: 48px; padding: .5rem .7rem; border-radius: 12px; cursor: pointer; font: inherit; font-weight: 700;
+      background: var(--surface, #fff); color: inherit; border: 2px solid var(--line, #d9dde3);
+    }
+    .size:hover { border-color: var(--ink, #222); }
+    .size.on { background: var(--ink, #222); color: var(--surface, #fff); border-color: var(--ink, #222); }
     .stepper { display: flex; align-items: center; background: var(--sky); border-radius: 999px; }
     .stepper button {
       width: 44px; height: 44px; border: 0; background: transparent; font-size: 1.3rem; cursor: pointer; color: var(--ink);
@@ -381,6 +402,12 @@ export class ProductComponent {
   readonly product = signal<ProductDetail | null>(null);
   /** "You may also like" under the product */
   readonly similar = signal<Product[]>([]);
+  readonly size = signal('');                     // chosen size (clothes and shoes)
+  readonly sizeCopy = computed(() => ({
+    en: { label: 'Size', pick: 'Choose a size', added: 'size' },
+    ru: { label: 'Размер', pick: 'Выберите размер', added: 'размер' },
+    kk: { label: 'Өлшемі', pick: 'Өлшемді таңдаңыз', added: 'өлшемі' },
+  }[this.i.lang()]));
   readonly similarCopy = computed(() => ({
     en: { title: 'Similar products', prev: 'Previous', next: 'Next' },
     ru: { title: 'Похожие товары', prev: 'Назад', next: 'Дальше' },
@@ -470,7 +497,7 @@ export class ProductComponent {
         if (this.context() !== context) return;
         this.product.set(p);
         this.recent.add(p.id);
-        if (resetQuantity) { this.qty.set(1); this.photo.set(null); }
+        if (resetQuantity) { this.qty.set(1); this.photo.set(null); this.size.set(''); }
         const purchases = p.review_eligibility?.purchases ?? [];
         const preferred = this.selectedPurchase() ?? this.requestedPurchase();
         this.selectedPurchase.set(purchases.find(purchase => purchase.order_item_id === preferred)?.order_item_id
@@ -493,13 +520,19 @@ export class ProductComponent {
       this.router.navigate(['/login'], { queryParams: { returnUrl: this.router.url } });
       return;
     }
+    const size = p.sizes?.length ? this.size() : '';
+    if (p.sizes?.length && !size) {
+      this.cartError.set(this.sizeCopy().pick);
+      return;
+    }
     this.busy.set(true);
     this.cartError.set('');
-    this.cart.add(p.id, this.qty()).subscribe({
+    this.cart.add(p.id, this.qty(), size).subscribe({
       next: () => {
         this.busy.set(false);
         const lang = this.i.lang();
-        this.toast.show(`${this.i.pick(p)} × ${this.qty()} — ${lang === 'ru' ? 'в корзине' : lang === 'kk' ? 'себетте' : 'added to cart'}`,
+        const sizeText = size ? ` (${this.sizeCopy().added} ${size})` : '';
+        this.toast.show(`${this.i.pick(p)}${sizeText} × ${this.qty()} — ${lang === 'ru' ? 'в корзине' : lang === 'kk' ? 'себетте' : 'added to cart'}`,
           'ok', { label: lang === 'ru' ? 'В корзину' : lang === 'kk' ? 'Себетке' : 'Open cart', url: '/cart' });
       },
       error: e => { this.busy.set(false); this.cartError.set(e.error?.detail ?? this.i.t('common.error')); },

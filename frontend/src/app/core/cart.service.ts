@@ -26,15 +26,18 @@ export class CartService {
     return this.api.cart().pipe(tap(c => this.cart.set(c)));
   }
 
-  quantityOf(productId: number): number {
-    return this.cart()?.items.find(i => i.product.id === productId)?.quantity ?? 0;
+  /** All sizes together when size is not given. */
+  quantityOf(productId: number, size?: string): number {
+    return (this.cart()?.items ?? [])
+      .filter(i => i.product.id === productId && (size === undefined || i.size === size))
+      .reduce((sum, i) => sum + i.quantity, 0);
   }
 
-  setQuantity(productId: number, quantity: number): Observable<Cart> {
-    return this.api.setCartQuantity(productId, quantity).pipe(tap(c => this.cart.set(c)));
+  setQuantity(productId: number, quantity: number, size = ''): Observable<Cart> {
+    return this.api.setCartQuantity(productId, quantity, size).pipe(tap(c => this.cart.set(c)));
   }
 
-  add(productId: number, quantity = 1): Observable<Cart> {
-    return this.setQuantity(productId, this.quantityOf(productId) + quantity);
+  add(productId: number, quantity = 1, size = ''): Observable<Cart> {
+    return this.setQuantity(productId, this.quantityOf(productId, size) + quantity, size);
   }
 }

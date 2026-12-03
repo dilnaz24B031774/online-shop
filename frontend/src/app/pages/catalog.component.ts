@@ -109,6 +109,16 @@ import { ProductCardComponent } from '../shared/product-card.component';
             <p>{{ i.t('catalog.empty') }}</p>
             <a routerLink="/catalog" class="btn btn-primary">{{ i.t('catalog.all') }}</a>
           </div>
+        } @else if (groups()) {
+          <!-- clothes and shoes: women's first, then men's -->
+          @for (g of groups()!; track g.key) {
+            @if (g.items.length) {
+              <h2 class="group-title">{{ g.title }} <span class="muted">{{ g.items.length }}</span></h2>
+              <div class="grid">
+                @for (p of g.items; track p.id) { <app-product-card [product]="p" /> }
+              </div>
+            }
+          }
         } @else {
           <div class="grid">
             @for (p of products(); track p.id) { <app-product-card [product]="p" /> }
@@ -118,6 +128,8 @@ import { ProductCardComponent } from '../shared/product-card.component';
     </div>
   `,
   styles: [`
+    .group-title { font-size: 1.25rem; margin: 1.6rem 0 .8rem; display: flex; gap: .5rem; align-items: baseline; }
+    .group-title:first-of-type { margin-top: .4rem; }
     .layout { display: grid; grid-template-columns: 240px 1fr; gap: 2rem; align-items: start; }
     .side { position: sticky; top: 180px; max-height: calc(100vh - 200px); overflow-y: auto; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1.2rem; }
     .side h2 { font-size: 1.2rem; }
@@ -188,6 +200,20 @@ export class CatalogComponent implements OnInit {
 
   readonly categories = signal<Category[]>([]);
   readonly products = signal<Product[]>([]);
+  /** Inside one category with clothes or shoes the list is split: women's, men's, then the rest. */
+  readonly groups = computed(() => {
+    const list = this.products();
+    if (!this.category() || !list.some(p => p.gender)) return null;
+    const titles = {
+      en: { women: 'Women', men: 'Men', other: 'Other' },
+      ru: { women: 'Женское', men: 'Мужское', other: 'Другое' },
+      kk: { women: 'Әйелдерге', men: 'Ерлерге', other: 'Басқа' },
+    }[this.i.lang()];
+    return (['women', 'men', 'other'] as const).map(key => ({
+      key, title: titles[key],
+      items: list.filter(p => (p.gender || 'other') === key),
+    }));
+  });
   readonly loading = signal(true);
   readonly error = signal(false);
   readonly String = String;

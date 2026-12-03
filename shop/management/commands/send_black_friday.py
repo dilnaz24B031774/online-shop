@@ -2,7 +2,7 @@
 Sends the Black Friday notification to every active customer:
     python manage.py send_black_friday
 Your own message to everyone:
-    python manage.py send_black_friday --en "Text" --ru "Текст" --kk "Мәтін" --link /catalog
+    python manage.py send_black_friday --en "Text" --ru "Text in Russian" --kk "Text in Kazakh" --link /catalog
 """
 from django.core.management.base import BaseCommand
 

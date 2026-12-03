@@ -115,10 +115,13 @@ def place_order(user, address: Address, method: str, promo_code: str = "", card:
         .filter(id__in=product_ids).order_by("pk")
     }
 
-    # 2. Check stock for every product
+    # 2. Check stock for every product (all sizes of one product share the same stock)
+    wanted = {}
     for item in cart:
-        product = products[item.product_id]
-        if not product.is_active or not product.category.is_active or product.stock_quantity < item.quantity:
+        wanted[item.product_id] = wanted.get(item.product_id, 0) + item.quantity
+    for product_id, quantity in wanted.items():
+        product = products[product_id]
+        if not product.is_active or not product.category.is_active or product.stock_quantity < quantity:
             raise OutOfStockError(f"Not enough stock for {product.name_en}.")
 
     # 3. Totals and promo code (the promo row is locked: two orders cannot take its last "use")
@@ -155,7 +158,7 @@ def place_order(user, address: Address, method: str, promo_code: str = "", card:
     now = timezone.now()
     for item in cart:
         product = products[item.product_id]
-        OrderItem.objects.create(order=order, product=product,
+        OrderItem.objects.create(order=order, product=product, size=item.size,
                                  quantity=item.quantity, unit_price=product.price)
         if not declined:                     # a declined payment does not take goods from the stock
             Product.objects.filter(id=product.id).update(
@@ -580,7 +583,7 @@ def product_ratings():
     ).filter(review_count__gt=0).order_by("-avg_rating")
 
 
-# MANAGER REPORTS for a period (staff panel -> Отчёты). Cancelled orders are not counted.
+# MANAGER REPORTS for a period (staff panel -> Reports). Cancelled orders are not counted.
 # Test orders (seed_shop) are left out unless demo=True.
 def _orders(since=None, demo=False):
     orders = Order.objects.all() if demo else Order.objects.filter(is_demo=False)

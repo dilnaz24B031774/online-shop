@@ -9,7 +9,7 @@ from django.utils.html import format_html
 
 from .models import (
     Address, CartItem, Category, City, Complaint, Favorite, Notification, Order, OrderItem, Payment, Product,
-    ProductImage, PromoCode, PromoRedemption, Refund, Review, ReviewPhoto, SavedCard, StockSubscription, User,
+    ProductImage, ProductSize, PromoCode, PromoRedemption, Refund, Review, ReviewPhoto, SavedCard, StockSubscription, User,
 )
 from .roles import MANAGER_GROUP, ROLE_CHOICES, sync_role_access
 
@@ -175,11 +175,19 @@ class ProductImageInline(admin.TabularInline):
     verbose_name_plural = "Галерея фото"
 
 
+class ProductSizeInline(admin.TabularInline):
+    model = ProductSize
+    extra = 1
+    fields = ("position", "label")
+    verbose_name = "Размер"
+    verbose_name_plural = "Размеры"
+
+
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    inlines = [ProductImageInline]
-    list_display = ("sku", "name_en", "brand", "category", "price", "stock_quantity", "is_active")
-    list_filter = ("category", "is_active", "brand")
+    inlines = [ProductSizeInline, ProductImageInline]
+    list_display = ("sku", "name_en", "brand", "category", "gender", "price", "stock_quantity", "is_active")
+    list_filter = ("category", "gender", "is_active", "brand")
     search_fields = ("sku", "name_en", "name_ru", "name_kk", "brand")
     list_editable = ("price", "stock_quantity", "is_active")
     list_select_related = ("category",)
@@ -199,7 +207,7 @@ class OrderItemInline(admin.TabularInline):
     model = OrderItem
     extra = 0
     can_delete = False
-    fields = ("product", "quantity", "unit_price", "line_total")
+    fields = ("product", "size", "quantity", "unit_price", "line_total")
     readonly_fields = fields
 
     def has_add_permission(self, request, obj=None):

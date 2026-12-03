@@ -117,6 +117,10 @@ export class ProductCardComponent {
   private toast = inject(ToastService);
 
   add() {
+    if (this.product().sizes?.length) {          // clothes and shoes: the size is chosen on the product page
+      this.router.navigate(['/product', this.product().id]);
+      return;
+    }
     if (!this.auth.isLoggedIn()) {
       this.router.navigate(['/login'], { queryParams: { returnUrl: this.router.url } });
       return;

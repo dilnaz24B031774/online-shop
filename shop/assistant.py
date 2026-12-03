@@ -3,8 +3,7 @@ Simple shop assistant (rule-based, works offline, no external AI).
 
 It understands the message by keywords in English, Russian and Kazakh:
   - questions about delivery, payment, refunds, contacts, the customer's order
-  - product requests: category words + price limits ("headphones under 100",
-    "кроссовки до 120", "сыйлық 50 дейін")
+  - product requests: category words + price limits ("headphones under 100")
 and answers with text + matching products from the database.
 """
 import re
@@ -146,7 +145,7 @@ def _has(text, words):
 
 
 def _price_limits(text):
-    """Finds "under 100" / "до 100" / "100 дейін" / "from 50"."""
+    """Finds a price limit such as "under 100" or "from 50" (also in Russian and Kazakh)."""
     max_price = min_price = None
     for m in re.finditer(r"(\d+(?:[.,]\d+)?)\s*(?:\$|usd|долл|тенге|тг)?", text):
         value = Decimal(m.group(1).replace(",", "."))
@@ -157,7 +156,7 @@ def _price_limits(text):
         elif _has(before, MIN_WORDS) or _has(after, ["бастап", "and more", "и дороже"]):
             min_price = value
         elif max_price is None and min_price is None and len(m.group(1)) >= 2:
-            max_price = value          # "наушники 100$" -> treat as a budget
+            max_price = value          # "headphones 100$" -> treat as a budget
     return min_price, max_price
 
 

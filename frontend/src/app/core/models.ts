@@ -26,6 +26,8 @@ export interface Product {
   category: Category;
   avg_rating: number | null;
   review_count: number;
+  gender?: '' | 'women' | 'men';
+  sizes?: string[];          // clothes and shoes; empty for other products
   created_at?: string;
 }
 
@@ -95,6 +97,7 @@ export interface Address {
 export interface CartItem {
   id: number;
   product: Product;
+  size: string;
   quantity: number;
   line_total: string;
 }
@@ -108,6 +111,7 @@ export interface Cart {
 export interface OrderItem {
   id: number;
   product: Product;
+  size?: string;
   quantity: number;
   unit_price: string;
   line_total: string;

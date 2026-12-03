@@ -23,7 +23,7 @@ class ContainsDigitValidator:
 
 
 class ContainsUppercaseValidator:
-    """The password must contain at least one capital letter (A-Z, А-Я)."""
+    """The password must contain at least one capital letter (Latin or Cyrillic)."""
 
     def validate(self, password, user=None):
         if not any(ch.isupper() for ch in password):

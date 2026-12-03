@@ -75,6 +75,147 @@ NEW_PRODUCTS = [
     ('PH-STICK', 'Phone accessories', 'Selfie Stick Monopod', 'Селфи-палка', 'Селфи-таяқ', '12.99', 60, 'SnapTech', ['https://cdn.dummyjson.com/product-images/mobile-accessories/selfie-stick-monopod/1.webp'], 'The Selfie Stick Monopod is a extendable and foldable device for capturing the perfect selfie or group photo. Compatible with smartphones and cameras.', 'Раздвижная и складная палка для селфи и групповых фото.', 'Селфи мен топтық фотоға арналған ұзарып, жиналатын таяқ.'),
 ]
 
+# books: real editions, covers from Open Library (https://openlibrary.org, Covers API)
+OL = "https://covers.openlibrary.org/b/id/{}-L.jpg"
+
+
+def _book(annotation, author, publisher, year, pages, isbn, labels):
+    a, p, y, pg, lang, cover, lang_value, cover_value = labels
+    lines = [annotation, "", f"{a}: {author}", f"{p}: {publisher}"]
+    if year:
+        lines.append(f"{y}: {year}")
+    lines += [f"{pg}: {pages}", f"{lang}: {lang_value}", f"{cover}: {cover_value}", f"ISBN: {isbn}"]
+    return "\n".join(lines)
+
+
+EN = ("Author", "Publisher", "Year", "Pages", "Language", "Cover", "English", "paperback")
+RU = ("Автор", "Издательство", "Год издания", "Страниц", "Язык", "Обложка", "английский", "мягкая")
+KK = ("Авторы", "Баспа", "Шыққан жылы", "Беттер саны", "Тілі", "Мұқабасы", "ағылшын", "жұмсақ")
+
+BOOKS = [
+    # sku, EN, RU, KK, price, stock, author, cover id, publisher, year, pages, isbn, (annotation EN, RU, KK)
+    ("BK-1984", "1984", "1984", "1984", "11.99", 25, "George Orwell", 295483,
+     "Signet Classics", "", 328, "978-0-451-52493-5",
+     ("Winston Smith works at the Ministry of Truth, rewriting history for the Party. In a state where "
+      "Big Brother watches every step and even thoughts can be a crime, he dares to keep a diary and to fall "
+      "in love. Orwell's 1949 novel gave the world the words \"Big Brother\" and \"thoughtcrime\" and remains "
+      "one of the most important books about freedom and power.",
+      "Уинстон Смит работает в Министерстве правды и переписывает историю по заказу Партии. В государстве, "
+      "где Старший Брат следит за каждым шагом, а преступлением может стать даже мысль, он решается вести "
+      "дневник и полюбить. Роман Оруэлла 1949 года подарил миру слова «Большой Брат» и «мыслепреступление» "
+      "и остаётся одной из главных книг о свободе и власти.",
+      "Уинстон Смит Ақиқат министрлігінде жұмыс істеп, Партияның тапсырысымен тарихты қайта жазады. "
+      "Үлкен Аға әр қадамды бақылайтын, тіпті ой да қылмыс саналатын мемлекетте ол күнделік жүргізуге және "
+      "сүюге батылы барады. Оруэллдің 1949 жылғы романы әлемге «Үлкен Аға» ұғымын сыйлады және бостандық пен "
+      "билік туралы ең маңызды кітаптардың бірі болып қала береді.")),
+    ("BK-ALCHM", "The Alchemist", "Алхимик", "Алхимик", "14.99", 30, "Paulo Coelho", 8314135,
+     "HarperOne (25th anniversary edition)", 2014, 208, "978-0-06-231500-7",
+     ("Santiago, a young shepherd from Andalusia, dreams of a treasure hidden near the Egyptian pyramids and "
+      "sets off to find it. On the way he meets a king, a crystal merchant and an alchemist, and learns to "
+      "listen to his heart and to read the signs of the world. A short parable about following your dream, "
+      "translated into more than 80 languages. This edition has a new foreword by the author.",
+      "Сантьяго, юный пастух из Андалусии, видит во сне сокровище у египетских пирамид и отправляется "
+      "на его поиски. В пути он встречает царя, торговца хрусталём и алхимика, учится слушать своё сердце "
+      "и читать знаки мира. Короткая притча о том, как следовать за мечтой, переведена более чем на 80 "
+      "языков. В этом издании — новое предисловие автора.",
+      "Андалусиялық жас бақташы Сантьяго түсінде Мысыр пирамидаларының жанындағы қазынаны көріп, оны "
+      "іздеуге аттанады. Жолда патшаны, хрусталь саудагерін және алхимикті кездестіріп, жүрегін тыңдауды "
+      "және әлемнің белгілерін оқуды үйренеді. Арманға ілесу туралы қысқа астарлы әңгіме 80-нен астам тілге "
+      "аударылған. Бұл басылымда автордың жаңа алғысөзі бар.")),
+    ("BK-PRINC", "The Little Prince", "Маленький принц", "Кішкентай ханзада", "9.99", 40,
+     "Antoine de Saint-Exupéry", 115508, "Harcourt (translated by Richard Howard)", 2000, 96, "978-0-15-601219-5",
+     ("A pilot crashes in the Sahara and meets a little prince who has come from a tiny planet with three "
+      "volcanoes and one proud rose. The prince tells about his journey from planet to planet and about the "
+      "fox who taught him that \"what is essential is invisible to the eye\". A tale for children and adults "
+      "with the author's own watercolour illustrations.",
+      "Лётчик терпит крушение в Сахаре и встречает маленького принца, прилетевшего с крошечной планеты "
+      "с тремя вулканами и одной гордой розой. Принц рассказывает о своём путешествии с планеты на планету "
+      "и о Лисе, который научил его: «самого главного глазами не увидишь». Сказка для детей и взрослых "
+      "с акварельными иллюстрациями автора.",
+      "Ұшқыш Сахара шөлінде апатқа ұшырап, үш жанартауы мен бір тәкаппар раушаны бар кішкентай "
+      "планетадан келген ханзаданы кездестіреді. Ханзада планетадан планетаға саяхаты туралы және оған "
+      "«ең бастысын көзбен көре алмайсың» деп үйреткен Түлкі туралы айтып береді. Автордың акварель "
+      "суреттері бар балалар мен ересектерге арналған ертегі.")),
+    ("BK-MOCKB", "To Kill a Mockingbird", "Убить пересмешника", "Бұлбұлды өлтіру", "12.99", 20, "Harper Lee",
+     6392276, "Grand Central Publishing", "", 288, "978-0-446-31078-9",
+     ("A small Alabama town in the 1930s seen through the eyes of eight-year-old Scout Finch. Her father, "
+      "lawyer Atticus Finch, defends a Black man falsely accused of a crime, and the whole town turns against "
+      "the family. A novel about justice, courage and growing up; winner of the Pulitzer Prize (1961).",
+      "Маленький городок в Алабаме 1930-х годов глазами восьмилетней Глазастик Финч. Её отец, адвокат "
+      "Аттикус Финч, защищает чернокожего, ложно обвинённого в преступлении, и весь город ополчается "
+      "против семьи. Роман о справедливости, смелости и взрослении; лауреат Пулитцеровской премии (1961).",
+      "1930 жылдардағы Алабамадағы шағын қала сегіз жасар Скаут Финчтің көзімен. Оның әкесі, адвокат "
+      "Аттикус Финч, қылмысқа жалған айыпталған қара нәсілді адамды қорғайды, ал бүкіл қала отбасына қарсы "
+      "шығады. Әділдік, батылдық және есею туралы роман; Пулитцер сыйлығының иегері (1961).")),
+    ("BK-CRIME", "Crime and Punishment", "Преступление и наказание", "Қылмыс пен жаза", "16.99", 18,
+     "Fyodor Dostoyevsky", 14831464, "Penguin Classics (translated by Oliver Ready)", 2014, 752,
+     "978-0-14-119280-2",
+     ("Rodion Raskolnikov, a poor former student in St Petersburg, decides that an extraordinary person has "
+      "the right to step over the law, and kills an old pawnbroker. What follows is a duel with his own "
+      "conscience and with the investigator Porfiry Petrovich. Dostoyevsky's novel (1866) in the acclaimed "
+      "modern translation by Oliver Ready.",
+      "Родион Раскольников, бедный бывший студент из Петербурга, решает, что необыкновенный человек имеет "
+      "право переступить закон, и убивает старуху-процентщицу. Дальше — поединок с собственной совестью "
+      "и со следователем Порфирием Петровичем. Роман Достоевского (1866) в известном современном переводе "
+      "Оливера Реди на английский язык.",
+      "Петербургтің кедей бұрынғы студенті Родион Раскольников ерекше адамның заңды аттап өтуге құқығы "
+      "бар деп шешіп, кемпір өсімқорды өлтіреді. Одан кейін өз ар-ожданымен және тергеуші Порфирий "
+      "Петровичпен жекпе-жек басталады. Достоевскийдің романы (1866) Оливер Ридидің танымал заманауи "
+      "ағылшын тіліндегі аудармасында.")),
+]
+
+NEW_PRODUCTS += [
+    (sku, "Books", en, ru, kk, price, stock, author, [OL.format(cover)],
+     _book(text[0], author, publisher, year, pages, isbn, EN),
+     _book(text[1], author, publisher, year, pages, isbn, RU),
+     _book(text[2], author, publisher, year, pages, isbn, KK))
+    for sku, en, ru, kk, price, stock, author, cover, publisher, year, pages, isbn, text in BOOKS
+]
+
+# stationery: own pictures inside the website (frontend/public/catalog)
+NEW_PRODUCTS += [
+    ("ST-HIGHL", "Stationery", "Highlighter Set (6 colours)", "Набор текстовыделителей (6 цветов)",
+     "Мәтін бөлгіштер жиынтығы (6 түс)", "4.50", 120, "", ["/catalog/st-highl.jpg"],
+     "Six bright highlighters: yellow, orange, pink, green, blue and purple. Chisel tip for thin and wide lines, "
+     "water-based ink that does not show through ordinary paper.",
+     "Шесть ярких маркеров: жёлтый, оранжевый, розовый, зелёный, синий и фиолетовый. Скошенный наконечник "
+     "для тонких и широких линий, чернила на водной основе не просвечивают через обычную бумагу.",
+     "Алты жарқын маркер: сары, қызғылт сары, қызғылт, жасыл, көк және күлгін. Жіңішке және жалпақ сызықтарға "
+     "арналған қиғаш ұшы, су негізіндегі сия қарапайым қағаздан өтпейді."),
+    ("ST-STICK", "Stationery", "Sticky Notes 76×76 mm (3 pads)", "Стикеры 76×76 мм (3 блока)",
+     "Жапсырма қағаздар 76×76 мм (3 блок)", "3.20", 150, "", ["/catalog/st-sticky.jpg"],
+     "Three pads of 100 sheets in yellow, pink and blue. The sheets stick to paper, monitors and walls "
+     "and come off without marks.",
+     "Три блока по 100 листов: жёлтый, розовый и голубой. Листочки клеятся к бумаге, монитору и стене "
+     "и снимаются без следов.",
+     "Әрқайсысы 100 парақтан тұратын үш блок: сары, қызғылт және көгілдір. Парақтар қағазға, мониторға және "
+     "қабырғаға жабысады, ешқандай із қалдырмай алынады."),
+    ("ST-PLANR", "Stationery", "Planner A5 2027", "Ежедневник A5 на 2027 год", "2027 жылға арналған A5 күнделік",
+     "8.90", 60, "", ["/catalog/st-planner.jpg"],
+     "Dated planner for 2027: one day per page, monthly overviews and a page for notes. Hard cover, "
+     "ribbon bookmark and an elastic band.",
+     "Датированный ежедневник на 2027 год: один день на странице, обзор каждого месяца и страницы для "
+     "заметок. Твёрдая обложка, ляссе и резинка.",
+     "2027 жылға арналған күні көрсетілген күнделік: бір бетте бір күн, әр айға шолу және жазбаларға арналған "
+     "беттер. Қатты мұқаба, бетбелгі таспа және резеңке."),
+    ("ST-PCASE", "Stationery", "Zip Pencil Case", "Пенал на молнии", "Сырғыма ілгекті пенал", "6.40", 70, "",
+     ["/catalog/st-pencase.jpg"],
+     "Roomy soft pencil case with one zip compartment: holds about 30 pens and pencils, a ruler up to "
+     "20 cm and an eraser. Water-repellent fabric.",
+     "Вместительный мягкий пенал с одним отделением на молнии: помещается около 30 ручек и карандашей, "
+     "линейка до 20 см и ластик. Водоотталкивающая ткань.",
+     "Бір бөлімі бар сыйымды жұмсақ пенал: шамамен 30 қалам мен қарындаш, 20 см-ге дейінгі сызғыш және "
+     "өшіргіш сыяды. Су өткізбейтін мата."),
+    ("ST-COLOR", "Stationery", "Coloured Pencils (12)", "Цветные карандаши (12)", "Түрлі түсті қарындаштар (12)",
+     "5.60", 90, "", ["/catalog/st-pencil.jpg"],
+     "Twelve coloured pencils with soft, bright leads and an eraser on the end. Already sharpened, "
+     "for drawing at school and at home.",
+     "Двенадцать цветных карандашей с мягким ярким грифелем и ластиком на конце. Уже заточены, "
+     "для рисования в школе и дома.",
+     "Ұшында өшіргіші бар, жұмсақ әрі жарқын графитті он екі түрлі түсті қарындаш. Ұшталған күйде, "
+     "мектепте және үйде сурет салуға арналған."),
+]
+
 # more photos for products that are already in the shop (first photo = main photo)
 GALLERIES = {
     'EL-IPH13P': ['https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/1.webp', 'https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/2.webp', 'https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/3.webp'],

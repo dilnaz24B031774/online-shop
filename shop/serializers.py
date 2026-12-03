@@ -28,6 +28,7 @@ class ProductSerializer(serializers.ModelSerializer):
     category = CategorySerializer(read_only=True)
     avg_rating = serializers.FloatField(read_only=True, required=False)
     review_count = serializers.IntegerField(read_only=True, required=False)
+    sizes = serializers.SlugRelatedField(many=True, read_only=True, slug_field="label")
 
     class Meta:
         model = Product
@@ -35,7 +36,7 @@ class ProductSerializer(serializers.ModelSerializer):
             "id", "sku", "name_en", "name_ru", "name_kk",
             "description_en", "description_ru", "description_kk",
             "price", "stock_quantity", "brand", "image_url", "category", "avg_rating", "review_count",
-            "created_at",
+            "gender", "sizes", "created_at",
         ]
 
 
@@ -209,7 +210,7 @@ class CartItemSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = CartItem
-        fields = ["id", "product", "quantity", "line_total"]
+        fields = ["id", "product", "size", "quantity", "line_total"]
 
 
 class OrderItemSerializer(serializers.ModelSerializer):
@@ -229,7 +230,7 @@ class OrderItemSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = OrderItem
-        fields = ["id", "product", "quantity", "unit_price", "line_total", "refunded_quantity",
+        fields = ["id", "product", "size", "quantity", "unit_price", "line_total", "refunded_quantity",
                   "can_review", "review_id"]
 
 

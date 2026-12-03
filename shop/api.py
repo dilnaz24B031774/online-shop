@@ -29,6 +29,7 @@ from .serializers import (
 
 def _products():
     return (Product.objects.filter(is_active=True, category__is_active=True).select_related("category")
+            .prefetch_related("sizes")
             .annotate(avg_rating=Avg("reviews__rating"), review_count=Count("reviews", distinct=True)))
 
 
@@ -340,7 +341,8 @@ def remove_favorite(request, product_id):
 
 # ---------------------------------------------------------------- cart & orders
 def _cart_response(user):
-    items = CartItem.objects.filter(user=user).select_related("product__category").order_by("id")
+    items = (CartItem.objects.filter(user=user).select_related("product__category")
+             .prefetch_related("product__sizes").order_by("id"))
     total = sum((i.line_total for i in items), 0)
     return Response({"items": CartItemSerializer(items, many=True).data,
                      "total": f"{total:.2f}", "count": sum(i.quantity for i in items)})
@@ -349,7 +351,10 @@ def _cart_response(user):
 @api_view(["GET", "POST"])
 @permission_classes([IsAuthenticated])
 def cart(request):
-    """POST {product_id, quantity}: sets the quantity (0 removes the product)."""
+    """POST {product_id, quantity, size}: sets the quantity (0 removes the line).
+
+    Clothes and shoes need a size from the product's list; other products have no size.
+    """
     if request.method == "POST":
         quantity = request.data.get("quantity", 1)
         if isinstance(quantity, bool) or not isinstance(quantity, (int, str)):
@@ -359,15 +364,25 @@ def cart(request):
         except (TypeError, ValueError):
             return Response({"detail": "Quantity must be an integer."}, status=400)
         product = get_object_or_404(Product, pk=request.data.get("product_id"))
+        size = str(request.data.get("size") or "").strip()
+        sizes = list(product.sizes.values_list("label", flat=True))
         if qty <= 0:
-            CartItem.objects.filter(user=request.user, product=product).delete()
-        elif not product.is_active or not product.category.is_active:
+            CartItem.objects.filter(user=request.user, product=product, size=size).delete()
+            return _cart_response(request.user)
+        if not product.is_active or not product.category.is_active:
             return Response({"detail": "Not found."}, status=404)
-        elif qty > product.stock_quantity:
-            return Response({"detail": f"Only {product.stock_quantity} left in stock."}, status=400)
-        else:
-            CartItem.objects.update_or_create(user=request.user, product=product,
-                                              defaults={"quantity": qty})
+        if sizes and size not in sizes:
+            return Response({"detail": "Choose a size.", "code": "size_required", "sizes": sizes}, status=400)
+        if not sizes:
+            size = ""
+        # all sizes of one product share the same stock
+        other_sizes = sum(CartItem.objects.filter(user=request.user, product=product)
+                          .exclude(size=size).values_list("quantity", flat=True))
+        if qty + other_sizes > product.stock_quantity:
+            left = max(product.stock_quantity - other_sizes, 0)
+            return Response({"detail": f"Only {left} left in stock."}, status=400)
+        CartItem.objects.update_or_create(user=request.user, product=product, size=size,
+                                          defaults={"quantity": qty})
     return _cart_response(request.user)
 
 
@@ -412,7 +427,7 @@ def my_orders(request):
 
 def _order_qs():
     return (Order.objects.select_related("payment", "payment__qr", "promo_code")
-            .prefetch_related("items__product__category", "items__review", "refunds__order_item__product"))
+            .prefetch_related("items__product__category", "items__product__sizes", "items__review", "refunds__order_item__product"))
 
 
 @api_view(["POST"])
@@ -445,14 +460,16 @@ def reorder(request, pk):
             if not product.is_active or not product.category.is_active or product.stock_quantity <= 0:
                 skipped.append(names)
                 continue
-            line = CartItem.objects.select_for_update().filter(user=request.user, product=product).first()
-            in_cart = line.quantity if line else 0
+            lines = list(CartItem.objects.select_for_update().filter(user=request.user, product=product))
+            in_cart = sum(l.quantity for l in lines if l.size == item.size)
+            other_sizes = sum(l.quantity for l in lines if l.size != item.size)
             wanted = in_cart + item.quantity
-            quantity = min(wanted, product.stock_quantity)
+            quantity = min(wanted, product.stock_quantity - other_sizes)
             if quantity <= in_cart:
                 limited.append(names)
                 continue
-            CartItem.objects.update_or_create(user=request.user, product=product, defaults={"quantity": quantity})
+            CartItem.objects.update_or_create(user=request.user, product=product, size=item.size,
+                                              defaults={"quantity": quantity})
             (limited if quantity < wanted else added).append(names)
     cart = _cart_response(request.user).data
     return Response({"cart": cart, "added": added, "limited": limited, "skipped": skipped})

@@ -1,4 +1,4 @@
-"""Staff page "Резервные копии": only for the administrator (superuser)."""
+"""Staff page "Backups": only for the administrator (superuser)."""
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.http import FileResponse, Http404

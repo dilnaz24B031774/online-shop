@@ -61,7 +61,7 @@ import { TRACKING_COPY } from '../core/tracking-copy';
                       <small class="review-hint muted">{{ i.t('orders.reviewAfterDelivery') }}</small>
                     }
                   </span>
-                  <span class="muted">× {{ it.quantity }} · {{ money.format(it.unit_price) }}</span>
+                  <span class="muted">@if (it.size) { {{ sizeWord() }} {{ it.size }} · }× {{ it.quantity }} · {{ money.format(it.unit_price) }}</span>
                   <span>{{ money.format(it.line_total) }}</span>
                 </li>
               }
@@ -246,6 +246,7 @@ export class OrdersComponent implements OnInit, OnDestroy {
   private qrPoll?: ReturnType<typeof setInterval>;
 
   readonly i = inject(I18nService);
+  readonly sizeWord = () => ({ en: 'Size', ru: 'Размер', kk: 'Өлшемі' }[this.i.lang()]);
   readonly deliveryCopy = computed(() => TRACKING_COPY[this.i.lang()]);
   readonly money = inject(CurrencyService);
   private api = inject(ApiService);

@@ -218,6 +218,8 @@ class Product(MultiLanguageNameMixin):
     price = models.DecimalField(max_digits=10, decimal_places=2)
     stock_quantity = models.PositiveIntegerField(default=0)
     brand = models.CharField(max_length=60, blank=True)
+    # clothes and shoes: who they are for (the catalogue shows women's first, then men's)
+    gender = models.CharField(max_length=6, blank=True, choices=[("women", "Women"), ("men", "Men")])
     # link to the product photo (can be changed in the admin panel)
     # https://... link or a photo inside the website (/catalog/...)
     image_url = models.CharField(max_length=300, blank=True, validators=[validate_image_url])
@@ -254,17 +256,35 @@ class ProductImage(models.Model):
         return f"{self.product.sku} #{self.position}"
 
 
+class ProductSize(models.Model):
+    """Sizes a product is sold in (clothes: XS..XXL, shoes: EU 35..45). No rows = no size to choose."""
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="sizes")
+    label = models.CharField(max_length=10)
+    position = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        db_table = "product_sizes"
+        ordering = ["product", "position"]
+        constraints = [
+            models.UniqueConstraint(fields=["product", "label"], name="product_size_unique"),
+        ]
+
+    def __str__(self):
+        return f"{self.product.sku} {self.label}"
+
+
 # 5. CART ITEM - products a customer wants to buy (before the order)
 class CartItem(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="cart_items")
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="+")
+    size = models.CharField(max_length=10, blank=True, default="")   # empty for products without sizes
     quantity = models.PositiveIntegerField(default=1)
     added_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         db_table = "cart_items"
         constraints = [
-            models.UniqueConstraint(fields=["user", "product"], name="cart_one_row_per_product"),
+            models.UniqueConstraint(fields=["user", "product", "size"], name="cart_one_row_per_product_size"),
             models.CheckConstraint(condition=Q(quantity__gt=0), name="cart_quantity_positive"),
         ]
 
@@ -468,6 +488,7 @@ class DeliveryTracking(models.Model):
 class OrderItem(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="items")
     product = models.ForeignKey(Product, on_delete=models.PROTECT, related_name="order_items")
+    size = models.CharField(max_length=10, blank=True, default="")
     quantity = models.PositiveIntegerField()
     unit_price = models.DecimalField(max_digits=10, decimal_places=2)  # price at purchase time
     refunded_quantity = models.PositiveIntegerField(default=0)         # how many were returned
@@ -475,7 +496,7 @@ class OrderItem(models.Model):
     class Meta:
         db_table = "order_items"
         constraints = [
-            models.UniqueConstraint(fields=["order", "product"], name="order_item_unique_product"),
+            models.UniqueConstraint(fields=["order", "product", "size"], name="order_item_unique_product_size"),
             models.CheckConstraint(condition=Q(quantity__gt=0), name="order_item_quantity_positive"),
             models.CheckConstraint(condition=Q(unit_price__gt=0), name="order_item_price_positive"),
             # you cannot return more than you bought

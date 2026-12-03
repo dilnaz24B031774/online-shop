@@ -21,7 +21,6 @@ const ICONS: Record<string, string> = {
   Jewelry: 'M6 4h12l3 5-9 11L3 9zM3 9h18M9 4l3 16M15 4l-3 16',
   Furniture: 'M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M3 11h18v5H3zM5 16v3M19 16v3',
   'Phone accessories': 'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2',
-  'Auto & Moto': 'M3 16v-3l2-5h14l2 5v3zM3 16h18M7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1',
 };
 const DEFAULT_ICON = 'M4 7h16l-1.5 12h-13zM9 7a3 3 0 0 1 6 0';
 

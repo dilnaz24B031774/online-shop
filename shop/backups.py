@@ -1,5 +1,5 @@
 """
-Database backups. Used by `manage.py backup_db`, `manage.py restore_db` and the staff page "Резервные копии".
+Database backups. Used by `manage.py backup_db`, `manage.py restore_db` and the staff page "Backups".
 
 PostgreSQL -> pg_dump writes a .sql file (the whole database: tables, data, rules).
 If pg_dump is not found (or the project runs on SQLite) -> Django writes a .json file with all data.

@@ -10,7 +10,8 @@ from decimal import Decimal
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
-from shop.models import Category, Product, ProductImage
+from shop.models import Category, Product, ProductImage, ProductSize
+from shop.sizes import apply_sizes
 from .catalog_extra import GALLERIES, LOCAL_PHOTOS, MOVES, NEW_CATEGORIES, NEW_PRODUCTS
 from .descriptions import DESCRIPTIONS
 from .seed_shop import CATEGORIES as BASE_CATEGORIES
@@ -69,7 +70,10 @@ class Command(BaseCommand):
                 product.save(update_fields=changed)
                 filled += 1
 
+        sizes_added = apply_sizes(Product, ProductSize)
+
         self.stdout.write(self.style.SUCCESS(
             f"New products: {created}. Moved to a new category: {moved}. Photos added: {photos_added}. "
+            f"Sizes added: {sizes_added}. "
             f"Descriptions filled: {filled}. Products in shop: {Product.objects.count()}."
         ))

@@ -32,13 +32,14 @@ import { ProductImageComponent } from '../shared/product-image.component';
                   <div class="name">
                     <a [routerLink]="['/product', item.product.id]"><strong>{{ i.pick(item.product) }}</strong></a>
                     <span class="muted">{{ money.format(item.product.price) }} · {{ i.pick(item.product.category) }}</span>
-                    <button type="button" class="remove" (click)="setQty(item.product.id, 0)">{{ i.t('cart.remove') }}</button>
+                    @if (item.size) { <span class="size-tag">{{ sizeWord() }}: {{ item.size }}</span> }
+                    <button type="button" class="remove" (click)="setQty(item.product.id, 0, item.size)">{{ i.t('cart.remove') }}</button>
                   </div>
                   <div class="stepper">
-                    <button type="button" (click)="setQty(item.product.id, item.quantity - 1)" aria-label="−">−</button>
+                    <button type="button" (click)="setQty(item.product.id, item.quantity - 1, item.size)" aria-label="−">−</button>
                     <span>{{ item.quantity }}</span>
-                    <button type="button" (click)="setQty(item.product.id, item.quantity + 1)"
-                            [disabled]="item.quantity >= item.product.stock_quantity" aria-label="+">+</button>
+                    <button type="button" (click)="setQty(item.product.id, item.quantity + 1, item.size)"
+                            [disabled]="cart.quantityOf(item.product.id) >= item.product.stock_quantity" aria-label="+">+</button>
                   </div>
                   <strong class="line">{{ money.format(item.line_total) }}</strong>
                 </article>
@@ -58,6 +59,7 @@ import { ProductImageComponent } from '../shared/product-image.component';
     </div>
   `,
   styles: [`
+    .size-tag { display: inline-block; width: fit-content; font-size: .85rem; font-weight: 700; padding: .1rem .55rem; border-radius: 999px; background: var(--soft); }
     .layout { display: grid; grid-template-columns: 1fr 320px; gap: 1.6rem; align-items: start; }
     .items { display: flex; flex-direction: column; gap: .9rem; }
     .row { display: grid; grid-template-columns: 96px 1fr auto 90px; gap: 1.1rem; align-items: center; padding: .9rem; }
@@ -94,9 +96,11 @@ export class CartComponent implements OnInit {
     this.cart.load().subscribe({ error: () => this.error.set(this.i.t('common.error')) });
   }
 
-  setQty(productId: number, qty: number) {
+  readonly sizeWord = () => ({ en: 'Size', ru: 'Размер', kk: 'Өлшемі' }[this.i.lang()]);
+
+  setQty(productId: number, qty: number, size = '') {
     this.error.set('');
-    this.cart.setQuantity(productId, qty).subscribe({
+    this.cart.setQuantity(productId, qty, size).subscribe({
       error: e => this.error.set(e.error?.detail ?? this.i.t('common.error')),
     });
   }

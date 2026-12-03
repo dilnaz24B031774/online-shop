@@ -216,8 +216,8 @@ export class ApiService {
     return this.http.get<Cart>(`${API_URL}/cart/`);
   }
 
-  setCartQuantity(productId: number, quantity: number): Observable<Cart> {
-    return this.http.post<Cart>(`${API_URL}/cart/`, { product_id: productId, quantity });
+  setCartQuantity(productId: number, quantity: number, size = ''): Observable<Cart> {
+    return this.http.post<Cart>(`${API_URL}/cart/`, { product_id: productId, quantity, size });
   }
 
   checkout(addressId: number, method: string, promoCode = '', card?: CardInput, installmentMonths?: number,
