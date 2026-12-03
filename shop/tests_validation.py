@@ -206,7 +206,7 @@ class ReviewTests(BaseApiTest):
         self.login()
         self.url = f"/api/products/{self.mouse.id}/reviews/"
         for user in (self.user, self.other):
-            order = Order.objects.create(user=user, status=Order.Status.PAID,
+            order = Order.objects.create(user=user, status=Order.Status.DELIVERED,
                                          shipping_address="Almaty", total_amount=self.mouse.price)
             OrderItem.objects.create(order=order, product=self.mouse, quantity=1, unit_price=self.mouse.price)
             Payment.objects.create(order=order, method=Payment.Method.CARD, amount=self.mouse.price,

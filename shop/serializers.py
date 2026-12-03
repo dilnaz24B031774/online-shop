@@ -11,7 +11,7 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 
 from .models import (
-    Address, CartItem, Category, City, Notification, Order, OrderItem, Product, Refund, Review, SavedCard, User,
+    Address, CartItem, Category, City, Notification, Order, OrderItem, Payment, Product, Refund, Review, SavedCard, User,
 )
 
 
@@ -207,10 +207,22 @@ class CartItemSerializer(serializers.ModelSerializer):
 class OrderItemSerializer(serializers.ModelSerializer):
     product = ProductSerializer(read_only=True)
     line_total = serializers.DecimalField(max_digits=12, decimal_places=2, read_only=True)
+    can_review = serializers.SerializerMethodField()
+    review_id = serializers.IntegerField(source="review.pk", read_only=True, default=None)
+
+    def get_can_review(self, item):
+        payment = getattr(item.order, "payment", None)
+        return (
+            item.order.status == Order.Status.DELIVERED
+            and payment is not None and payment.status == Payment.Status.PAID
+            and item.product.is_active and item.product.category.is_active
+            and getattr(item, "review", None) is None
+        )
 
     class Meta:
         model = OrderItem
-        fields = ["id", "product", "quantity", "unit_price", "line_total", "refunded_quantity"]
+        fields = ["id", "product", "quantity", "unit_price", "line_total", "refunded_quantity",
+                  "can_review", "review_id"]
 
 
 class RefundSerializer(serializers.ModelSerializer):

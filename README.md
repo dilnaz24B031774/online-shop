@@ -83,13 +83,35 @@ Password for all: `Shop2026!`
 | manager | store manager |
 | admin | administrator |
 
-These passwords are set by `seed_shop` on a fresh database. If your database was filled differently
-or someone changed a password, set it again (you will be asked for the new password twice):
+These passwords are set by `seed_shop` on a fresh database. If `admin` or `manager` cannot sign in
+on your computer (the database was filled differently or a password was changed), give all demo
+accounts the password above again:
 
 ```bash
-python3 manage.py changepassword admin
-python3 manage.py changepassword manager
+python3 manage.py reset_demo_passwords
 ```
+
+It works only with `DEBUG=1`, so it never touches a real shop.
+
+## Sign in with Google
+
+The login and register pages show **"Continue with Google"** once a Google client id is set. The first
+Google sign-in creates a customer account (or links the customer who already has that e-mail).
+Staff accounts (admin, manager) always sign in with their password.
+
+One-time setup (about 5 minutes, done by the project owner in their Google account):
+
+1. Open <https://console.cloud.google.com/>, create a project (for example "Sauda").
+2. *APIs & Services → OAuth consent screen*: choose **External**, fill in the app name and your e-mail,
+   save. While the app is in "Testing", add the Google accounts that may sign in under *Test users*.
+3. *APIs & Services → Credentials → Create credentials → OAuth client ID*, type **Web application**.
+   Under **Authorized JavaScript origins** add `http://localhost:4200` (and `http://localhost`, plus your
+   real https address later). No redirect URI is needed.
+4. Copy the client id (`…apps.googleusercontent.com`) into `.env`:
+   `GOOGLE_CLIENT_ID=1234567890-abc.apps.googleusercontent.com`, then restart Django.
+
+The client id is not a secret, but there is no client secret here at all: the server checks Google's
+signature on every sign-in token, that it was issued for this client id, and that the e-mail is verified.
 
 ## Delivery tracking, support and purchase export
 
@@ -97,7 +119,18 @@ python3 manage.py changepassword manager
   order to "Shipped" and create a courier link. The courier opens it on the phone and taps
   "Share my location"; the customer sees the courier on the map under *My orders → Track delivery*.
   No GPS service or API key is needed: the phone browser sends its own position, the map is OpenStreetMap.
-  Phones share location only over HTTPS, so use `npm run tunnel` for a real phone.
+  When the order is handed over, the courier taps **"Order handed over"** on the same page: the order
+  becomes "Delivered" (cash on delivery is marked as paid), the customer is notified and sharing stops.
+  Customers can also put an old order back into the cart with **"Order again"** in *My orders*.
+- **Courier on a real phone (HTTPS).** Phones share their location only over HTTPS, and they cannot open
+  `localhost` of your computer. Choose one:
+  1. *Any network* — `cd frontend && npm run tunnel` (needs `cloudflared`), then put the
+     `https://….trycloudflare.com` address into `.env` as `PUBLIC_FRONTEND_URL=` and restart Django.
+  2. *Same Wi-Fi* — `cd frontend && npm run start:phone` (HTTPS with a self-signed certificate), put
+     `PUBLIC_FRONTEND_URL=https://<your computer's IP>:4200` into `.env` and restart Django. On the phone,
+     accept the certificate warning once.
+
+  Then create the courier link again. The staff page warns when a link would not work on a phone.
 - **Delivery address on the map** — if staff leave the destination coordinates empty, they are found
   from the order address through OpenStreetMap Nominatim. Set `NOMINATIM_USER_AGENT` in `.env`
   (an app name and contact, as Nominatim's usage policy asks); `NOMINATIM_ENABLED=0` turns it off.
@@ -127,7 +160,7 @@ python3 manage.py changepassword manager
 - Cart and checkout in one database transaction (two people cannot buy the last item)
 - **Promo codes** with a percent, minimum order, dates and a usage limit
 - Cancel an order: stock comes back, payment becomes refunded, promo code use comes back
-- Reviews with rating 1–5 after a paid purchase: one review per product in each order
+- Reviews with rating 1–5 after delivery and payment: one review per product in each order
 - Password recovery through linked Telegram with a one-use code, or an email link valid for one hour
 - **Notifications** (bell in the header): order paid / shipped / cancelled, Black Friday
 - Shop assistant chat (works without internet)
@@ -231,15 +264,19 @@ authentication, and sending failures instead of showing a false success message.
 `EMAIL_PORT=465`, `EMAIL_USE_SSL=true`, and `EMAIL_USE_TLS=false`.
 Use the website's public HTTPS address for `FRONTEND_URL` when hosting the shop.
 
-Each account can publish **one review per product in each paid order**. Buying
+Each account can publish **one review per product in each delivered, paid order**. Buying
 the same product in another order gives the customer another review. Buying
-multiple units in one order still gives one review. Pending, failed, refunded,
-and cancelled purchases do not unlock the form. Cash-on-delivery purchases
+multiple units in one order still gives one review. Orders awaiting delivery,
+pending, failed, refunded, and cancelled purchases do not unlock the form. Cash-on-delivery purchases
 qualify once delivery and payment are confirmed. When several purchases are
 available, the customer chooses the order in the product's review form.
 
+The customer's order list shows **Leave a review** beside each eligible product;
+it opens that product's review form with the correct purchase selected. Published
+reviews are marked as already reviewed in the order list.
+
 Each new review is linked to its purchase. The API checks the buyer, product,
-order and payment; a database constraint also rejects duplicate reviews for the
+delivery status and payment; a database constraint also rejects duplicate reviews for the
 same purchase, including simultaneous submissions from different tabs.
 Migration `0010_review_order_item` preserves existing reviews and links those
 with a matching earlier paid purchase. Old reviews without a verifiable
@@ -335,7 +372,7 @@ works on both databases.
 | `database "onlineshop" does not exist` | `CREATE DATABASE onlineshop;` in pgAdmin |
 | `You have unapplied migrations` | `python3 manage.py migrate` |
 | `PostgreSQL is not configured` | create `.env` from `.env.example` (see "How to run") |
-| Admin login does not work | check `.env`; reset password: `python3 manage.py changepassword admin` |
+| Admin login does not work | check `.env`; reset demo passwords: `python3 manage.py reset_demo_passwords` |
 | "Sign-in is temporarily blocked" | 5 wrong passwords — wait 5 minutes |
 
 ## Оплата, возвраты, «Топ» (Data & Database — Жанабергенова Дильназ)

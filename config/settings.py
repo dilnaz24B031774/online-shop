@@ -264,3 +264,7 @@ NOMINATIM_ENABLED = (os.environ.get("NOMINATIM_ENABLED", "1").lower() in ("1", "
                      and "test" not in _sys.argv[1:2])
 NOMINATIM_URL = os.environ.get("NOMINATIM_URL", "https://nominatim.openstreetmap.org/search")
 NOMINATIM_USER_AGENT = os.environ.get("NOMINATIM_USER_AGENT", "SaudaStudentShop/1.0")
+
+# "Sign in with Google": OAuth client id of type "Web application" from Google Cloud Console.
+# Several ids may be given, separated by commas. Empty = the Google button is hidden.
+GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "")

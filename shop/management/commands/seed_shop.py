@@ -187,7 +187,7 @@ class Command(BaseCommand):
         for username, sku, rating, comment in REVIEWS:
             purchase = (OrderItem.objects.filter(
                 order__user=users[username], product=products[sku],
-                order__status__in=("paid", "shipped", "delivered"),
+                order__status="delivered",
                 order__payment__status="paid", review__isnull=True,
             ).order_by("order__created_at", "pk").first())
             if purchase is not None:

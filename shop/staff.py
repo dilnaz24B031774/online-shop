@@ -1,5 +1,6 @@
 """Session-authenticated shop management; Django permissions protect every action."""
 from decimal import Decimal
+from urllib.parse import urlsplit
 
 from django import forms
 from django.contrib import messages
@@ -249,6 +250,21 @@ def orders(request):
     })
 
 
+
+def courier_link_warning(link):
+    """Phones only share their location over HTTPS, and cannot open "localhost" of this computer."""
+    if not link:
+        return ""
+    parts = urlsplit(link)
+    if parts.hostname in ("localhost", "127.0.0.1", "::1"):
+        return ("Ссылка ведёт на localhost — с телефона курьера она не откроется. Запустите туннель "
+                "(npm run tunnel) или сайт для телефона (npm run start:phone) и укажите его адрес "
+                "в PUBLIC_FRONTEND_URL в файле .env, затем создайте ссылку заново.")
+    if parts.scheme != "https":
+        return ("Ссылка открывается по http — телефон не передаст геолокацию. Нужен адрес https: "
+                "npm run tunnel или npm run start:phone, и этот адрес в PUBLIC_FRONTEND_URL.")
+    return ""
+
 @require_http_methods(["GET", "HEAD", "POST"])
 def order_detail(request, pk):
     _require_view(request, "order")
@@ -336,6 +352,7 @@ def order_detail(request, pk):
                               and delivery is not None and bool(delivery.courier_name.strip()),
         "can_revoke_tracking": can_change and delivery is not None and bool(delivery.share_token_hash),
         "courier_link": courier_link, "courier_link_expires": courier_link_expires,
+        "courier_link_warning": courier_link_warning(courier_link),
         "reasons": [("defect", "Брак"), ("wrong_item", "Не тот товар"), ("changed_mind", "Передумал(а)"),
                     ("other", "Другое")],
         "error": error, "active_section": "orders",

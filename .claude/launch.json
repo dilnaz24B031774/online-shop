@@ -2,11 +2,23 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "frontend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "frontend", "start"],
+      "port": 4200
+    },
+    {
       "name": "frontend-fresh",
       "runtimeExecutable": "npx",
       "runtimeArgs": ["--prefix", "frontend", "ng", "serve", "--port", "4201"],
       "cwd": "frontend",
       "port": 4201
+    },
+    {
+      "name": "backend",
+      "runtimeExecutable": "venv/bin/python",
+      "runtimeArgs": ["manage.py", "runserver", "127.0.0.1:8000"],
+      "port": 8000
     }
   ]
 }

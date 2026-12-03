@@ -18,7 +18,7 @@ describe('Courier location consent and lifecycle', () => {
   beforeEach(() => {
     fragment = new BehaviorSubject<string | null>(token);
     api = jasmine.createSpyObj<CourierService>('CourierService', ['session', 'locate']);
-    api.session.and.returnValue(of({ order_id: 123, courier_name: 'Test courier', order_status: 'shipped', expires_at: new Date(Date.now() + 3600000).toISOString() }));
+    api.session.and.returnValue(of({ order_id: 123, courier_name: 'Test courier', order_status: 'shipped', expires_at: new Date(Date.now() + 3600000).toISOString(), collect_cash: null }));
     api.locate.and.returnValue(of({ updated_at: new Date().toISOString() }));
     geolocation = spyOn(navigator.geolocation, 'getCurrentPosition').and.callFake((success, error) => {
       onPosition = success;

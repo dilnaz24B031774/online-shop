@@ -16,6 +16,9 @@ const ru = {
   network: 'Точка не отправлена. Проверьте интернет — следующая попытка произойдёт автоматически.',
   retry: 'Повторить проверку ссылки', privacy: 'Ссылка предназначена только назначенному курьеру. Не пересылайте её другим людям.',
   help: 'Помощь', every: 'Обновление примерно каждые 15 секунд',
+  delivered: 'Заказ вручён', confirmTitle: 'Заказ вручён покупателю?', confirmYes: 'Да, доставлено', confirmNo: 'Ещё нет',
+  collect: 'Получите оплату наличными:', doneTitle: 'Доставка завершена', doneText: 'Спасибо! Покупатель получил уведомление, передача местоположения выключена.',
+  failed: 'Не удалось отметить доставку. Проверьте интернет и попробуйте ещё раз.',
 };
 type Copy = typeof ru;
 const en: Copy = {
@@ -34,6 +37,9 @@ const en: Copy = {
   network: 'The location was not sent. Check your connection; the next attempt is automatic.',
   retry: 'Check the link again', privacy: 'This link belongs to the assigned courier. Do not share it with anyone else.',
   help: 'Help', every: 'Updates approximately every 15 seconds',
+  delivered: 'Order handed over', confirmTitle: 'Did the customer receive the order?', confirmYes: 'Yes, delivered', confirmNo: 'Not yet',
+  collect: 'Collect cash payment:', doneTitle: 'Delivery complete', doneText: 'Thank you! The customer has been notified and location sharing is off.',
+  failed: 'Could not mark the delivery. Check the connection and try again.',
 };
 const kk: Copy = {
   title: 'Sauda курьері', lead: 'Орналасқан жеріңізді тек жеткізу кезінде бөлісіңіз.',
@@ -51,5 +57,8 @@ const kk: Copy = {
   network: 'Координаттар жіберілмеді. Интернетті тексеріңіз, қайта жіберу автоматты түрде орындалады.',
   retry: 'Сілтемені қайта тексеру', privacy: 'Сілтеме тек тағайындалған курьерге арналған. Басқа адамдарға жібермеңіз.',
   help: 'Көмек', every: 'Шамамен 15 секунд сайын жаңартылады',
+  delivered: 'Тапсырыс табысталды', confirmTitle: 'Тапсырыс сатып алушыға табысталды ма?', confirmYes: 'Иә, жеткізілді', confirmNo: 'Әлі жоқ',
+  collect: 'Қолма-қол төлемді алыңыз:', doneTitle: 'Жеткізу аяқталды', doneText: 'Рақмет! Сатып алушыға хабарлама жіберілді, орынды беру өшірілді.',
+  failed: 'Жеткізуді белгілеу мүмкін болмады. Интернетті тексеріп, қайталаңыз.',
 };
 export const COURIER_COPY: Record<Lang, Copy> = { ru, en, kk };

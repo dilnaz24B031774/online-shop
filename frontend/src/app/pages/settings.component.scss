@@ -99,3 +99,12 @@ input:focus-visible, select:focus-visible { outline: 2px solid var(--green-500);
   .section-nav { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
   .section-nav button { width: auto; }
 }
+
+/* sign out, at the bottom of the account card */
+.logout-btn { display: flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; margin-top: 1.2rem;
+  padding: .7rem 1rem; border-radius: 12px; border: 1px solid #ffffff33; background: #ffffff10; color: #fff;
+  font: 600 .86rem var(--font-body); cursor: pointer; transition: background .15s, border-color .15s; }
+.logout-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.logout-btn:hover { background: #c0392b; border-color: #c0392b; }
+.logout-btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+@media (max-width: 700px) { .logout-btn { grid-column: 1 / -1; } }

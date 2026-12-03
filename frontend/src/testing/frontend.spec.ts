@@ -323,7 +323,8 @@ describe('LoginComponent', () => {
 
   beforeEach(() => {
     auth = jasmine.createSpyObj<AuthService>('AuthService', ['login']);
-    api = jasmine.createSpyObj<ApiService>('ApiService', ['securityChallenge']);
+    api = jasmine.createSpyObj<ApiService>('ApiService', ['securityChallenge', 'googleConfig']);
+    api.googleConfig.and.returnValue(of({ client_id: null }));      // no Google button in these tests
     TestBed.configureTestingModule({
       providers: [provideRouter([]), { provide: AuthService, useValue: auth }, { provide: ApiService, useValue: api }],
     });
@@ -402,7 +403,10 @@ describe('RegisterComponent', () => {
 
   beforeEach(() => {
     auth = jasmine.createSpyObj<AuthService>('AuthService', ['register']);
-    TestBed.configureTestingModule({ providers: [provideRouter([]), { provide: AuthService, useValue: auth }] });
+    const api = jasmine.createSpyObj<ApiService>('ApiService', ['googleConfig']);
+    api.googleConfig.and.returnValue(of({ client_id: null }));
+    TestBed.configureTestingModule({ providers: [provideRouter([]), { provide: AuthService, useValue: auth },
+                                                 { provide: ApiService, useValue: api }] });
     f = TestBed.createComponent(RegisterComponent);
     c = f.componentInstance;
     f.detectChanges();
