@@ -33,8 +33,7 @@ def load_env_file(path):
         os.environ.setdefault(key, value)
 
 
-load_env_file(BASE_DIR / ".env")
-
+load_env_file(BASE_DIR.parent / ".env")
 
 
 # SECURITY WARNING: don't run with debug turned on in production!

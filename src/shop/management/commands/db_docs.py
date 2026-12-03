@@ -65,7 +65,7 @@ class Command(BaseCommand):
         mmdc = shutil.which("mmdc")
         if not mmdc:
             raise CommandError("Mermaid CLI (mmdc) not found. Install it or use --mermaid and mermaid.live.")
-        out = Path(settings.BASE_DIR) / "docs" / "erd.png"
+        out = Path(settings.BASE_DIR).parent / "docs" / "erd.png"
         out.parent.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory() as tmp:
             src = Path(tmp) / "erd.mmd"
