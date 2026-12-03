@@ -221,21 +221,13 @@ def build_pdf(orders, filters, summary, author):
         canvas.saveState()
         canvas.setFont(regular, 7)
         canvas.setFillColor(muted)
-<<<<<<< HEAD
         canvas.drawString(14 * mm, 9 * mm, f"SaudaGo · отчёт о покупках · сформирован {generated} · {author}")
-=======
-        canvas.drawString(14 * mm, 9 * mm, f"Sauda · отчёт о покупках · сформирован {generated} · {author}")
->>>>>>> origin/my-changes-clean
         canvas.drawRightString(page[0] - 14 * mm, 9 * mm, f"Страница {doc.page}")
         canvas.restoreState()
 
     doc = SimpleDocTemplate(buffer, pagesize=page, leftMargin=14 * mm, rightMargin=14 * mm,
                             topMargin=14 * mm, bottomMargin=16 * mm,
-<<<<<<< HEAD
                             title="SaudaGo — отчёт о покупках", author="SaudaGo")
-=======
-                            title="Sauda — отчёт о покупках", author="Sauda")
->>>>>>> origin/my-changes-clean
     period = f"{filters['date_from']:%d.%m.%Y} — {filters['date_to']:%d.%m.%Y}"
     scope = [STATUS_LABELS[filters["status"]] if filters["status"] else "все статусы",
              "с демо-заказами" if filters["demo"] else "без демо-заказов"]

@@ -13,11 +13,7 @@ interface SupportCopy {
 
 const COPY: Record<Lang, SupportCopy> = {
   en: {
-<<<<<<< HEAD
     eyebrow: 'SaudaGo help center', title: 'A little help, right here.',
-=======
-    eyebrow: 'Sauda help center', title: 'A little help, right here.',
->>>>>>> origin/my-changes-clean
     intro: 'Find an answer, sort out an order, or send a question to our team.',
     contact: 'Contact support', replyNote: 'Your messages and our replies stay together in your account.',
     faqTitle: 'Good to know', searchLabel: 'Search help', searchPlaceholder: 'For example, payment or password',
@@ -39,11 +35,7 @@ const COPY: Record<Lang, SupportCopy> = {
     emptyTitle: 'A fresh start', emptyText: 'Your requests will appear here after you send your first message.',
   },
   ru: {
-<<<<<<< HEAD
     eyebrow: 'Центр помощи SaudaGo', title: 'Поможем разобраться.',
-=======
-    eyebrow: 'Центр помощи Sauda', title: 'Поможем разобраться.',
->>>>>>> origin/my-changes-clean
     intro: 'Найдите ответ, уточните детали заказа или напишите нашей команде.',
     contact: 'Написать в поддержку', replyNote: 'Ваши сообщения и наши ответы сохраняются в личном кабинете.',
     faqTitle: 'Полезно знать', searchLabel: 'Поиск по вопросам', searchPlaceholder: 'Например, оплата или пароль',
@@ -65,11 +57,7 @@ const COPY: Record<Lang, SupportCopy> = {
     emptyTitle: 'Пока всё спокойно', emptyText: 'Здесь появятся ваши обращения после первого сообщения.',
   },
   kk: {
-<<<<<<< HEAD
     eyebrow: 'SaudaGo көмек орталығы', title: 'Бірге шешім табамыз.',
-=======
-    eyebrow: 'Sauda көмек орталығы', title: 'Бірге шешім табамыз.',
->>>>>>> origin/my-changes-clean
     intro: 'Жауап табыңыз, тапсырысты нақтылаңыз немесе біздің командаға жазыңыз.',
     contact: 'Қолдауға жазу', replyNote: 'Хабарламаларыңыз бен жауаптар жеке кабинетте сақталады.',
     faqTitle: 'Білгеніңіз жөн', searchLabel: 'Сұрақтарды іздеу', searchPlaceholder: 'Мысалы, төлем немесе құпиясөз',
