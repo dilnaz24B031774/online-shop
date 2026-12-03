@@ -131,3 +131,15 @@ main { flex: 1; }
 /* "Top" link in the category bar */
 .top-link { display: inline-flex; align-items: center; gap: .35rem; font-weight: 700; color: var(--green-900); }
 .top-link svg { width: 17px; height: 17px; fill: var(--amber); stroke: #d98a0b; stroke-width: 1.2; stroke-linejoin: round; }
+
+/* room for the phone tab bar so it never covers the footer or the last button */
+@media (max-width: 720px) {
+  .foot { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+}
+
+/* phones: profile, favourites, cart and sign-in are in the bottom tab bar, so the header keeps only
+   the logo, notifications and search */
+@media (max-width: 720px) {
+  .account, .fav-link, .cart, .account-link { display: none !important; }
+  .actions { margin-left: auto; }
+}

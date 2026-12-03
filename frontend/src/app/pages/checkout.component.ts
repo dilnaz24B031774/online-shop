@@ -15,9 +15,10 @@ import { I18nService } from '../core/i18n.service';
 import { CurrencyService } from '../core/currency.service';
 import { Address, CardInput, Order, PromoCheck, SavedCard } from '../core/models';
 
+import { LiveDeliveryComponent } from '../shared/live-delivery.component';
 @Component({
   selector: 'app-checkout',
-  imports: [FormsModule, RouterLink, UpperCasePipe, PayIconComponent, DemoQrComponent, CountdownComponent, QrCodeComponent],
+  imports: [FormsModule, RouterLink, UpperCasePipe, PayIconComponent, DemoQrComponent, CountdownComponent, QrCodeComponent, LiveDeliveryComponent],
   template: `
     <div class="container page">
       @if (placed(); as o) {
@@ -46,6 +47,9 @@ import { Address, CardInput, Order, PromoCheck, SavedCard } from '../core/models
             @if (o.card_last4) { · {{ o.card_brand | uppercase }} •••• {{ o.card_last4 }} }
             · <span class="pay-badge" [class]="'pay-badge p-' + o.payment_status">{{ i.t('status.' + o.payment_status) }}</span>
           </p>
+          @if (o.status === 'paid' || o.status === 'shipped' || (o.status === 'pending' && o.payment_method === 'cash_on_delivery')) {
+            <app-live-delivery class="after-pay" [orderId]="o.id" />
+          }
           @if (o.payment_method === 'qr' && o.payment_status === 'pending') {
             <div class="qr-pay">
               <div class="qr-col">
@@ -301,6 +305,7 @@ import { Address, CardInput, Order, PromoCheck, SavedCard } from '../core/models
     </div>
   `,
   styles: [`
+    .after-pay { text-align: left; max-width: 640px; margin: 1.2rem auto 0; }
     .layout { display: grid; grid-template-columns: 1fr 340px; gap: 1.6rem; align-items: start; }
     .steps { display: flex; flex-direction: column; gap: 1.2rem; }
     .options { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .7rem; margin-bottom: .8rem; }

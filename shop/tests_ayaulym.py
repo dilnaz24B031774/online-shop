@@ -13,6 +13,7 @@ from rest_framework.test import APIClient
 from django.test import TestCase
 
 from .models import Address, CartItem, Category, Order, Payment, Product, Review, User
+from .services import fulfill_order
 
 TEST_CARD = {"number": "4242 4242 4242 4242", "holder": "AIGERIM K", "exp_month": 12, "exp_year": 2030, "cvc": "123"}
 
@@ -206,7 +207,11 @@ class ReviewAndSearchTests(BaseShopTest):
 
     def test_second_review_for_same_product_is_refused(self):
         self.auth.post("/api/cart/", {"product_id": self.ball.id, "quantity": 1}, format="json")
-        self.assertEqual(self.checkout().status_code, 201)
+        purchase = self.checkout()
+        self.assertEqual(purchase.status_code, 201)
+        order = Order.objects.get(pk=purchase.json()["id"])
+        fulfill_order(order, Order.Status.SHIPPED)
+        fulfill_order(order, Order.Status.DELIVERED)
         url = f"/api/products/{self.ball.id}/reviews/"
         self.assertEqual(self.auth.post(url, {"rating": 5, "comment": "Good"}, format="json").status_code, 201)
         self.assertEqual(self.auth.post(url, {"rating": 4, "comment": "Again"}, format="json").status_code, 400)

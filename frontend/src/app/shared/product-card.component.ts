@@ -12,6 +12,17 @@ import { FavoritesService } from '../core/favorites.service';
 import { NotifyButtonComponent } from './notify-button.component';
 
 
+import { ToastService } from '../core/toast.service';
+
+const CARD_TOASTS = {
+  en: { added: (n: string) => `${n} — added to cart`, toCart: 'Open cart', liked: 'Saved to favorites', unliked: 'Removed from favorites',
+        toFavorites: 'Favorites', noStock: 'Sorry, no more of this product in stock.', failed: 'Something went wrong. Please try again.' },
+  ru: { added: (n: string) => `${n} — в корзине`, toCart: 'В корзину', liked: 'Добавлено в избранное', unliked: 'Убрано из избранного',
+        toFavorites: 'Избранное', noStock: 'Больше этого товара нет в наличии.', failed: 'Что-то пошло не так. Попробуйте ещё раз.' },
+  kk: { added: (n: string) => `${n} — себетте`, toCart: 'Себетке', liked: 'Таңдаулыларға қосылды', unliked: 'Таңдаулылардан алынды',
+        toFavorites: 'Таңдаулылар', noStock: 'Бұл тауар қоймада қалмады.', failed: 'Қате кетті. Қайталап көріңіз.' },
+};
+
 @Component({
   selector: 'app-product-card',
   imports: [RouterLink, ProductImageComponent, StarsComponent, NotifyButtonComponent],
@@ -103,6 +114,7 @@ export class ProductCardComponent {
   private router = inject(Router);
   readonly busy = signal(false);
   readonly fav = inject(FavoritesService);
+  private toast = inject(ToastService);
 
   add() {
     if (!this.auth.isLoggedIn()) {
@@ -110,9 +122,16 @@ export class ProductCardComponent {
       return;
     }
     this.busy.set(true);
+    const copy = CARD_TOASTS[this.i.lang()];
     this.cart.add(this.product().id).subscribe({
-      next: () => this.busy.set(false),
-      error: () => this.busy.set(false),
+      next: () => {
+        this.busy.set(false);
+        this.toast.show(copy.added(this.i.pick(this.product())), 'ok', { label: copy.toCart, url: '/cart' });
+      },
+      error: e => {
+        this.busy.set(false);
+        this.toast.show(e?.status === 400 ? copy.noStock : copy.failed, 'error');
+      },
     });
   }
   like() {
@@ -120,6 +139,12 @@ export class ProductCardComponent {
       this.router.navigate(['/login'], { queryParams: { returnUrl: this.router.url } });
       return;
     }
-    this.fav.toggle(this.product().id).subscribe({ error: () => {} });
+    const copy = CARD_TOASTS[this.i.lang()];
+    const wasLiked = this.fav.isLiked(this.product().id);
+    this.fav.toggle(this.product().id).subscribe({
+      next: () => this.toast.show(wasLiked ? copy.unliked : copy.liked, 'ok',
+        wasLiked ? undefined : { label: copy.toFavorites, url: '/profile?tab=favorites' }),
+      error: () => this.toast.show(copy.failed, 'error'),
+    });
   }
 }

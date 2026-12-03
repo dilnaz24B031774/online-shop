@@ -16,10 +16,13 @@ import { AssistantComponent } from './shared/assistant.component';
 import { FavoritesService } from './core/favorites.service';
 import { ThemeService } from './core/theme.service';
 import { NotificationBellComponent } from './shared/notification-bell.component';
+import { BottomNavComponent } from './shared/bottom-nav.component';
+import { ToastHostComponent } from './shared/toast-host.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, FormsModule, AssistantComponent, NotificationBellComponent, RegionModalComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, FormsModule, AssistantComponent, NotificationBellComponent, RegionModalComponent,
+            BottomNavComponent, ToastHostComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })

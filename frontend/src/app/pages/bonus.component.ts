@@ -30,6 +30,16 @@ export class BonusComponent {
   readonly heroPlay = signal<MascotPlay | null>(null);
   /** "+5" floating above the mascot that was just treated */
   readonly gain = signal<{ id: BonusCharacterId; points: number; n: number } | null>(null);
+  /** the customer pressed "Switch friend" */
+  readonly picking = signal(false);
+  readonly showChooser = computed(() => !!this.state() && (!this.state()!.chosen || this.picking()));
+  /** only the chosen friend is shown and fed */
+  readonly friend = computed(() => {
+    const s = this.state();
+    return s?.chosen ? s.characters.find(c => c.id === s.chosen) ?? null : null;
+  });
+  readonly heroWho = computed<BonusCharacterId | 'both'>(() => (this.showChooser() ? 'both' : this.state()?.chosen ?? 'both'));
+  readonly ids: BonusCharacterId[] = ['aisulu', 'altai'];
   private plays = 0;
   address = '';
   readonly treats: Treat[] = ['kurt', 'kozhe'];
@@ -40,6 +50,25 @@ export class BonusComponent {
       next: state => { this.state.set(state); this.loading.set(false); },
       error: () => { this.error.set(this.copy().errors['generic']); this.loading.set(false); },
     });
+  }
+
+  choose(id: BonusCharacterId) {
+    if (this.busy()) return;
+    this.busy.set(true);
+    this.error.set('');
+    this.api.choose(id).subscribe({
+      next: state => {
+        this.state.set(state);
+        this.busy.set(false);
+        this.picking.set(false);
+        setTimeout(() => this.animate(id, 'happy'), 400);        // the new friend says hello
+      },
+      error: error => this.fail(error),
+    });
+  }
+
+  pointsOf(id: BonusCharacterId) {
+    return this.state()?.characters.find(c => c.id === id)?.points ?? 0;
   }
 
   private animate(who: BonusCharacterId, action: MascotPlay['action']) {

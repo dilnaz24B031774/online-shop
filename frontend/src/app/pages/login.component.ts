@@ -9,10 +9,11 @@ import { ApiService, LoginChallenge, LoginFailure } from '../core/api.service';
 import { AuthService } from '../core/auth.service';
 import { I18nService } from '../core/i18n.service';
 import { AuthAsideComponent } from '../shared/auth-aside.component';
+import { GoogleSigninComponent } from '../shared/google-signin.component';
 
 @Component({
   selector: 'app-login',
-  imports: [FormsModule, RouterLink, AuthAsideComponent],
+  imports: [FormsModule, RouterLink, AuthAsideComponent, GoogleSigninComponent],
   template: `
     <div class="container page">
       <div class="auth panel">
@@ -79,6 +80,8 @@ import { AuthAsideComponent } from '../shared/auth-aside.component';
                   [disabled]="busy() || cooldownSeconds() > 0 || challengeLoading()">
             {{ i.t(busy() ? 'common.loading' : 'auth.login') }}
           </button>
+
+          <app-google-signin [returnUrl]="safeReturnUrl()" />
 
           <div class="switch">
             <span>{{ i.t('auth.noAccount') }}</span>

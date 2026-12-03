@@ -43,8 +43,10 @@ import { I18nService } from '../core/i18n.service';
           </fieldset>
         </form>
       } @else if (!status()?.configured) {
-        <p class="muted" role="status">{{ i.t('telegram.unavailable') }}</p>
-        <button class="btn btn-outline" type="button" [disabled]="loading()" (click)="checkStatus()">{{ i.t('settings.retry') }}</button>
+        <!-- no bot token in .env: nothing the customer can fix, so no "Try again" -->
+        <p class="muted" role="status">{{ i.lang() === 'ru' ? 'Магазин пока не подключил Telegram-бота. До этого пароль можно восстановить по почте.'
+          : i.lang() === 'kk' ? 'Дүкен әлі Telegram-ботты қоспаған. Әзірге құпиясөзді пошта арқылы қалпына келтіруге болады.'
+          : 'The shop has not connected its Telegram bot yet. Until then you can recover your password by e-mail.' }}</p>
       } @else if (linkUrl()) {
         <p class="pending-hint">{{ i.t('telegram.finishLink') }}</p>
         @if (remainingSeconds() > 0) {

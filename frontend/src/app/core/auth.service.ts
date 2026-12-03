@@ -51,6 +51,14 @@ export class AuthService {
     );
   }
 
+  /** Google has confirmed the account: the shop signs the customer in (and creates the account the first time). */
+  loginWithGoogle(credential: string): Observable<{ user: User; created: boolean }> {
+    return this.api.googleLogin(credential).pipe(
+      tap(r => { this.saveTokens(r.access, r.refresh); this.setUser(r.user); }),
+      map(r => ({ user: r.user, created: r.created })),
+    );
+  }
+
   register(data: { username: string; email: string; password: string; first_name?: string }): Observable<User> {
     return this.api.register(data).pipe(
       tap(r => { this.saveTokens(r.access, r.refresh); this.setUser(r.user); }),

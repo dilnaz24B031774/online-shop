@@ -8,6 +8,7 @@ import { Category, Product } from '../core/models';
 import { ProductCardComponent } from '../shared/product-card.component';
 import { ProductImageComponent } from '../shared/product-image.component';
 
+import { RecentlyViewedService } from '../core/recently-viewed.service';
 @Component({
   selector: 'app-home',
   imports: [RouterLink, ProductCardComponent, ProductImageComponent],
@@ -82,6 +83,19 @@ import { ProductImageComponent } from '../shared/product-image.component';
     </section>
 
     <!-- weekly best sellers on green -->
+    <!-- products this visitor opened lately -->
+    @if (recentProducts().length) {
+      <section class="container recent">
+        <div class="section-head">
+          <h2>{{ recentCopy().title }}</h2>
+          <button type="button" class="btn btn-ghost" (click)="recent.clear()">{{ recentCopy().clear }}</button>
+        </div>
+        <div class="grid five">
+          @for (p of recentProducts(); track p.id) { <app-product-card [product]="p" /> }
+        </div>
+      </section>
+    }
+
     <!-- bonus programme teaser with the mascots -->
     <section class="container">
       <a class="bonus-teaser" routerLink="/bonus">
@@ -161,6 +175,7 @@ import { ProductImageComponent } from '../shared/product-image.component';
   `,
   styles: [`
     section[hidden] { display: none !important; }
+    .recent { margin-top: 2.4rem; }
 
     /* bonus programme teaser */
     .bonus-teaser { position: relative; display: grid; grid-template-columns: 150px 1fr 150px; align-items: end; gap: 1.5rem;
@@ -236,7 +251,9 @@ import { ProductImageComponent } from '../shared/product-image.component';
 
     /* categories */
     .cats { margin-top: 2.6rem; }
-    .cat-row { display: grid; grid-template-columns: repeat(9, 1fr); gap: 14px; }
+    .cat-row { display: grid; grid-auto-flow: column; grid-auto-columns: 112px; gap: 14px; overflow-x: auto;
+      scroll-snap-type: x mandatory; padding: 4px 2px 10px; scrollbar-width: thin; }
+    .cat-row > .cat { scroll-snap-align: start; }
     .cat { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .25rem; color: var(--text); text-decoration: none !important; }
     .circle {
       width: 104px; height: 104px; border-radius: 50%; background: var(--soft); border: 2px solid transparent;
@@ -298,7 +315,6 @@ import { ProductImageComponent } from '../shared/product-image.component';
 
     @media (max-width: 1150px) {
       .grid.five { grid-template-columns: repeat(4, 1fr); }
-      .cat-row { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
       .perks { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 860px) {
@@ -307,6 +323,7 @@ import { ProductImageComponent } from '../shared/product-image.component';
       .grid.five { grid-template-columns: repeat(2, 1fr); }
       .promos { grid-template-columns: 1fr; }
       .circle { width: 86px; height: 86px; }
+      .cat-row { grid-auto-columns: 92px; }
     }
     @media (max-width: 520px) {
       .banner { padding: 1.1rem; grid-template-columns: 1.5fr .8fr; }
@@ -347,9 +364,18 @@ export class HomeComponent implements OnInit {
   readonly dealCategories = computed(() =>
     this.categories().filter(c => this.products().some(p => p.category.id === c.id && p.image_url)).slice(0, 6));
 
+  /** the five products in the green "Best sellers" band: real hits first, products with photos before those without */
   readonly dealProducts = computed(() => {
-    if (this.tab() === 0) return this.bestSellers().slice(0, 5);
-    return this.products().filter(p => p.category.id === this.tab()).slice(0, 5);
+    const withPhoto = (p: Product) => (p.image_url ? 0 : 1);
+    if (this.tab() !== 0) {
+      return this.products().filter(p => p.category.id === this.tab()).sort((a, b) => withPhoto(a) - withPhoto(b)).slice(0, 5);
+    }
+    const hits = this.bestSellers().filter(p => p.image_url);
+    const taken = new Set(hits.map(p => p.id));
+    const fill = this.products().filter(p => p.image_url && !taken.has(p.id))
+      .sort((a, b) => (b.review_count - a.review_count) || (a.id - b.id));
+    const list = [...hits, ...fill].slice(0, 5);
+    return list.length ? list : this.bestSellers().slice(0, 5);   // a catalogue without any photos
   });
 
   readonly promos = computed(() => {
@@ -361,7 +387,9 @@ export class HomeComponent implements OnInit {
     return list.map(x => ({ ...x, product: this.bySku(x.sku)! })).filter(x => x.product);
   });
 
-  readonly shownCategories = computed(() => this.categories().filter(c => (c.product_count ?? 1) > 0));
+  readonly shownCategories = computed(() => this.categories()
+    .filter(c => (c.product_count ?? 1) > 0)
+    .sort((a, b) => Number(!this.coverOf(a)?.image_url) - Number(!this.coverOf(b)?.image_url)));
 
   /** one product per category, so the welcome banner does not repeat the same picture */
   readonly welcomeProducts = computed(() => {
@@ -369,6 +397,18 @@ export class HomeComponent implements OnInit {
     const picked = this.products().filter(p => !seen.has(p.category.id) && seen.add(p.category.id));
     return (picked.length >= 3 ? picked : this.products()).slice(0, 3);
   });
+
+  readonly recent = inject(RecentlyViewedService);
+  /** the last products this visitor opened that are still in the catalogue */
+  readonly recentProducts = computed(() => {
+    const byId = new Map(this.products().map(p => [p.id, p]));
+    return this.recent.ids().map(id => byId.get(id)).filter((p): p is Product => !!p).slice(0, 5);
+  });
+  readonly recentCopy = computed(() => ({
+    en: { title: 'Recently viewed', clear: 'Clear' },
+    ru: { title: 'Вы недавно смотрели', clear: 'Очистить' },
+    kk: { title: 'Жақында қаралғандар', clear: 'Тазалау' },
+  }[this.i.lang()]));
 
   readonly teaser = computed(() => ({
     en: { tag: 'Bonus programme', title: 'Treat Aisulu and Altai — get Sauda merch',

@@ -1,10 +1,7 @@
-"""A paid order line grants one review, regardless of its quantity."""
+"""A delivered, paid order line grants one review, regardless of quantity."""
 from rest_framework import serializers
 
 from .models import Order, OrderItem, Payment
-
-
-PURCHASED_ORDER_STATUSES = (Order.Status.PAID, Order.Status.SHIPPED, Order.Status.DELIVERED)
 
 
 class ReviewPurchaseSerializer(serializers.Serializer):
@@ -20,7 +17,7 @@ def eligible_purchases(user, product):
     return OrderItem.objects.filter(
         order__user=user,
         product=product,
-        order__status__in=PURCHASED_ORDER_STATUSES,
+        order__status=Order.Status.DELIVERED,
         order__payment__status=Payment.Status.PAID,
     )
 

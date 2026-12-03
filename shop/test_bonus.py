@@ -25,6 +25,9 @@ class BonusTests(TestCase):
     def state(self):
         return self.api.get("/api/bonus/").json()
 
+    def choose(self, character):
+        return self.api.post("/api/bonus/choose/", {"character": character}, format="json")
+
     def feed(self, character, treat, quantity):
         return self.api.post("/api/bonus/feed/", {"character": character, "treat": treat, "quantity": quantity},
                              format="json")
@@ -43,6 +46,7 @@ class BonusTests(TestCase):
 
     def test_feeding_moves_points_to_one_mascot(self):
         self.buy()
+        self.choose("aisulu")
         self.assertEqual(self.feed("aisulu", "kozhe", 2).status_code, 200)
         state = self.feed("aisulu", "kurt", 3).json()
         aisulu = next(c for c in state["characters"] if c["id"] == "aisulu")
@@ -54,6 +58,7 @@ class BonusTests(TestCase):
 
     def test_cannot_feed_more_than_earned_or_bad_values(self):
         self.buy()
+        self.choose("altai")
         self.assertEqual(self.feed("altai", "kozhe", 3).json()["detail"], "not_enough_treats")
         for bad in ({"character": "boss", "treat": "kurt", "quantity": 1},
                     {"character": "altai", "treat": "cake", "quantity": 1},
@@ -63,6 +68,7 @@ class BonusTests(TestCase):
 
     def test_claim_gift_once_and_staff_send_it(self):
         self.buy()
+        self.choose("altai")
         self.feed("altai", "kozhe", 2)
         locked = self.api.post("/api/bonus/claim/", {"gift": "altai_mug"}, format="json")
         self.assertEqual(locked.json()["detail"], "gift_locked")                 # needs 30 points
@@ -92,3 +98,22 @@ class BonusTests(TestCase):
         self.assertEqual(APIClient().get("/api/bonus/").status_code, 401)
         self.client.force_login(self.buyer)
         self.assertNotEqual(self.client.get("/staff/gifts/").status_code, 200)
+
+    def test_choose_a_friend_first_and_feed_only_that_friend(self):
+        self.buy()
+        self.assertIsNone(self.state()["chosen"])
+        self.assertEqual(self.feed("aisulu", "kurt", 1).json()["detail"], "choose_first")
+        self.assertEqual(self.choose("altai").json()["chosen"], "altai")
+        self.assertEqual(self.feed("aisulu", "kurt", 1).json()["detail"], "not_your_friend")
+        self.assertEqual(self.feed("altai", "kurt", 1).status_code, 200)
+        self.assertEqual(self.choose("boss").status_code, 400)
+
+    def test_switching_friends_keeps_their_points(self):
+        self.buy()
+        self.choose("aisulu")
+        self.feed("aisulu", "kozhe", 1)
+        state = self.choose("altai").json()
+        self.assertEqual(state["chosen"], "altai")
+        self.assertEqual(next(c for c in state["characters"] if c["id"] == "aisulu")["points"], 5)
+        self.feed("altai", "kozhe", 1)
+        self.assertEqual([c["points"] for c in self.state()["characters"]], [5, 5])
