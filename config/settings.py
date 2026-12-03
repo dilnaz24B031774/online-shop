@@ -37,11 +37,16 @@ load_env_file(BASE_DIR / ".env")
 
 
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get("SECRET_KEY", "django-insecure-q(&dj*)29wsgjq0unic%-)p(%fum2%eecmuv&it6w4e7jvwls1")
-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get("DEBUG", "1").lower() in ("1", "true", "yes")
+
+# The secret key is kept only in .env (never in the repository).
+# On a laptop (DEBUG=1) a local key is used if .env has none; on the server SECRET_KEY must be set.
+SECRET_KEY = os.environ.get("SECRET_KEY", "")
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured("SECRET_KEY is not set: add SECRET_KEY=... to .env on the server.")
+    SECRET_KEY = "local-development-key-not-secret"
 
 # DEBUG: any host, so a phone in the same Wi-Fi can open http://<laptop-ip>:8000 (QR payment from a phone)
 ALLOWED_HOSTS = ["*"] if DEBUG else os.environ.get("ALLOWED_HOSTS", "localhost").split(",")
