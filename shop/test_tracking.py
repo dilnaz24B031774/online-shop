@@ -257,7 +257,7 @@ class CourierGpsTests(TrackingFixture):
         self.api.credentials(HTTP_AUTHORIZATION="Bearer expired.unrelated.token")
         response = self.api.post(self.session_url, {"token": token}, format="json")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(set(response.json()), {"order_id", "courier_name", "order_status", "expires_at"})
+        self.assertEqual(set(response.json()), {"order_id", "courier_name", "order_status", "expires_at", "collect_cash"})
         self.assertNotIn(self.order.shipping_address, response.content.decode())
         self.assertLessEqual(self.tracking.share_expires_at or timezone.now(), timezone.now() + timedelta(hours=24))
         self.assertEqual(response["Cache-Control"], "no-store")

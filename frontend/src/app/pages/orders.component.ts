@@ -6,7 +6,9 @@ import { ApiService } from '../core/api.service';
 import { I18nService } from '../core/i18n.service';
 import { CurrencyService } from '../core/currency.service';
 import { Order } from '../core/models';
+import { CartService } from '../core/cart.service';
 import { CountdownComponent } from '../shared/countdown.component';
+import { LiveDeliveryComponent } from '../shared/live-delivery.component';
 import { PayLinkService } from '../core/pay-link.service';
 import { TRACKING_COPY } from '../core/tracking-copy';
 
@@ -17,7 +19,7 @@ import { TRACKING_COPY } from '../core/tracking-copy';
  */
 @Component({
   selector: 'app-orders',
-  imports: [RouterLink, DatePipe, CountdownComponent],
+  imports: [RouterLink, DatePipe, CountdownComponent, LiveDeliveryComponent],
   template: `
     <section class="wrap">
       <h2 class="page-title">{{ i.t('orders.title') }}</h2>
@@ -51,6 +53,13 @@ import { TRACKING_COPY } from '../core/tracking-copy';
                   <span class="it-name">
                     <a [routerLink]="['/product', it.product.id]">{{ i.pick(it.product) }}</a>
                     @if (it.refunded_quantity) { <small class="returned">{{ i.t('refund.returned', { n: it.refunded_quantity }) }}</small> }
+                    @if (it.review_id) {
+                      <span class="reviewed">{{ i.t('orders.reviewed') }}</span>
+                    } @else if (o.status === 'delivered' && o.payment_status === 'paid' && it.can_review) {
+                      <a class="review-link" [routerLink]="['/product', it.product.id]" [queryParams]="{ order_item: it.id }" fragment="reviews">{{ i.t('orders.leaveReview') }}</a>
+                    } @else if (o.status === 'paid' || o.status === 'shipped') {
+                      <small class="review-hint muted">{{ i.t('orders.reviewAfterDelivery') }}</small>
+                    }
                   </span>
                   <span class="muted">× {{ it.quantity }} · {{ money.format(it.unit_price) }}</span>
                   <span>{{ money.format(it.line_total) }}</span>
@@ -67,12 +76,29 @@ import { TRACKING_COPY } from '../core/tracking-copy';
               <strong class="sum">{{ money.format(o.total_amount) }}</strong>
             </footer>
 
-            @if (o.status === 'shipped' || o.status === 'delivered') {
+            @if (o.status === 'paid' || o.status === 'shipped') {
+              <!-- the courier on the map right here, no extra page -->
+              <app-live-delivery [orderId]="o.id" [startOpen]="o.status === 'shipped'" />
+            } @else if (o.status === 'delivered') {
               <div class="delivery-link-row">
                 <a class="btn btn-outline" [routerLink]="['/orders', o.id, 'tracking']">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01"/></svg>
                   {{ deliveryCopy().trackLink }} <span aria-hidden="true">↗</span>
                 </a>
+              </div>
+            }
+
+            @if (o.items.length) {
+              <div class="reorder-row">
+                <button type="button" class="btn btn-outline reorder" (click)="reorder(o)" [disabled]="busy()">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>
+                  {{ reorderCopy().button }}
+                </button>
+                @if (reordered()?.id === o.id) {
+                  <p class="reorder-note" role="status">{{ reordered()!.text }}
+                    @if (reordered()!.ok) { <a routerLink="/cart">{{ reorderCopy().toCart }} →</a> }
+                  </p>
+                }
               </div>
             }
 
@@ -147,6 +173,9 @@ import { TRACKING_COPY } from '../core/tracking-copy';
     .page-title { font-size: 1.5rem; margin-bottom: 1rem; }
     .s-expired { background: #f3eceb; color: #9a4a42; }
     .it-name { display: flex; flex-direction: column; min-width: 0; }
+    .review-link { align-self: flex-start; margin-top: .4rem; font-size: .9rem; font-weight: 600; }
+    .reviewed { margin-top: .4rem; color: var(--ok); font-size: .9rem; font-weight: 600; }
+    .review-hint { margin-top: .4rem; font-size: .875rem; font-weight: 400; }
     .returned { color: #466b9b; font-size: .78rem; font-weight: 600; }
     .refunds { margin-top: 1rem; border-radius: 12px; background: #f1f5fb; padding: .9rem 1.1rem; }
     .refunds-head { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; color: #2f4f7a; }
@@ -169,6 +198,11 @@ import { TRACKING_COPY } from '../core/tracking-copy';
     .p-failed { background: #fbecea; color: #aa4942; } .p-refunded { background: #e8eff9; color: #466b9b; }
     .order { margin-bottom: 1.2rem; }
     .delivery-link-row { margin-top: 1rem; }
+    .reorder-row { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin-top: 1rem; }
+    .reorder { display: inline-flex; align-items: center; gap: .5rem; font-size: .85rem; }
+    .reorder svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .reorder-note { margin: 0; font-size: .85rem; color: var(--green-700); }
+    .reorder-note a { font-weight: 700; margin-left: .3rem; }
     .delivery-link-row a { display: inline-flex; align-items: center; gap: .55rem; font-size: .85rem; }
     .delivery-link-row svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
     .complaint-row { margin-top: .8rem; font-size: .85rem; }
@@ -192,7 +226,7 @@ import { TRACKING_COPY } from '../core/tracking-copy';
 
     .items { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
     .items li { display: grid; grid-template-columns: 1fr auto 90px; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--line); }
-    .items li span:last-child { text-align: right; font-weight: 600; }
+    .items li > span:last-child { text-align: right; font-weight: 600; }
     footer { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; gap: 1rem; flex-wrap: wrap; }
     .sum { font-family: var(--font-display); font-size: 1.4rem; }
     .empty { text-align: center; }
@@ -222,6 +256,20 @@ export class OrdersComponent implements OnInit, OnDestroy {
   readonly message = signal('');
   readonly failMsg = signal('');
   readonly steps = ['paid', 'shipped', 'delivered'];
+  private cartService = inject(CartService);
+  /** result of "Order again" under the order it belongs to */
+  readonly reordered = signal<{ id: number; text: string; ok: boolean } | null>(null);
+  readonly reorderCopy = computed(() => ({
+    en: { button: 'Order again', toCart: 'Open cart', none: 'These products are no longer available.',
+          added: (n: number) => `${n} product${n === 1 ? '' : 's'} added to your cart.`,
+          limited: (list: string) => `Fewer left in stock: ${list}.`, skipped: (list: string) => `Not available: ${list}.` },
+    ru: { button: 'Повторить заказ', toCart: 'В корзину', none: 'Этих товаров больше нет в продаже.',
+          added: (n: number) => `Добавили в корзину: ${n} ${n === 1 ? 'товар' : n < 5 ? 'товара' : 'товаров'}.`,
+          limited: (list: string) => `Осталось меньше, чем в заказе: ${list}.`, skipped: (list: string) => `Нет в продаже: ${list}.` },
+    kk: { button: 'Тапсырысты қайталау', toCart: 'Себетке', none: 'Бұл тауарлар енді сатылмайды.',
+          added: (n: number) => `Себетке қосылды: ${n} тауар.`,
+          limited: (list: string) => `Тапсырыстағыдан азырақ қалды: ${list}.`, skipped: (list: string) => `Сатылымда жоқ: ${list}.` },
+  }[this.i.lang()]));
 
   ngOnInit() {
     this.links.ensure();
@@ -273,6 +321,30 @@ export class OrdersComponent implements OnInit, OnDestroy {
         this.orders.update(list => (list ?? []).map(x => (x.id === updated.id ? updated : x)));
         this.message.set(this.i.t('orders.cancelled', { n: updated.id, sum: this.money.format(updated.total_amount) }));
         this.confirmId.set(null);
+        this.busy.set(false);
+      },
+      error: e => {
+        this.failMsg.set(e.error?.detail ?? this.i.t('common.error'));
+        this.busy.set(false);
+      },
+    });
+  }
+
+  reorder(o: Order) {
+    this.busy.set(true);
+    this.failMsg.set('');
+    this.api.reorder(o.id).subscribe({
+      next: result => {
+        this.cartService.cart.set(result.cart);
+        const copy = this.reorderCopy();
+        const lang = this.i.lang();
+        const names = (list: { en: string; ru: string; kk: string }[]) => list.map(p => p[lang]).join(', ');
+        const parts: string[] = [];
+        const count = result.added.length + result.limited.length;
+        if (count) parts.push(copy.added(count));
+        if (result.limited.length) parts.push(copy.limited(names(result.limited)));
+        if (result.skipped.length) parts.push(copy.skipped(names(result.skipped)));
+        this.reordered.set({ id: o.id, ok: count > 0, text: count ? parts.join(' ') : copy.none });
         this.busy.set(false);
       },
       error: e => {

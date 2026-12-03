@@ -3,7 +3,8 @@
 Rules (change them here, everything else follows):
   * every full $10 of a paid order        -> 1 kurt          (1 point)
   * every full $50 of a paid order        -> 1 Nauryz kozhe  (5 points)
-  * treats are given to Aisulu or Altai; each mascot has its own goals and gifts.
+  * the customer chooses a friend - the girl Aisulu or the boy Altai - and treats that friend;
+    each friend has their own goals and gifts. Switching friends keeps points and gifts.
 Treats are counted from paid orders every time, so a refund or cancellation takes them back.
 """
 from decimal import Decimal
@@ -18,7 +19,7 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
-from .models import Address, BonusFeeding, GiftClaim, Notification, Order, Payment, User
+from .models import Address, BonusFeeding, BonusProfile, GiftClaim, Notification, Order, Payment, User
 
 KURT_EVERY = Decimal("10")
 KOZHE_EVERY = Decimal("50")
@@ -73,7 +74,8 @@ def bonus_state(user):
         next_goal = next((g["points"] for g in gifts if not g["unlocked"]), None)
         characters.append({"id": character, "points": points, "fed": fed[character], "next_goal": next_goal,
                            "gifts": gifts})
-    return {"earned": earned, "available": available, "characters": characters,
+    chosen = BonusProfile.objects.filter(user=user).values_list("character", flat=True).first()
+    return {"earned": earned, "available": available, "characters": characters, "chosen": chosen,
             "rules": {"kurt_every": str(KURT_EVERY), "kozhe_every": str(KOZHE_EVERY), "points": POINTS}}
 
 
@@ -107,9 +109,28 @@ def bonus_feed(request):
     character, treat, quantity = (data.validated_data[k] for k in ("character", "treat", "quantity"))
     with transaction.atomic():
         User.objects.select_for_update().get(pk=request.user.pk)      # one feeding at a time per customer
+        chosen = BonusProfile.objects.filter(user=request.user).values_list("character", flat=True).first()
+        if chosen is None:
+            return _no_store(Response({"detail": "choose_first"}, status=status.HTTP_400_BAD_REQUEST))
+        if chosen != character:
+            return _no_store(Response({"detail": "not_your_friend"}, status=status.HTTP_400_BAD_REQUEST))
         if quantity > bonus_state(request.user)["available"][treat]:
             return _no_store(Response({"detail": "not_enough_treats"}, status=status.HTTP_400_BAD_REQUEST))
         BonusFeeding.objects.create(user=request.user, character=character, treat=treat, quantity=quantity)
+    return _no_store(Response(bonus_state(request.user)))
+
+
+class ChooseSerializer(serializers.Serializer):
+    character = serializers.ChoiceField(choices=CHARACTERS)
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def bonus_choose(request):
+    """Pick the girl (Aisulu) or the boy (Altai). Can be changed later: points and gifts stay with each friend."""
+    data = ChooseSerializer(data=request.data)
+    data.is_valid(raise_exception=True)
+    BonusProfile.objects.update_or_create(user=request.user, defaults={"character": data.validated_data["character"]})
     return _no_store(Response(bonus_state(request.user)))
 
 

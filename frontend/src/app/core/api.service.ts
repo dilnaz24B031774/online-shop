@@ -17,6 +17,8 @@ export interface UsernameCheck {
   detail?: string;
   suggestions?: string[];
 }
+type ProductNames = { en: string; ru: string; kk: string };
+export interface ReorderResult { cart: Cart; added: ProductNames[]; limited: ProductNames[]; skipped: ProductNames[]; }
 
 export interface ProductQuery {
   q?: string; category?: string | number; sort?: string;
@@ -91,6 +93,11 @@ export class ApiService {
     return this.http.get<ProductDetail>(`${API_URL}/products/${id}/`);
   }
 
+  /** products like this one: same category, close price, in stock, with photos first */
+  similarProducts(id: number, limit = 8): Observable<Product[]> {
+    return this.http.get<Product[]>(`${API_URL}/products/${id}/similar/`, { params: { limit } });
+  }
+
   addReview(productId: number, rating: number, comment: string, photos: File[] = [], orderItemId?: number): Observable<Review> {
     const url = `${API_URL}/products/${productId}/reviews/`;
     if (!photos.length) {
@@ -121,6 +128,11 @@ export class ApiService {
     return this.http.post<{ detail: string }>(`${API_URL}/auth/password-reset/`, { email });
   }
 
+  /** public: is "Forgot password via Telegram" switched on in this shop? */
+  telegramRecoveryConfig(): Observable<{ configured: boolean; bot_username: string | null }> {
+    return this.http.get<{ configured: boolean; bot_username: string | null }>(`${API_URL}/auth/telegram/config/`);
+  }
+
   telegramStatus(): Observable<TelegramStatus> {
     return this.http.get<TelegramStatus>(`${API_URL}/me/telegram/`);
   }
@@ -143,6 +155,16 @@ export class ApiService {
 
   confirmPasswordReset(data: { uid: string; token: string; new_password: string; new_password_confirm: string }): Observable<{ detail: string }> {
     return this.http.post<{ detail: string }>(`${API_URL}/auth/password-reset/confirm/`, data);
+  }
+
+  /** "Sign in with Google": the client id, or null when the shop has not set it up */
+  googleConfig(): Observable<{ client_id: string | null }> {
+    return this.http.get<{ client_id: string | null }>(`${API_URL}/auth/google/config/`);
+  }
+
+  /** exchange Google's signed credential for the shop's own tokens */
+  googleLogin(credential: string) {
+    return this.http.post<{ user: User; created: boolean } & Tokens>(`${API_URL}/auth/google/`, { credential });
   }
 
   register(data: { username: string; email: string; password: string; first_name?: string }) {
@@ -279,6 +301,11 @@ export class ApiService {
 
   cancelOrder(id: number): Observable<Order> {
     return this.http.post<Order>(`${API_URL}/orders/${id}/cancel/`, {});
+  }
+
+  /** put the products of an old order back into the cart */
+  reorder(id: number): Observable<ReorderResult> {
+    return this.http.post<ReorderResult>(`${API_URL}/orders/${id}/reorder/`, {});
   }
 
    // favorites

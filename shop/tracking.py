@@ -21,7 +21,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
 from .geocoding import distance_m, geocode
-from .models import DeliveryTracking, Notification, Order
+from .models import DeliveryTracking, Notification, Order, Payment
 
 
 class DeliveryTrackingForm(forms.ModelForm):
@@ -300,8 +300,12 @@ def notify_if_near(tracking, order):
 @permission_classes([AllowAny])
 def courier_session(request):
     tracking, _ = _shared_tracking(request.data)
+    payment = Payment.objects.filter(order_id=tracking.order_id).first()
+    collect = (str(tracking.order.total_amount) if payment and payment.method == Payment.Method.CASH
+               and payment.status == Payment.Status.PENDING else None)
     response = Response({"order_id": tracking.order_id, "courier_name": tracking.courier_name,
-                         "order_status": tracking.order.status, "expires_at": tracking.share_expires_at})
+                         "order_status": tracking.order.status, "expires_at": tracking.share_expires_at,
+                         "collect_cash": collect})
     response["Cache-Control"] = "no-store"
     return response
 
@@ -336,5 +340,28 @@ def courier_location(request):
                                      "source", "updated_at"))
         notify_if_near(tracking, order)
     response = Response({"updated_at": tracking.position_updated_at})
+    response["Cache-Control"] = "no-store"
+    return response
+
+
+@api_view(["POST"])
+@authentication_classes([])
+@permission_classes([AllowAny])
+def courier_delivered(request):
+    """The courier handed the order over: mark it delivered, end location sharing and forget the position."""
+    from .services import fulfill_order          # services is heavy; keep tracking importable on its own
+    tracking, digest = _shared_tracking(request.data)
+    with transaction.atomic():
+        order = Order.objects.select_for_update().get(pk=tracking.order_id)
+        tracking = DeliveryTracking.objects.select_for_update().get(pk=tracking.pk)
+        tracking.order = order
+        _check_shared_tracking(tracking, digest)
+        fulfill_order(order, Order.Status.DELIVERED)
+        tracking.share_token_hash = tracking.share_expires_at = None
+        tracking.courier_lat = tracking.courier_lng = tracking.eta_minutes = None
+        tracking.position_accuracy = tracking.position_updated_at = None
+        tracking.source = DeliveryTracking.Source.MANUAL
+        tracking.save()
+    response = Response({"order_id": order.pk, "order_status": Order.Status.DELIVERED})
     response["Cache-Control"] = "no-store"
     return response

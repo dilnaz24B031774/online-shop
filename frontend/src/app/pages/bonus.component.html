@@ -12,7 +12,9 @@
         </ol>
       </div>
       <div class="hero-friends">
-        <app-mascot-3d who="both" [play]="heroPlay()" [label]="copy().names.aisulu + ', ' + copy().names.altai" />
+        @for (w of [heroWho()]; track w) {
+          <app-mascot-3d [who]="w" [play]="heroPlay()" [label]="w === 'both' ? copy().names.aisulu + ', ' + copy().names.altai : copy().names[w]" />
+        }
       </div>
     </header>
 
@@ -37,8 +39,28 @@
         }
       </section>
 
-      <div class="friends">
-        @for (c of s.characters; track c.id) {
+      @if (showChooser()) {
+        <section class="chooser" aria-labelledby="choose-title">
+          <h2 id="choose-title">{{ copy().chooseTitle }}</h2>
+          <p class="choose-text">{{ copy().chooseText }}</p>
+          <div class="choices">
+            @for (id of ids; track id) {
+              <button type="button" class="choice" [class.altai]="id === 'altai'" [class.current]="s.chosen === id"
+                      (click)="choose(id)" [disabled]="busy()">
+                <span class="choice-stage"><app-mascot-3d [who]="id" [label]="copy().names[id]" /></span>
+                <span class="kind">{{ copy().kind[id] }}</span>
+                <strong>{{ copy().names[id] }}</strong>
+                <small>{{ copy().roles[id] }}</small>
+                @if (pointsOf(id) > 0) { <small class="already">{{ copy().already(pointsOf(id)) }}</small> }
+                <span class="btn btn-primary pick">{{ copy().pick(copy().names[id]) }}</span>
+              </button>
+            }
+          </div>
+          @if (s.chosen) { <button type="button" class="btn btn-ghost stay" (click)="picking.set(false)">{{ copy().stay }}</button> }
+        </section>
+      } @else {
+      @if (friend(); as c) {
+      <div class="friends single">
           <article class="friend-card" [class.altai]="c.id === 'altai'" [class.cheering]="cheer()?.id === c.id">
             <div class="friend-top">
               <div class="portrait">
@@ -49,6 +71,10 @@
                 } }
               </div>
               <div class="friend-info">
+                <div class="friend-head">
+                  <span class="kind">{{ copy().yourFriend }} · {{ copy().kind[c.id] }}</span>
+                  <button type="button" class="switch" (click)="picking.set(true)" [title]="copy().changeNote">⇄ {{ copy().change }}</button>
+                </div>
                 <h2>{{ copy().names[c.id] }}</h2>
                 <p class="role">{{ copy().roles[c.id] }}</p>
                 <p class="points"><strong>{{ c.points }}</strong> {{ copy().points }}</p>
@@ -95,8 +121,9 @@
               }
             </ul>
           </article>
-        }
       </div>
+      }
+      }
     }
   </div>
 </div>

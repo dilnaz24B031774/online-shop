@@ -7,6 +7,7 @@ export interface CourierSession {
   courier_name: string;
   order_status: string;
   expires_at: string;
+  collect_cash: string | null;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -15,6 +16,10 @@ export class CourierService {
 
   session(token: string) {
     return this.http.post<CourierSession>(`${API_URL}/courier/session/`, { token });
+  }
+
+  delivered(token: string) {
+    return this.http.post<{ order_id: number; order_status: string }>(`${API_URL}/courier/delivered/`, { token });
   }
 
   locate(token: string, position: GeolocationPosition) {

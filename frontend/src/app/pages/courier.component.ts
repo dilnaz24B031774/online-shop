@@ -26,6 +26,10 @@ export class CourierComponent {
   readonly error = signal<CourierError | ''>('');
   readonly sentAt = signal<string | null>(null);
   readonly accuracy = signal<number | null>(null);
+  readonly confirming = signal(false);
+  readonly finishing = signal(false);
+  readonly done = signal(false);
+  readonly finishError = signal(false);
   private token = '';
   private generation = 0;
   private timer?: ReturnType<typeof setInterval>;
@@ -79,6 +83,22 @@ export class CourierComponent {
     return new Intl.DateTimeFormat({ ru: 'ru-RU', kk: 'kk-KZ', en: 'en-US' }[this.i.lang()], {
       hour: '2-digit', minute: '2-digit', second: '2-digit',
     }).format(new Date(value));
+  }
+
+  /** the courier handed the order over */
+  finish() {
+    if (this.finishing() || !this.session()) return;
+    this.finishing.set(true);
+    this.finishError.set(false);
+    this.api.delivered(this.token).pipe(
+      takeUntilDestroyed(this.destroyRef), finalize(() => this.finishing.set(false)),
+    ).subscribe({
+      next: () => { this.stop(); this.confirming.set(false); this.done.set(true); },
+      error: (error: HttpErrorResponse) => {
+        if (error.status === 403 || error.status === 410) this.failure(error);
+        else this.finishError.set(true);
+      },
+    });
   }
 
   errorText() {

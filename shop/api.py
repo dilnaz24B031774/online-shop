@@ -135,6 +135,39 @@ def product_detail(request, pk):
 
 @api_view(["GET"])
 @permission_classes([AllowAny])
+def similar_products(request, pk):
+    """GET /api/products/<id>/similar/?limit=8 - products like this one for the product page.
+
+    Same category first: in stock, with a photo, the same brand and the closest price come first.
+    A small category is filled up with products of a similar price from other categories.
+    """
+    from django.db.models import BooleanField, Case, F, Value, When
+    from django.db.models.functions import Abs
+    product = get_object_or_404(_products(), pk=pk)
+    try:
+        limit = max(1, min(12, int(request.GET.get("limit", 8))))
+    except ValueError:
+        limit = 8
+    ranked = (_products().exclude(pk=product.pk)
+              .annotate(in_stock=Case(When(stock_quantity__gt=0, then=Value(True)), default=Value(False),
+                                      output_field=BooleanField()),
+                        has_photo=Case(When(image_url="", then=Value(False)), default=Value(True),
+                                       output_field=BooleanField()),
+                        same_brand=(Case(When(brand__iexact=product.brand, then=Value(True)), default=Value(False),
+                                         output_field=BooleanField()) if product.brand
+                                    else Value(False, output_field=BooleanField())),
+                        price_gap=Abs(F("price") - product.price)))
+    same = list(ranked.filter(category=product.category)
+                .order_by("-in_stock", "-has_photo", "-same_brand", "price_gap", "id")[:limit])
+    if len(same) < limit:
+        taken = [p.pk for p in same]
+        same += list(ranked.exclude(pk__in=taken).filter(stock_quantity__gt=0).exclude(image_url="")
+                     .order_by("price_gap", "-review_count", "id")[:limit - len(same)])   # similar price
+    return Response(ProductSerializer(same, many=True).data)
+
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
 def best_sellers(request):
     """GET /api/products/best-sellers/?limit=4  (1..12)"""
     try:
@@ -166,7 +199,7 @@ def search(request):
 def add_review(request, pk):
     product = get_object_or_404(Product, pk=pk, is_active=True, category__is_active=True)
     duplicate = {"code": "review_exists", "detail": "You have already reviewed this purchase."}
-    purchase_required = {"code": "purchase_required", "detail": "Buy and pay for this product before leaving a review."}
+    purchase_required = {"code": "purchase_required", "detail": "Reviews are available after the product is delivered and paid for."}
     serializer = ReviewSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)
     photos = request.FILES.getlist("photos")      # sent as multipart/form-data, up to 3
@@ -379,7 +412,7 @@ def my_orders(request):
 
 def _order_qs():
     return (Order.objects.select_related("payment", "payment__qr", "promo_code")
-            .prefetch_related("items__product__category", "refunds__order_item__product"))
+            .prefetch_related("items__product__category", "items__review", "refunds__order_item__product"))
 
 
 @api_view(["POST"])
@@ -392,6 +425,37 @@ def cancel_order(request, pk):
     except services.CancelNotAllowedError as e:
         return Response({"detail": str(e)}, status=400)
     return Response(OrderSerializer(_order_qs().get(pk=order.pk)).data)
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def reorder(request, pk):
+    """POST /api/orders/<id>/reorder/ - put the products of an old order back into the cart.
+
+    Products that are no longer sold are skipped; quantities are limited by what is in stock
+    (together with what is already in the cart). Nothing is ordered or paid here.
+    """
+    order = get_object_or_404(Order, pk=pk, user=request.user)
+    added, limited, skipped = [], [], []
+    with transaction.atomic():
+        items = order.items.select_related("product__category").order_by("id")
+        for item in items:
+            product = item.product
+            names = {"en": product.name_en, "ru": product.name_ru or product.name_en, "kk": product.name_kk or product.name_en}
+            if not product.is_active or not product.category.is_active or product.stock_quantity <= 0:
+                skipped.append(names)
+                continue
+            line = CartItem.objects.select_for_update().filter(user=request.user, product=product).first()
+            in_cart = line.quantity if line else 0
+            wanted = in_cart + item.quantity
+            quantity = min(wanted, product.stock_quantity)
+            if quantity <= in_cart:
+                limited.append(names)
+                continue
+            CartItem.objects.update_or_create(user=request.user, product=product, defaults={"quantity": quantity})
+            (limited if quantity < wanted else added).append(names)
+    cart = _cart_response(request.user).data
+    return Response({"cart": cart, "added": added, "limited": limited, "skipped": skipped})
 
 
 @api_view(["POST"])

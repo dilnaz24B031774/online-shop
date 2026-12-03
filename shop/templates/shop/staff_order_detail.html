@@ -126,6 +126,7 @@
         <label for="courier-link"><strong>Ссылка для назначенного курьера</strong></label>
         <input id="courier-link" type="text" value="{{ courier_link }}" readonly autocomplete="off">
         <p class="section-note">Скопируйте и передайте только курьеру этого заказа. Показана один раз, действует до {{ courier_link_expires|date:'d.m.Y H:i' }}. Ссылку не публикуйте.</p>
+        {% if courier_link_warning %}<p class="message warning" role="alert">{{ courier_link_warning }}</p>{% endif %}
         <a class="button secondary" href="{{ courier_link }}" target="_blank" rel="noopener noreferrer">Открыть страницу курьера</a>
       </div>
       {% endif %}

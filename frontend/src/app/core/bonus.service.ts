@@ -25,6 +25,7 @@ export interface BonusState {
   earned: Record<Treat, number>;
   available: Record<Treat, number>;
   characters: BonusCharacter[];
+  chosen: BonusCharacterId | null;
   rules: { kurt_every: string; kozhe_every: string; points: Record<Treat, number> };
 }
 
@@ -38,6 +39,11 @@ export class BonusService {
 
   feed(character: BonusCharacterId, treat: Treat, quantity: number) {
     return this.http.post<BonusState>(`${API_URL}/bonus/feed/`, { character, treat, quantity });
+  }
+
+  /** pick the girl (aisulu) or the boy (altai) */
+  choose(character: BonusCharacterId) {
+    return this.http.post<BonusState>(`${API_URL}/bonus/choose/`, { character });
   }
 
   claim(gift: string, address = '') {

@@ -52,7 +52,7 @@
               <strong>{{ auth.user()?.first_name || auth.user()?.username }}</strong>
             </span>
           </a>
-          <button type="button" class="logout" (click)="auth.logout()">{{ i.t('nav.logout') }}</button>
+          <!-- "Sign out" lives in Settings and in the profile menu, so it is not pressed by accident -->
         </div>
        <a routerLink="/profile" [queryParams]="{ tab: 'favorites' }" class="fav-link" [attr.aria-label]="i.t('nav.favorites')">
           <span class="cart-icon">
@@ -98,11 +98,7 @@
       <span class="spacer"></span>
       @if (auth.isLoggedIn()) { <a routerLink="/bonus" routerLinkActive="active" class="strong bonus-link">{{ i.lang() === 'ru' ? 'Бонусы' : i.lang() === 'kk' ? 'Бонустар' : 'Bonuses' }}</a> }
       <a routerLink="/support" routerLinkActive="active" class="strong">{{ i.lang() === 'ru' ? 'Поддержка' : i.lang() === 'kk' ? 'Қолдау' : 'Support' }}</a>
-      <!-- "My orders" is not a separate tab anymore: it lives inside the profile -->
-      @if (auth.isLoggedIn()) {
-        <a routerLink="/settings" routerLinkActive="active" class="strong">{{ i.t('nav.settings') }}</a>
-        <a routerLink="/complaints" routerLinkActive="active" class="strong">{{ i.t('nav.complaints') }}</a>
-      }
+      <!-- settings, orders and complaints live in the profile menu and the footer, so this bar stays short -->
       @if (auth.user()?.role === 'admin' || auth.user()?.role === 'manager') {
         <a [href]="adminUrl" target="_blank" rel="noopener" class="strong">{{ i.t('nav.admin') }}</a>
       }
@@ -114,7 +110,9 @@
 <main>
   <router-outlet />
 </main>
+<app-toast-host />
 @if (!payPage()) {
+<app-bottom-nav />
 <app-assistant />
 
 <footer class="foot">

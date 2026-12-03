@@ -129,8 +129,11 @@ interface ChatMessage {
     .input button[disabled] { opacity: .45; cursor: default; }
     .input svg { width: 20px; height: 20px; fill: var(--green-900); }
 
+    @media (max-width: 720px) {
+      :host { bottom: calc(78px + env(safe-area-inset-bottom)); }      /* above the phone tab bar */
+    }
     @media (max-width: 560px) {
-      :host { right: 12px; bottom: 12px; }
+      :host { right: 12px; }
       .fab span { display: none; }
       .fab { padding: .9rem; }
     }

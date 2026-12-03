@@ -1,4 +1,4 @@
-"""One paid order line grants one review; a later purchase grants another."""
+"""One delivered, paid order line grants one review; a later purchase grants another."""
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 from unittest.mock import patch
@@ -12,7 +12,7 @@ from .models import Category, Order, OrderItem, Payment, Product, Review, User
 from .services import cancel_order, fulfill_order
 
 
-def make_purchase(user, product, *, quantity=1, order_status=Order.Status.PAID,
+def make_purchase(user, product, *, quantity=1, order_status=Order.Status.DELIVERED,
                   payment_status=Payment.Status.PAID):
     amount = product.price * quantity
     order = Order.objects.create(user=user, shipping_address="Almaty", status=order_status, total_amount=amount)
@@ -117,10 +117,12 @@ class ProductReviewTests(TestCase):
                 self.assertIn("order_item_id", response.json())
         self.assertFalse(Review.objects.exists())
 
-    def test_only_paid_and_non_cancelled_orders_grant_reviews(self):
+    def test_only_delivered_and_paid_orders_grant_reviews(self):
         rejected = (
             (Order.Status.PENDING, Payment.Status.PENDING),
             (Order.Status.PENDING, Payment.Status.PAID),
+            (Order.Status.PAID, Payment.Status.PAID),
+            (Order.Status.SHIPPED, Payment.Status.PAID),
             (Order.Status.PAID, Payment.Status.PENDING),
             (Order.Status.SHIPPED, Payment.Status.PENDING),
             (Order.Status.DELIVERED, Payment.Status.PENDING),
@@ -128,23 +130,60 @@ class ProductReviewTests(TestCase):
             (Order.Status.CANCELLED, Payment.Status.REFUNDED),
             (Order.Status.PAID, Payment.Status.FAILED),
             (Order.Status.PAID, Payment.Status.REFUNDED),
+            (Order.Status.DELIVERED, Payment.Status.FAILED),
+            (Order.Status.DELIVERED, Payment.Status.REFUNDED),
         )
         for order_status, payment_status in rejected:
             with self.subTest(order_status=order_status, payment_status=payment_status):
                 item = make_purchase(self.user, self.product, order_status=order_status, payment_status=payment_status)
                 self.assertEqual(self.submit(order_item_id=item.pk).status_code, 403)
+                self.assertFalse(self.eligibility()["can_review"])
         self.assertEqual(self.eligibility()["remaining_purchases"], 0)
         self.assertFalse(Review.objects.exists())
-        for order_status in (Order.Status.PAID, Order.Status.SHIPPED, Order.Status.DELIVERED):
-            item = make_purchase(self.user, self.product, order_status=order_status)
-            self.assertEqual(self.submit(order_item_id=item.pk).status_code, 201)
+        item = make_purchase(self.user, self.product)
+        self.assertEqual(self.submit(order_item_id=item.pk).status_code, 201)
 
     def test_cancelled_paid_purchase_cannot_be_reviewed(self):
-        item = make_purchase(self.user, self.product)
-        self.assertTrue(self.eligibility()["can_review"])
+        item = make_purchase(self.user, self.product, order_status=Order.Status.PAID)
         cancel_order(item.order)
         self.assertEqual(self.submit(order_item_id=item.pk).status_code, 403)
         self.assertEqual(self.eligibility()["reason"], "purchase_required")
+
+    def test_card_purchase_unlocks_review_when_delivery_is_confirmed(self):
+        item = make_purchase(self.user, self.product, order_status=Order.Status.PAID)
+        self.assertFalse(self.eligibility()["can_review"])
+        self.assertEqual(self.submit(order_item_id=item.pk).status_code, 403)
+        fulfill_order(item.order, Order.Status.SHIPPED)
+        self.assertFalse(self.eligibility()["can_review"])
+        self.assertEqual(self.submit(order_item_id=item.pk).status_code, 403)
+        fulfill_order(item.order, Order.Status.DELIVERED)
+        self.assertTrue(self.eligibility()["can_review"])
+        self.assertEqual(self.submit(order_item_id=item.pk).status_code, 201)
+
+    def test_orders_expose_review_action_only_for_eligible_owned_items(self):
+        paid = make_purchase(self.user, self.product, order_status=Order.Status.PAID)
+        shipped = make_purchase(self.user, self.product, order_status=Order.Status.SHIPPED)
+        delivered = make_purchase(self.user, self.product)
+        unpaid = make_purchase(self.user, self.product, payment_status=Payment.Status.PENDING)
+        reviewed = make_purchase(self.user, self.product)
+        review = Review.objects.create(user=self.user, product=self.product, order_item=reviewed, rating=4)
+        theirs = make_purchase(self.other, self.product)
+        orders = self.api.get("/api/orders/")
+        self.assertEqual(orders.status_code, 200)
+        items = {item["id"]: item for order in orders.json() for item in order["items"]}
+        self.assertNotIn(theirs.pk, items)
+        for item in (paid, shipped, unpaid):
+            self.assertFalse(items[item.pk]["can_review"])
+            self.assertIsNone(items[item.pk]["review_id"])
+        self.assertTrue(items[delivered.pk]["can_review"])
+        self.assertIsNone(items[delivered.pk]["review_id"])
+        self.assertFalse(items[reviewed.pk]["can_review"])
+        self.assertEqual(items[reviewed.pk]["review_id"], review.pk)
+        self.assertEqual(self.submit(order_item_id=delivered.pk).status_code, 201)
+        orders = self.api.get("/api/orders/").json()
+        item = next(item for order in orders for item in order["items"] if item["id"] == delivered.pk)
+        self.assertFalse(item["can_review"])
+        self.assertEqual(item["review_id"], Review.objects.get(order_item=delivered).pk)
 
     def test_cash_on_delivery_grants_review_only_after_courier_collects_payment(self):
         item = make_purchase(self.user, self.product, order_status=Order.Status.PENDING,

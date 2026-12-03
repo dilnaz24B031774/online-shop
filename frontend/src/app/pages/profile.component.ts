@@ -41,6 +41,10 @@ import { OrdersComponent } from './orders.component';
             @if (fav.count() > 0) { <span class="badge">{{ fav.count() }}</span> }
           </a>
           <a routerLink="/cart" class="btn btn-ghost btn-block">{{ i.t('nav.cart') }}</a>
+          <a routerLink="/bonus" class="btn btn-ghost btn-block">{{ i.lang() === 'ru' ? 'Бонусы' : i.lang() === 'kk' ? 'Бонустар' : 'Bonuses' }}</a>
+          <a routerLink="/settings" class="btn btn-ghost btn-block">{{ i.t('nav.settings') }}</a>
+          <a routerLink="/complaints" class="btn btn-ghost btn-block">{{ i.t('nav.complaints') }}</a>
+          <button type="button" class="btn btn-ghost btn-block sign-out" (click)="auth.logout()">{{ i.t('nav.logout') }}</button>
         </aside>
 
         <div class="main">
@@ -112,6 +116,8 @@ import { OrdersComponent } from './orders.component';
   styles: [`
     .cust-no { display: inline-block; margin: .1rem 0 .4rem; padding: .2em .7em; border-radius: 999px; background: var(--soft);
                color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .02em; }
+    .sign-out { color: var(--red); margin-top: .6rem; }
+    .sign-out:hover { background: #fbe9ec; }
     .layout { display: grid; grid-template-columns: 280px 1fr; gap: 1.6rem; align-items: start; }
     .me { display: flex; flex-direction: column; align-items: center; gap: .5rem; text-align: center; }
     .avatar {

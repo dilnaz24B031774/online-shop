@@ -112,6 +112,8 @@ export interface OrderItem {
   unit_price: string;
   line_total: string;
   refunded_quantity?: number;
+  can_review: boolean;
+  review_id: number | null;
 }
 
 export interface Order {

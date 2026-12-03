@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, effect, inject, input, signal, untracked } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, effect, ElementRef, inject, Injector, input, signal, untracked, ViewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DOCUMENT, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -10,16 +10,19 @@ import { AuthService } from '../core/auth.service';
 import { CartService } from '../core/cart.service';
 import { I18nService } from '../core/i18n.service';
 import { CurrencyService } from '../core/currency.service';
-import { ProductDetail } from '../core/models';
+import { Product, ProductDetail } from '../core/models';
 import { ProductImageComponent } from '../shared/product-image.component';
 import { StarsComponent } from '../shared/stars.component';
 import { FavoritesService } from '../core/favorites.service';
 import { NotifyButtonComponent } from '../shared/notify-button.component';
 import { RegionService } from '../core/region.service';
 
+import { ToastService } from '../core/toast.service';
+import { RecentlyViewedService } from '../core/recently-viewed.service';
+import { ProductCardComponent } from '../shared/product-card.component';
 @Component({
   selector: 'app-product',
-  imports: [RouterLink, FormsModule, DatePipe, ProductImageComponent, StarsComponent, NotifyButtonComponent],
+  imports: [RouterLink, FormsModule, DatePipe, ProductImageComponent, StarsComponent, NotifyButtonComponent, ProductCardComponent],
   template: `
     <div class="container page">
       <a routerLink="/catalog" class="back">← {{ i.t('product.back') }}</a>
@@ -111,7 +114,22 @@ import { RegionService } from '../core/region.service';
           </div>
         </div>
 
-        <section class="reviews">
+        @if (similar().length) {
+          <section class="similar" aria-labelledby="similar-title">
+            <div class="similar-head">
+              <h2 id="similar-title">{{ similarCopy().title }}</h2>
+              <div class="similar-arrows">
+                <button type="button" (click)="scrollSimilar(-1)" [attr.aria-label]="similarCopy().prev">‹</button>
+                <button type="button" (click)="scrollSimilar(1)" [attr.aria-label]="similarCopy().next">›</button>
+              </div>
+            </div>
+            <div class="similar-row" #similarRow>
+              @for (item of similar(); track item.id) { <app-product-card [product]="item" /> }
+            </div>
+          </section>
+        }
+
+        <section id="reviews" class="reviews">
           <h2>{{ i.t('product.reviews') }} ({{ p.reviews.length }})</h2>
           <div class="rev-grid">
             <div class="list">
@@ -236,6 +254,22 @@ import { RegionService } from '../core/region.service';
     </div>
   `,
   styles: [`
+    .similar { margin-top: 2.6rem; }
+    .similar-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+    .similar-head h2 { margin: 0; }
+    .similar-arrows { display: flex; gap: .4rem; }
+    .similar-arrows button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface);
+      color: var(--text); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+    .similar-arrows button:hover { border-color: var(--green-700); color: var(--green-700); }
+    .similar-row { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 4 * 16px) / 5); gap: 16px;
+      overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+    .similar-row::-webkit-scrollbar { display: none; }
+    .similar-row > * { scroll-snap-align: start; }
+    @media (max-width: 1000px) { .similar-row { grid-auto-columns: calc((100% - 2 * 16px) / 3); } }
+    @media (max-width: 620px) {
+      .similar-row { grid-auto-columns: 62%; gap: 12px; }
+      .similar-arrows { display: none; }
+    }
     .back { display: inline-block; margin-bottom: 1.2rem; font-weight: 600; }
     .top { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
     .delivery { margin-top: .9rem; width: 100%; display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; text-align: left;
@@ -275,7 +309,7 @@ import { RegionService } from '../core/region.service';
     .in-cart { margin: .8rem 0 0; color: var(--teal-dark); font-weight: 600; }
     .alert { margin-top: 1rem; margin-bottom: 0; }
 
-    .reviews { margin-top: 3rem; }
+    .reviews { margin-top: 3rem; scroll-margin-top: 6rem; }
     .rev-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; align-items: start; }
     .list { display: flex; flex-direction: column; gap: 1rem; }
     .review { padding: 1.1rem 1.3rem; }
@@ -335,12 +369,25 @@ export class ProductComponent {
   readonly region = inject(RegionService);
   private api = inject(ApiService);
   private router = inject(Router);
+  private toast = inject(ToastService);
+  private recent = inject(RecentlyViewedService);
   private doc = inject(DOCUMENT);
   private destroyRef = inject(DestroyRef);
+  private injector = inject(Injector);
 
   readonly id = input.required<string>();   // from /product/:id
+  readonly reviewPurchase = input<string | undefined>(undefined, { alias: 'order_item' });
 
   readonly product = signal<ProductDetail | null>(null);
+  /** "You may also like" under the product */
+  readonly similar = signal<Product[]>([]);
+  readonly similarCopy = computed(() => ({
+    en: { title: 'Similar products', prev: 'Previous', next: 'Next' },
+    ru: { title: 'Похожие товары', prev: 'Назад', next: 'Дальше' },
+    kk: { title: 'Ұқсас тауарлар', prev: 'Артқа', next: 'Әрі қарай' },
+  }[this.i.lang()]));
+  @ViewChild('similarRow') private similarRow?: ElementRef<HTMLDivElement>;
+  private similarFor = 0;
   readonly photo = signal<string | null>(null);   // photo picked in the gallery
   readonly error = signal(false);
   readonly qty = signal(1);
@@ -385,6 +432,14 @@ export class ProductComponent {
         this.reviewRequest?.unsubscribe();
       });
     });
+    effect(() => {
+      const requested = this.requestedPurchase();
+      untracked(() => {
+        if (requested !== null && this.eligibility()?.purchases.some(purchase => purchase.order_item_id === requested)) {
+          this.choosePurchase(requested);
+        }
+      });
+    });
   }
 
   refreshProduct() {
@@ -392,8 +447,15 @@ export class ProductComponent {
   }
 
   choosePurchase(orderItemId: number) {
+    if (!this.eligibility()?.purchases.some(purchase => purchase.order_item_id === orderItemId)) return;
     this.selectedPurchase.set(orderItemId);
     this.reviewMsg.set('');
+  }
+
+  private requestedPurchase(): number | null {
+    const value = this.reviewPurchase();
+    const id = Number(value);
+    return value && /^[1-9]\d*$/.test(value) && Number.isSafeInteger(id) ? id : null;
   }
 
   private load(context: string, resetQuantity = false) {
@@ -407,11 +469,16 @@ export class ProductComponent {
       next: p => {
         if (this.context() !== context) return;
         this.product.set(p);
+        this.recent.add(p.id);
         if (resetQuantity) { this.qty.set(1); this.photo.set(null); }
         const purchases = p.review_eligibility?.purchases ?? [];
-        if (!purchases.some(purchase => purchase.order_item_id === this.selectedPurchase())) {
-          this.selectedPurchase.set(purchases[0]?.order_item_id ?? null);
+        const preferred = this.selectedPurchase() ?? this.requestedPurchase();
+        this.selectedPurchase.set(purchases.find(purchase => purchase.order_item_id === preferred)?.order_item_id
+          ?? purchases[0]?.order_item_id ?? null);
+        if (resetQuantity && this.router.parseUrl(this.router.url).fragment === 'reviews') {
+          afterNextRender(() => this.doc.getElementById('reviews')?.scrollIntoView({ block: 'start' }), { injector: this.injector });
         }
+        this.loadSimilar(p.id);                       // last: an extra, never in the way of the product itself
       },
       error: () => {
         if (this.context() !== context) return;
@@ -429,9 +496,29 @@ export class ProductComponent {
     this.busy.set(true);
     this.cartError.set('');
     this.cart.add(p.id, this.qty()).subscribe({
-      next: () => this.busy.set(false),
+      next: () => {
+        this.busy.set(false);
+        const lang = this.i.lang();
+        this.toast.show(`${this.i.pick(p)} × ${this.qty()} — ${lang === 'ru' ? 'в корзине' : lang === 'kk' ? 'себетте' : 'added to cart'}`,
+          'ok', { label: lang === 'ru' ? 'В корзину' : lang === 'kk' ? 'Себетке' : 'Open cart', url: '/cart' });
+      },
       error: e => { this.busy.set(false); this.cartError.set(e.error?.detail ?? this.i.t('common.error')); },
     });
+  }
+
+  private loadSimilar(id: number) {
+    if (this.similarFor === id) return;
+    this.similarFor = id;
+    this.similar.set([]);
+    this.api.similarProducts?.(id)?.subscribe({
+      next: list => { if (this.similarFor === id) this.similar.set(list); },
+      error: () => {},                                  // the product page works without it
+    });
+  }
+
+  scrollSimilar(direction: number) {
+    const row = this.similarRow?.nativeElement;
+    row?.scrollBy({ left: direction * row.clientWidth * 0.85, behavior: 'smooth' });
   }
 
   addPhotos(event: Event) {

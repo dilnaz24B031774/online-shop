@@ -18,7 +18,7 @@ class PurchaseReviewValidationTests(TestCase):
         cls.product = Product.objects.create(category=category, sku="REVIEW-MODEL-1", name_en="First", price="10.00")
         cls.second = Product.objects.create(category=category, sku="REVIEW-MODEL-2", name_en="Second", price="10.00")
 
-    def purchase(self, *, user=None, product=None, order_status=Order.Status.PAID,
+    def purchase(self, *, user=None, product=None, order_status=Order.Status.DELIVERED,
                  payment_status=Payment.Status.PAID, with_payment=True):
         order = Order.objects.create(
             user=user or self.user, status=order_status, total_amount="10.00", shipping_address="Review address",
@@ -49,9 +49,11 @@ class PurchaseReviewValidationTests(TestCase):
             self.review(self.purchase(product=self.second)).full_clean()
         self.assertIn("product", error.exception.message_dict)
 
-    def test_unpaid_cancelled_refunded_and_missing_payments_are_rejected(self):
+    def test_undelivered_unpaid_cancelled_refunded_and_missing_payments_are_rejected(self):
         cases = (
             (Order.Status.PENDING, Payment.Status.PENDING),
+            (Order.Status.PAID, Payment.Status.PAID),
+            (Order.Status.SHIPPED, Payment.Status.PAID),
             (Order.Status.CANCELLED, Payment.Status.REFUNDED),
             (Order.Status.PAID, Payment.Status.FAILED),
             (Order.Status.DELIVERED, Payment.Status.PENDING),
@@ -67,13 +69,11 @@ class PurchaseReviewValidationTests(TestCase):
             self.review(self.purchase(with_payment=False)).full_clean()
         self.assertIn("order_item", error.exception.message_dict)
 
-    def test_paid_shipped_and_delivered_purchases_allow_review(self):
-        for status in (Order.Status.PAID, Order.Status.SHIPPED, Order.Status.DELIVERED):
-            with self.subTest(status=status):
-                review = self.review(self.purchase(order_status=status))
-                review.full_clean()
-                review.save()
-        self.assertEqual(Review.objects.count(), 3)
+    def test_delivered_paid_purchase_allows_review(self):
+        review = self.review(self.purchase())
+        review.full_clean()
+        review.save()
+        self.assertEqual(Review.objects.count(), 1)
 
     def test_published_review_author_product_and_purchase_are_immutable(self):
         item = self.purchase()
@@ -117,7 +117,7 @@ class PurchaseReviewValidationTests(TestCase):
 
 
 class SeedPurchaseReviewIntegrityTests(TestCase):
-    def test_seeded_reviews_are_backed_by_distinct_owned_paid_purchases(self):
+    def test_seeded_reviews_are_backed_by_distinct_owned_delivered_paid_purchases(self):
         call_command("seed_shop", stdout=StringIO())
         reviews = list(Review.objects.select_related("order_item__order__payment"))
         self.assertGreater(len(reviews), 0)
@@ -128,6 +128,6 @@ class SeedPurchaseReviewIntegrityTests(TestCase):
                 purchase = review.order_item
                 self.assertEqual(purchase.order.user_id, review.user_id)
                 self.assertEqual(purchase.product_id, review.product_id)
-                self.assertIn(purchase.order.status, (Order.Status.PAID, Order.Status.SHIPPED, Order.Status.DELIVERED))
+                self.assertEqual(purchase.order.status, Order.Status.DELIVERED)
                 self.assertEqual(purchase.order.payment.status, Payment.Status.PAID)
                 self.assertLessEqual(purchase.order.payment.paid_at, review.created_at)

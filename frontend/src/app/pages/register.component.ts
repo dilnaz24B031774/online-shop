@@ -6,10 +6,11 @@ import { ApiService, UsernameCheck } from '../core/api.service';
 import { AuthService } from '../core/auth.service';
 import { I18nService } from '../core/i18n.service';
 import { AuthAsideComponent } from '../shared/auth-aside.component';
+import { GoogleSigninComponent } from '../shared/google-signin.component';
 
 @Component({
   selector: 'app-register',
-  imports: [FormsModule, RouterLink, AuthAsideComponent],
+  imports: [FormsModule, RouterLink, AuthAsideComponent, GoogleSigninComponent],
   template: `
     <div class="container page">
       <div class="auth panel">
@@ -67,7 +68,9 @@ import { AuthAsideComponent } from '../shared/auth-aside.component';
           </div>
           <button class="btn btn-primary btn-block" type="submit"
                   [disabled]="busy()">{{ i.t('auth.register') }}</button>
-          <p class="switch">{{ i.t('auth.haveAccount') }} <a routerLink="/login" [queryParams]="{ returnUrl: returnUrl() || '/' }">{{ i.t('auth.login') }}</a></p>
+          <app-google-signin [returnUrl]="safeReturnUrl()" />
+
+          <p class="switch">{{ i.t('auth.haveAccount') }} <a routerLink="/login" [queryParams]="{ returnUrl: safeReturnUrl() }">{{ i.t('auth.login') }}</a></p>
         </form>
       </div>
     </div>
@@ -100,6 +103,12 @@ export class RegisterComponent implements OnDestroy {
   private router = inject(Router);
 
   readonly returnUrl = input<string>('/');
+
+  /** only addresses inside this site, never "//evil.example" or "https://…" */
+  safeReturnUrl(): string {
+    const value = this.returnUrl() || '/';
+    return value.startsWith('/') && !value.startsWith('//') && !value.includes('\\') && !/[\r\n]/.test(value) ? value : '/';
+  }
   form = { first_name: '', username: '', email: '', password: '' };
   readonly busy = signal(false);
   readonly errors = signal<string[]>([]);
@@ -144,7 +153,7 @@ export class RegisterComponent implements OnDestroy {
     this.busy.set(true);
     this.errors.set([]);
     this.auth.register(this.form).subscribe({
-      next: () => this.router.navigateByUrl(this.returnUrl() || '/'),
+      next: () => this.router.navigateByUrl(this.safeReturnUrl()),
       error: e => {
         this.busy.set(false);
         const body = e.error && typeof e.error === 'object' ? e.error : null;

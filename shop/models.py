@@ -594,7 +594,7 @@ class Review(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="reviews")
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="reviews")
     # Null is reserved for historical reviews whose purchase cannot be proven.
-    # All new customer reviews are attached to an owned, paid purchase.
+    # All new customer reviews are attached to an owned, delivered and paid purchase.
     order_item = models.OneToOneField(
         OrderItem, on_delete=models.PROTECT, related_name="review", null=True, blank=True,
     )
@@ -617,7 +617,7 @@ class Review(models.Model):
             raise ValidationError("A published review's author, product and purchase cannot be changed.")
         if not self.order_item_id:
             if previous is None:
-                raise ValidationError({"order_item": "Choose a paid purchase for this review."})
+                raise ValidationError({"order_item": "Choose a delivered, paid purchase for this review."})
             return
         item = self.order_item
         errors = {}
@@ -627,10 +627,10 @@ class Review(models.Model):
             errors["product"] = "Choose the product from this purchase."
         # A later refund must not prevent moderation of an existing review.
         if previous is None and (
-            item.order.status not in (Order.Status.PAID, Order.Status.SHIPPED, Order.Status.DELIVERED)
+            item.order.status != Order.Status.DELIVERED
             or not Payment.objects.filter(order_id=item.order_id, status=Payment.Status.PAID).exists()
         ):
-            errors["order_item"] = "Reviews are available only after a paid purchase."
+            errors["order_item"] = "Reviews are available only after the purchase is delivered and paid for."
         if errors:
             raise ValidationError(errors)
 
@@ -904,3 +904,30 @@ class GiftClaim(models.Model):
             models.UniqueConstraint(fields=["user", "gift"], name="gift_claim_once_per_user"),
             models.CheckConstraint(condition=Q(status__in=["requested", "sent"]), name="gift_claim_status_valid"),
         ]
+
+
+class GoogleAccount(models.Model):
+    """A Google account linked to a shop user ("Sign in with Google").
+
+    Google's stable user id ("sub") is the key: the e-mail of a Google account can change.
+    """
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="google_account")
+    sub = models.CharField(max_length=255, unique=True)
+    email = models.EmailField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    last_login_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "google_accounts"
+
+
+class BonusProfile(models.Model):
+    """Which friend the customer chose in the bonus programme: the girl Aisulu or the boy Altai."""
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="bonus_profile")
+    character = models.CharField(max_length=10, choices=BonusFeeding.Character.choices)
+    chosen_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = "bonus_profiles"
+        constraints = [models.CheckConstraint(condition=Q(character__in=["aisulu", "altai"]),
+                                              name="bonus_profile_character_valid")]

@@ -15,6 +15,8 @@ export interface BonusCopy {
   claim: string; locked: (points: number) => string; requested: string; sent: string;
   addressLabel: string; addressHint: string; send: string; cancel: string;
   errors: Record<string, string>; loading: string; empty: string; shop: string;
+  chooseTitle: string; chooseText: string; kind: Record<BonusCharacterId, string>; pick: (name: string) => string;
+  yourFriend: string; change: string; changeNote: string; stay: string; already: (points: number) => string;
 }
 
 const EN: BonusCopy = {
@@ -42,8 +44,11 @@ const EN: BonusCopy = {
   errors: {
     not_enough_treats: 'Not enough treats for that.', gift_locked: 'This gift is not unlocked yet.',
     already_claimed: 'You already asked for this gift.', address_required: 'Please enter a delivery address.',
-    generic: 'Something went wrong. Please try again.',
+    generic: 'Something went wrong. Please try again.', choose_first: 'Choose your friend first.', not_your_friend: 'You can treat only your own friend.',
   },
+  chooseTitle: 'Who will you treat?', chooseText: 'Choose your friend. You can switch later — points and gifts stay with each friend.',
+  kind: { aisulu: 'Girl', altai: 'Boy' }, pick: n => `Choose ${n}`, yourFriend: 'Your friend', change: 'Switch friend',
+  changeNote: 'Points and gifts stay with each friend.', stay: 'Keep current friend', already: p => `${p} points already`,
   loading: 'Setting the dastarkhan…', empty: 'No treats yet — your next paid order will bring some.', shop: 'Go shopping',
 };
 
@@ -73,8 +78,11 @@ const RU: BonusCopy = {
   errors: {
     not_enough_treats: 'Не хватает угощений.', gift_locked: 'Этот подарок ещё не открыт.',
     already_claimed: 'Вы уже запросили этот подарок.', address_required: 'Укажите адрес доставки.',
-    generic: 'Что-то пошло не так. Попробуйте ещё раз.',
+    generic: 'Что-то пошло не так. Попробуйте ещё раз.', choose_first: 'Сначала выберите друга.', not_your_friend: 'Угощать можно только своего друга.',
   },
+  chooseTitle: 'Кого вы будете угощать?', chooseText: 'Выберите своего друга. Потом можно сменить — очки и подарки сохранятся у каждого.',
+  kind: { aisulu: 'Девочка', altai: 'Мальчик' }, pick: n => `Выбрать: ${n}`, yourFriend: 'Ваш друг', change: 'Сменить друга',
+  changeNote: 'Очки и подарки сохранятся у каждого друга.', stay: 'Оставить текущего', already: p => `Уже ${p} очков`,
   loading: 'Накрываем дастархан…', empty: 'Пока угощений нет — они появятся после оплаченного заказа.', shop: 'За покупками',
 };
 
@@ -104,8 +112,11 @@ const KK: BonusCopy = {
   errors: {
     not_enough_treats: 'Тағам жетпейді.', gift_locked: 'Бұл сыйлық әлі ашылмаған.',
     already_claimed: 'Бұл сыйлықты сұрап қойдыңыз.', address_required: 'Жеткізу мекенжайын жазыңыз.',
-    generic: 'Қате кетті. Қайталап көріңіз.',
+    generic: 'Қате кетті. Қайталап көріңіз.', choose_first: 'Алдымен досыңызды таңдаңыз.', not_your_friend: 'Тек өз досыңызды сыйлауға болады.',
   },
+  chooseTitle: 'Кімді сыйлайсыз?', chooseText: 'Досыңызды таңдаңыз. Кейін ауыстыруға болады — ұпай мен сыйлықтар әрқайсысында сақталады.',
+  kind: { aisulu: 'Қыз бала', altai: 'Ұл бала' }, pick: n => `Таңдау: ${n}`, yourFriend: 'Сіздің досыңыз', change: 'Досты ауыстыру',
+  changeNote: 'Ұпай мен сыйлықтар әр досыңызда сақталады.', stay: 'Қазіргісін қалдыру', already: p => `Қазірдің өзінде ${p} ұпай`,
   loading: 'Дастархан жайылуда…', empty: 'Әзірге тағам жоқ — төленген тапсырыстан кейін пайда болады.', shop: 'Сатып алуға',
 };
 

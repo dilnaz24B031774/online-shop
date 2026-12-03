@@ -36,7 +36,7 @@ PostgreSQL 16, 25 таблиц. Схема создаётся миграциям
 | UNIQUE `lower(username)`, UNIQUE `lower(email)` | users | `Aigerim` и `aigerim` — один аккаунт; то же для e-mail |
 | UNIQUE (phone) WHERE phone <> '', `phone ~ '^\+[0-9]{7,15}$'` | users | один номер — один аккаунт, номер в одном формате (+77011111111) |
 | `price > 0`, `stock_quantity >= 0` | products | нет бесплатных товаров и отрицательного склада |
-| `rating BETWEEN 1 AND 5`, отзыв привязан к оплаченной покупке (`order_item`) | reviews | отзыв только после покупки, один на покупку |
+| `rating BETWEEN 1 AND 5`, отзыв привязан к оплаченной и доставленной покупке (`order_item`) | reviews | отзыв после получения товара, один на покупку |
 | UNIQUE (user) WHERE is_default | addresses | только один адрес «по умолчанию» |
 | `refunded_quantity <= quantity` | order_items | нельзя вернуть больше, чем куплено |
 | `refunded_amount <= amount` | payments | нельзя вернуть больше денег, чем оплачено |

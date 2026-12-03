@@ -286,3 +286,13 @@ def process_update(update):
         # because its acknowledgement could not be delivered; settings show
         # the authoritative status and the poller can acknowledge this update.
         logger.warning("Telegram bot acknowledgement could not be delivered.")
+
+
+@api_view(["GET"])
+@authentication_classes([])
+@permission_classes([AllowAny])
+def recovery_config(request):
+    """Public: is Telegram recovery switched on for this shop (a bot token is set)?"""
+    configured = telegram_client.configured()
+    return _response({"configured": configured,
+                      "bot_username": (settings.TELEGRAM_BOT_USERNAME or None) if configured else None})

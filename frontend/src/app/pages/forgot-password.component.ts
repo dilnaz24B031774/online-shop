@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, DestroyRef, inject, input, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule, NgForm } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -48,6 +48,23 @@ export class ForgotPasswordComponent {
   password = '';
   confirmation = '';
   private countdown?: Subscription;
+  /** null while checking; false = the shop has no Telegram bot yet, so e-mail is the way */
+  readonly telegramReady = signal<boolean | null>(null);
+  readonly tgCopy = computed(() => ({
+    en: { off: 'Telegram recovery is not switched on in this shop yet.', offHint: 'Use your e-mail instead — we will send a link to set a new password.', useEmail: 'Recover by e-mail' },
+    ru: { off: 'Восстановление через Telegram в этом магазине пока не подключено.', offHint: 'Восстановите пароль по почте — мы пришлём ссылку для нового пароля.', useEmail: 'Восстановить по почте' },
+    kk: { off: 'Бұл дүкенде Telegram арқылы қалпына келтіру әлі қосылмаған.', offHint: 'Поштаны пайдаланыңыз — жаңа құпиясөзге сілтеме жібереміз.', useEmail: 'Пошта арқылы қалпына келтіру' },
+  }[this.i.lang()]));
+
+  constructor() {
+    this.api.telegramRecoveryConfig().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: ({ configured }) => {
+        this.telegramReady.set(configured);
+        if (!configured && this.method() === 'telegram' && !this.challenge()) this.method.set('email');
+      },
+      error: () => this.telegramReady.set(null),      // unknown: keep both ways, the server answers on submit
+    });
+  }
 
   safeReturnUrl(): string {
     const value = this.returnUrl() || '/';
