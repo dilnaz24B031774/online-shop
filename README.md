@@ -10,7 +10,7 @@ Team project for the course *Basics of Information Systems*. A multilingual (Eng
 
 | Student ID | GitHub username | My contribution |
 | ---------- | --------------- | --------------- |
-| 24B031942 | Inzhu060 | Systems analysis & requirements, team lead: README, `docs/` (aim, objectives, competitors, SWOT, use-case and ER documentation), group report |
+| 24B031942 | Inzhu060 | Systems analysis & requirements: README, `docs/` (aim, objectives, competitors, SWOT, use-case and ER documentation), group report |
 | 24B031774 | dilnaz24B031774 | Data & database: PostgreSQL schema, models, ER diagram, seed data, repository structure (`src/`, `seed/`) |
 | 24B031877 | Yersaiyn01 | Security & architecture: JWT authentication, roles, login protection, Google sign-in, password recovery |
 | 24B031953 | OishyAyaulym | Testing, analytics & integration: backend and end-to-end tests, connection of frontend and API |
