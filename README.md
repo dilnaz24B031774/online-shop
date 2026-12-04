@@ -94,9 +94,9 @@ npm start
 
 ```bash
 cd src
-python3 manage.py test shop            # backend (about 400 tests)
-cd frontend && npm test                # frontend unit tests (about 68 tests)
-cd ../e2e && npx playwright test       # end-to-end (23 tests)
+python3 manage.py test shop            # backend (466 tests)
+cd frontend && npm test                # frontend unit tests (72 tests)
+cd ../e2e && npx playwright test       # end-to-end (22 tests)
 cd ../performance_tests && pytest      # performance (16 tests)
 ```
 
