@@ -1,0 +1,6666 @@
+[
+{
+  "model": "shop.category",
+  "pk": 1,
+  "fields": {
+    "name_en": "Electronics",
+    "name_ru": "Электроника",
+    "name_kk": "Электроника",
+    "is_active": true
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 2,
+  "fields": {
+    "name_en": "Stationery",
+    "name_ru": "Канцтовары",
+    "name_kk": "Кеңсе тауарлары",
+    "is_active": true
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 3,
+  "fields": {
+    "name_en": "Home",
+    "name_ru": "Товары для дома",
+    "name_kk": "Үйге арналған тауарлар",
+    "is_active": true
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 4,
+  "fields": {
+    "name_en": "Books",
+    "name_ru": "Книги",
+    "name_kk": "Кітаптар",
+    "is_active": true
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 5,
+  "fields": {
+    "name_en": "Fashion",
+    "name_ru": "Одежда",
+    "name_kk": "Киім",
+    "is_active": true
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 6,
+  "fields": {
+    "name_en": "Shoes",
+    "name_ru": "Обувь",
+    "name_kk": "Аяқ киім",
+    "is_active": true
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 7,
+  "fields": {
+    "name_en": "Accessories",
+    "name_ru": "Аксессуары",
+    "name_kk": "Аксессуарлар",
+    "is_active": true
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 8,
+  "fields": {
+    "name_en": "Beauty",
+    "name_ru": "Красота",
+    "name_kk": "Сұлулық",
+    "is_active": true
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 9,
+  "fields": {
+    "name_en": "Sports",
+    "name_ru": "Спорт",
+    "name_kk": "Спорт",
+    "is_active": true
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 10,
+  "fields": {
+    "name_en": "Kitchen",
+    "name_ru": "Кухня",
+    "name_kk": "Ас үй",
+    "is_active": true
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 11,
+  "fields": {
+    "name_en": "Groceries",
+    "name_ru": "Продукты",
+    "name_kk": "Азық-түлік",
+    "is_active": true
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 12,
+  "fields": {
+    "name_en": "Watches",
+    "name_ru": "Часы",
+    "name_kk": "Сағаттар",
+    "is_active": true
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 13,
+  "fields": {
+    "name_en": "Jewelry",
+    "name_ru": "Украшения",
+    "name_kk": "Әшекейлер",
+    "is_active": true
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 14,
+  "fields": {
+    "name_en": "Furniture",
+    "name_ru": "Мебель",
+    "name_kk": "Жиһаз",
+    "is_active": true
+  }
+},
+{
+  "model": "shop.category",
+  "pk": 15,
+  "fields": {
+    "name_en": "Phone accessories",
+    "name_ru": "Аксессуары для телефона",
+    "name_kk": "Телефон аксессуарлары",
+    "is_active": true
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 1,
+  "fields": {
+    "name_en": "USB-C Cable",
+    "name_ru": "Кабель USB-C",
+    "name_kk": "USB-C кабелі",
+    "category": 15,
+    "sku": "EL-CABLE-01",
+    "description_en": "Durable 1 m USB-C cable for fast charging and data transfer. Works with phones, tablets and laptops.",
+    "description_ru": "Прочный кабель USB-C длиной 1 м для быстрой зарядки и передачи данных. Подходит для телефонов, планшетов и ноутбуков.",
+    "description_kk": "Ұзындығы 1 м берік USB-C кабелі: жылдам зарядтау және деректер беру. Телефон, планшет және ноутбукқа сәйкес келеді.",
+    "price": "12.00",
+    "stock_quantity": 120,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-iphone-charger/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.556Z",
+    "updated_at": "2026-11-27T04:27:55.556Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 2,
+  "fields": {
+    "name_en": "Wireless Mouse",
+    "name_ru": "Беспроводная мышь",
+    "name_kk": "Сымсыз тінтуір",
+    "category": 1,
+    "sku": "EL-MOUSE-01",
+    "description_en": "Quiet Bluetooth mouse with a comfortable shape and up to 12 months of battery life.",
+    "description_ru": "Тихая Bluetooth-мышь удобной формы. Одной батарейки хватает до 12 месяцев.",
+    "description_kk": "Ыңғайлы пішінді үнсіз Bluetooth тінтуір. Бір батарея 12 айға дейін жетеді.",
+    "price": "25.00",
+    "stock_quantity": 6,
+    "brand": "",
+    "gender": "",
+    "image_url": "/catalog/el-mouse-01.jpg",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.556Z",
+    "updated_at": "2026-11-27T04:27:55.557Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 3,
+  "fields": {
+    "name_en": "Headphones",
+    "name_ru": "Наушники",
+    "name_kk": "Құлаққап",
+    "category": 1,
+    "sku": "EL-HEAD-01",
+    "description_en": "Over-ear headphones with soft cushions, rich bass and a folding design for travel.",
+    "description_ru": "Полноразмерные наушники с мягкими амбушюрами, глубоким басом и складной конструкцией для поездок.",
+    "description_kk": "Жұмсақ жастықшалы, терең басы бар, сапарға ыңғайлы бүктелетін толық өлшемді құлаққап.",
+    "price": "45.00",
+    "stock_quantity": 15,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.557Z",
+    "updated_at": "2026-11-27T04:27:55.557Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 4,
+  "fields": {
+    "name_en": "Notebook A5",
+    "name_ru": "Тетрадь A5",
+    "name_kk": "A5 дәптер",
+    "category": 2,
+    "sku": "ST-NOTE-A5",
+    "description_en": "A5 notebook with 96 lined pages and a soft cover. Ideal for lectures and notes.",
+    "description_ru": "Тетрадь A5 на 96 листов в линейку с мягкой обложкой. Удобна для лекций и заметок.",
+    "description_kk": "Жұмсақ мұқабалы, 96 бетті сызықты A5 дәптер. Дәрістер мен жазбаларға ыңғайлы.",
+    "price": "3.00",
+    "stock_quantity": 200,
+    "brand": "",
+    "gender": "",
+    "image_url": "/catalog/st-note-a5.jpg",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.557Z",
+    "updated_at": "2026-11-27T04:27:55.557Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 5,
+  "fields": {
+    "name_en": "Pen Set (10)",
+    "name_ru": "Набор ручек (10)",
+    "name_kk": "Қалам жиынтығы (10)",
+    "category": 2,
+    "sku": "ST-PEN-10",
+    "description_en": "Set of 10 smooth ballpoint pens in different colours.",
+    "description_ru": "Набор из 10 шариковых ручек разных цветов с мягким письмом.",
+    "description_kk": "Әртүрлі түсті, жұмсақ жазатын 10 шарикті қаламнан тұратын жиынтық.",
+    "price": "5.00",
+    "stock_quantity": 80,
+    "brand": "",
+    "gender": "",
+    "image_url": "/catalog/st-pen-10.jpg",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.558Z",
+    "updated_at": "2026-11-27T04:27:55.558Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 6,
+  "fields": {
+    "name_en": "Water Bottle",
+    "name_ru": "Бутылка для воды",
+    "name_kk": "Су бөтелкесі",
+    "category": 3,
+    "sku": "HM-BOTTLE",
+    "description_en": "0.7 l steel bottle that keeps drinks cold for 24 hours and hot for 12 hours.",
+    "description_ru": "Стальная бутылка 0,7 л: держит холод 24 часа и тепло 12 часов.",
+    "description_kk": "0,7 л болат бөтелке: сусынды 24 сағат салқын, 12 сағат жылы сақтайды.",
+    "price": "8.00",
+    "stock_quantity": 45,
+    "brand": "",
+    "gender": "",
+    "image_url": "/catalog/hm-bottle.jpg",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.558Z",
+    "updated_at": "2026-11-27T04:27:55.558Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 7,
+  "fields": {
+    "name_en": "Desk Lamp",
+    "name_ru": "Настольная лампа",
+    "name_kk": "Үстел шамы",
+    "category": 3,
+    "sku": "HM-LAMP-01",
+    "description_en": "LED desk lamp with three brightness levels and a flexible neck. Good for studying at night.",
+    "description_ru": "Светодиодная настольная лампа с тремя уровнями яркости и гибкой ножкой. Удобна для учёбы вечером.",
+    "description_kk": "Үш жарықтық деңгейі және иілгіш аяғы бар LED үстел шамы. Кешкі оқуға ыңғайлы.",
+    "price": "20.00",
+    "stock_quantity": 8,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/home-decoration/table-lamp/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.558Z",
+    "updated_at": "2026-11-27T04:27:55.558Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 8,
+  "fields": {
+    "name_en": "Database Systems",
+    "name_ru": "Системы баз данных",
+    "name_kk": "Деректер қоры жүйелері",
+    "category": 4,
+    "sku": "BK-DB-SYS",
+    "description_en": "Textbook on database design: ER diagrams, SQL, normalization and transactions with examples.",
+    "description_ru": "Учебник по проектированию баз данных: ER-диаграммы, SQL, нормализация и транзакции с примерами.",
+    "description_kk": "Деректер қорын жобалау оқулығы: ER-диаграммалар, SQL, нормализация және транзакциялар мысалдармен.",
+    "price": "30.00",
+    "stock_quantity": 15,
+    "brand": "",
+    "gender": "",
+    "image_url": "/catalog/bk-db-sys.jpg",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.559Z",
+    "updated_at": "2026-11-27T04:27:55.559Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 9,
+  "fields": {
+    "name_en": "iPhone 13 Pro",
+    "name_ru": "iPhone 13 Pro",
+    "name_kk": "iPhone 13 Pro",
+    "category": 1,
+    "sku": "EL-IPH13P",
+    "description_en": "The iPhone 13 Pro is a cutting-edge smartphone with a powerful camera system, high-performance chip, and stunning display. It offers advanced features for users who demand top-notch technology.",
+    "description_ru": "iPhone 13 Pro с дисплеем ProMotion, тройной камерой и чипом A15 Bionic.",
+    "description_kk": "ProMotion дисплейі, үш камерасы және A15 Bionic чипі бар iPhone 13 Pro.",
+    "price": "1099.99",
+    "stock_quantity": 18,
+    "brand": "Apple",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.559Z",
+    "updated_at": "2026-11-27T04:27:55.559Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 10,
+  "fields": {
+    "name_en": "Samsung Galaxy S10",
+    "name_ru": "Samsung Galaxy S10",
+    "name_kk": "Samsung Galaxy S10",
+    "category": 1,
+    "sku": "EL-GS10",
+    "description_en": "The Samsung Galaxy S10 is a flagship device featuring a dynamic AMOLED display, versatile camera system, and powerful performance. It represents innovation and excellence in smartphone technology.",
+    "description_ru": "Samsung Galaxy S10 с ярким экраном Dynamic AMOLED и тройной камерой.",
+    "description_kk": "Жарқын Dynamic AMOLED экраны және үш камерасы бар Samsung Galaxy S10.",
+    "price": "699.99",
+    "stock_quantity": 25,
+    "brand": "Samsung",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.560Z",
+    "updated_at": "2026-11-27T04:27:55.560Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 11,
+  "fields": {
+    "name_en": "Realme XT",
+    "name_ru": "Realme XT",
+    "name_kk": "Realme XT",
+    "category": 1,
+    "sku": "EL-RLMXT",
+    "description_en": "The Realme XT is a feature-rich smartphone with a focus on camera technology. It comes equipped with advanced camera sensors, delivering high-quality photos and videos for photography enthusiasts.",
+    "description_ru": "Realme XT с камерой 64 Мп, AMOLED-экраном и быстрой зарядкой.",
+    "description_kk": "64 Мп камерасы, AMOLED экраны және жылдам зарядтауы бар Realme XT.",
+    "price": "349.99",
+    "stock_quantity": 40,
+    "brand": "Realme",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.560Z",
+    "updated_at": "2026-11-27T04:27:55.560Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 12,
+  "fields": {
+    "name_en": "Apple MacBook Pro 14 Inch Space Grey",
+    "name_ru": "MacBook Pro 14 серый космос",
+    "name_kk": "MacBook Pro 14 ғарыштық сұр",
+    "category": 1,
+    "sku": "EL-MBP14",
+    "description_en": "The MacBook Pro 14 Inch in Space Grey is a powerful and sleek laptop, featuring Apple's M1 Pro chip for exceptional performance and a stunning Retina display.",
+    "description_ru": "MacBook Pro 14 с чипом Apple, экраном Liquid Retina XDR и долгой работой от батареи.",
+    "description_kk": "Apple чипі, Liquid Retina XDR экраны және ұзақ батареясы бар MacBook Pro 14.",
+    "price": "1999.99",
+    "stock_quantity": 7,
+    "brand": "Apple",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.560Z",
+    "updated_at": "2026-11-27T04:27:55.560Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 13,
+  "fields": {
+    "name_en": "Asus Zenbook Pro Dual Screen Laptop",
+    "name_ru": "Ноутбук Asus Zenbook Pro Duo",
+    "name_kk": "Asus Zenbook Pro Duo ноутбугы",
+    "category": 1,
+    "sku": "EL-ZENBK",
+    "description_en": "The Asus Zenbook Pro Dual Screen Laptop is a high-performance device with dual screens, providing productivity and versatility for creative professionals.",
+    "description_ru": "Ноутбук с двумя экранами для дизайна, монтажа и многозадачности.",
+    "description_kk": "Дизайн, монтаж және көп тапсырмалы жұмысқа арналған екі экранды ноутбук.",
+    "price": "1799.99",
+    "stock_quantity": 9,
+    "brand": "Asus",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.561Z",
+    "updated_at": "2026-11-27T04:27:55.561Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 14,
+  "fields": {
+    "name_en": "iPad Mini 2021 Starlight",
+    "name_ru": "iPad Mini 2021",
+    "name_kk": "iPad Mini 2021",
+    "category": 1,
+    "sku": "EL-IPADM",
+    "description_en": "The iPad Mini 2021 in Starlight is a compact and powerful tablet from Apple. Featuring a stunning Retina display, powerful A-series chip, and a sleek design, it offers a premium tablet experience.",
+    "description_ru": "Компактный iPad Mini 2021 с экраном 8,3 дюйма и поддержкой Apple Pencil.",
+    "description_kk": "8,3 дюймдік экраны бар, Apple Pencil қолдайтын ықшам iPad Mini 2021.",
+    "price": "499.99",
+    "stock_quantity": 14,
+    "brand": "Apple",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.561Z",
+    "updated_at": "2026-11-27T04:27:55.561Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 15,
+  "fields": {
+    "name_en": "Samsung Galaxy Tab S8 Plus Grey",
+    "name_ru": "Планшет Samsung Galaxy Tab S8+",
+    "name_kk": "Samsung Galaxy Tab S8+ планшеті",
+    "category": 1,
+    "sku": "EL-TABS8",
+    "description_en": "The Samsung Galaxy Tab S8 Plus in Grey is a high-performance Android tablet by Samsung. With a large AMOLED display, powerful processor, and S Pen support, it's ideal for productivity and entertainment.",
+    "description_ru": "Планшет Samsung Galaxy Tab S8+ с большим AMOLED-экраном и стилусом S Pen.",
+    "description_kk": "Үлкен AMOLED экраны және S Pen стилусы бар Samsung Galaxy Tab S8+ планшеті.",
+    "price": "599.99",
+    "stock_quantity": 11,
+    "brand": "Samsung",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.561Z",
+    "updated_at": "2026-11-27T04:27:55.561Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 16,
+  "fields": {
+    "name_en": "Apple Airpods",
+    "name_ru": "Наушники Apple AirPods",
+    "name_kk": "Apple AirPods құлаққабы",
+    "category": 1,
+    "sku": "EL-AIRPD",
+    "description_en": "The Apple Airpods offer a seamless wireless audio experience. With easy pairing, high-quality sound, and Siri integration, they are perfect for on-the-go listening.",
+    "description_ru": "Беспроводные наушники Apple AirPods с чистым звуком и зарядным кейсом.",
+    "description_kk": "Таза дыбысы және зарядтау қорабы бар Apple AirPods сымсыз құлаққабы.",
+    "price": "129.99",
+    "stock_quantity": 70,
+    "brand": "Apple",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.562Z",
+    "updated_at": "2026-11-27T04:27:55.562Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 17,
+  "fields": {
+    "name_en": "Beats Flex Wireless Earphones",
+    "name_ru": "Беспроводные наушники Beats Flex",
+    "name_kk": "Beats Flex сымсыз құлаққабы",
+    "category": 1,
+    "sku": "EL-BEATS",
+    "description_en": "The Beats Flex Wireless Earphones offer a comfortable and versatile audio experience. With magnetic earbuds and up to 12 hours of battery life, they are ideal for everyday use.",
+    "description_ru": "Лёгкие беспроводные наушники Beats Flex: до 12 часов музыки.",
+    "description_kk": "Жеңіл Beats Flex сымсыз құлаққабы: 12 сағатқа дейін музыка.",
+    "price": "49.99",
+    "stock_quantity": 35,
+    "brand": "Beats",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/mobile-accessories/beats-flex-wireless-earphones/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.562Z",
+    "updated_at": "2026-11-27T04:27:55.562Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 18,
+  "fields": {
+    "name_en": "Apple Watch Series 4 Gold",
+    "name_ru": "Apple Watch Series 4 золотые",
+    "name_kk": "Apple Watch Series 4 алтын түсті",
+    "category": 12,
+    "sku": "EL-AWS4",
+    "description_en": "The Apple Watch Series 4 in Gold is a stylish and advanced smartwatch with features like heart rate monitoring, fitness tracking, and a beautiful Retina display.",
+    "description_ru": "Apple Watch Series 4: шаги, пульс, уведомления и звонки на запястье.",
+    "description_kk": "Apple Watch Series 4: қадам, пульс, хабарламалар мен қоңыраулар білегіңізде.",
+    "price": "349.99",
+    "stock_quantity": 12,
+    "brand": "Apple",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.562Z",
+    "updated_at": "2026-11-27T04:27:55.562Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 19,
+  "fields": {
+    "name_en": "Amazon Echo Plus",
+    "name_ru": "Умная колонка Amazon Echo Plus",
+    "name_kk": "Amazon Echo Plus ақылды колонкасы",
+    "category": 1,
+    "sku": "EL-ECHO",
+    "description_en": "The Amazon Echo Plus is a smart speaker with built-in Alexa voice control. It features premium sound quality and serves as a hub for controlling smart home devices.",
+    "description_ru": "Умная колонка Amazon Echo Plus с голосовым помощником и управлением умным домом.",
+    "description_kk": "Дауыстық көмекшісі және ақылды үйді басқаруы бар Amazon Echo Plus колонкасы.",
+    "price": "99.99",
+    "stock_quantity": 20,
+    "brand": "Amazon",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/mobile-accessories/amazon-echo-plus/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.563Z",
+    "updated_at": "2026-11-27T04:27:55.563Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 20,
+  "fields": {
+    "name_en": "Apple HomePod Mini Cosmic Grey",
+    "name_ru": "Колонка Apple HomePod Mini",
+    "name_kk": "Apple HomePod Mini колонкасы",
+    "category": 1,
+    "sku": "EL-HPMIN",
+    "description_en": "The Apple HomePod Mini in Cosmic Grey is a compact smart speaker that delivers impressive audio and integrates seamlessly with the Apple ecosystem for a smart home experience.",
+    "description_ru": "Компактная колонка Apple HomePod Mini с объёмным звуком и Siri.",
+    "description_kk": "Көлемді дыбысы және Siri бар ықшам Apple HomePod Mini колонкасы.",
+    "price": "99.99",
+    "stock_quantity": 16,
+    "brand": "Apple",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-homepod-mini-cosmic-grey/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.563Z",
+    "updated_at": "2026-11-27T04:27:55.563Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 21,
+  "fields": {
+    "name_en": "Blue & Black Check Shirt",
+    "name_ru": "Рубашка в сине-чёрную клетку",
+    "name_kk": "Көк-қара торлы жейде",
+    "category": 5,
+    "sku": "FA-CHKSH",
+    "description_en": "The Blue & Black Check Shirt is a stylish and comfortable men's shirt featuring a classic check pattern. Made from high-quality fabric, it's suitable for both casual and semi-formal occasions.",
+    "description_ru": "Хлопковая рубашка в сине-чёрную клетку для работы и прогулок.",
+    "description_kk": "Жұмысқа және серуенге арналған көк-қара торлы мақта жейде.",
+    "price": "29.99",
+    "stock_quantity": 30,
+    "brand": "Fashion Trends",
+    "gender": "men",
+    "image_url": "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.563Z",
+    "updated_at": "2026-11-27T04:27:55.563Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 22,
+  "fields": {
+    "name_en": "Man Plaid Shirt",
+    "name_ru": "Мужская рубашка в клетку",
+    "name_kk": "Ерлер торлы жейдесі",
+    "category": 5,
+    "sku": "FA-PLAID",
+    "description_en": "The Man Plaid Shirt is a timeless and versatile men's shirt with a classic plaid pattern. Its comfortable fit and casual style make it a wardrobe essential for various occasions.",
+    "description_ru": "Мужская рубашка в клетку из мягкой ткани, свободный крой.",
+    "description_kk": "Жұмсақ матадан тігілген, еркін пішімді ерлер торлы жейдесі.",
+    "price": "34.99",
+    "stock_quantity": 26,
+    "brand": "Classic Wear",
+    "gender": "men",
+    "image_url": "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.564Z",
+    "updated_at": "2026-11-27T04:27:55.564Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 23,
+  "fields": {
+    "name_en": "Gigabyte Aorus Men Tshirt",
+    "name_ru": "Мужская футболка Aorus",
+    "name_kk": "Aorus ерлер футболкасы",
+    "category": 5,
+    "sku": "FA-AORUS",
+    "description_en": "The Gigabyte Aorus Men Tshirt is a cool and casual shirt for gaming enthusiasts. With the Aorus logo and sleek design, it's perfect for expressing your gaming style.",
+    "description_ru": "Хлопковая футболка с логотипом Aorus для геймеров.",
+    "description_kk": "Геймерлерге арналған Aorus логотипі бар мақта футболка.",
+    "price": "24.99",
+    "stock_quantity": 45,
+    "brand": "Gigabyte",
+    "gender": "men",
+    "image_url": "https://cdn.dummyjson.com/product-images/mens-shirts/gigabyte-aorus-men-tshirt/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.564Z",
+    "updated_at": "2026-11-27T04:27:55.564Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 24,
+  "fields": {
+    "name_en": "Girl Summer Dress",
+    "name_ru": "Летнее платье",
+    "name_kk": "Жазғы көйлек",
+    "category": 5,
+    "sku": "FA-SUMDR",
+    "description_en": "The Girl Summer Dress is a cute and breezy dress designed for warm weather. With playful patterns and lightweight fabric, it's perfect for keeping cool and stylish during the summer.",
+    "description_ru": "Лёгкое летнее платье из дышащей ткани для тёплых дней.",
+    "description_kk": "Жылы күндерге арналған, ауа өткізетін матадан жеңіл жазғы көйлек.",
+    "price": "19.99",
+    "stock_quantity": 80,
+    "brand": "",
+    "gender": "women",
+    "image_url": "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.564Z",
+    "updated_at": "2026-11-27T04:27:55.564Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 25,
+  "fields": {
+    "name_en": "Tartan Dress",
+    "name_ru": "Платье в шотландскую клетку",
+    "name_kk": "Шотланд торлы көйлек",
+    "category": 5,
+    "sku": "FA-TARTN",
+    "description_en": "The Tartan Dress features a classic tartan pattern, bringing a timeless and sophisticated touch to your wardrobe. Perfect for fall and winter, it adds a hint of traditional charm.",
+    "description_ru": "Платье в шотландскую клетку — тёплое и стильное для осени.",
+    "description_kk": "Шотланд торлы көйлек — күзге жылы әрі сәнді.",
+    "price": "39.99",
+    "stock_quantity": 15,
+    "brand": "",
+    "gender": "women",
+    "image_url": "https://cdn.dummyjson.com/product-images/tops/tartan-dress/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.565Z",
+    "updated_at": "2026-11-27T04:27:55.565Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 26,
+  "fields": {
+    "name_en": "Black Women's Gown",
+    "name_ru": "Чёрное вечернее платье",
+    "name_kk": "Қара кешкі көйлек",
+    "category": 5,
+    "sku": "FA-GOWN",
+    "description_en": "The Black Women's Gown is an elegant and timeless evening gown. With a sleek black design, it's perfect for formal events and special occasions, exuding sophistication and style.",
+    "description_ru": "Элегантное чёрное вечернее платье для праздников и особых событий.",
+    "description_kk": "Мерекелер мен ерекше күндерге арналған сәнді қара кешкі көйлек.",
+    "price": "129.99",
+    "stock_quantity": 6,
+    "brand": "",
+    "gender": "women",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.565Z",
+    "updated_at": "2026-11-27T04:27:55.565Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 27,
+  "fields": {
+    "name_en": "Dress Pea",
+    "name_ru": "Платье Pea",
+    "name_kk": "Pea көйлегі",
+    "category": 5,
+    "sku": "FA-DRPEA",
+    "description_en": "The Dress Pea is a stylish and comfortable dress with a pea pattern. Perfect for casual outings, it adds a playful and fun element to your wardrobe, making it a great choice for day-to-day wear.",
+    "description_ru": "Повседневное платье свободного кроя с ярким принтом.",
+    "description_kk": "Жарқын өрнегі бар еркін пішімді күнделікті көйлек.",
+    "price": "49.99",
+    "stock_quantity": 19,
+    "brand": "",
+    "gender": "women",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.565Z",
+    "updated_at": "2026-11-27T04:27:55.565Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 28,
+  "fields": {
+    "name_en": "Nike Air Jordan 1 Red And Black",
+    "name_ru": "Кроссовки Nike Air Jordan 1",
+    "name_kk": "Nike Air Jordan 1 кроссовкасы",
+    "category": 6,
+    "sku": "SH-AJ1",
+    "description_en": "The Nike Air Jordan 1 in Red and Black is an iconic basketball sneaker known for its stylish design and high-performance features, making it a favorite among sneaker enthusiasts and athletes.",
+    "description_ru": "Культовые кроссовки Nike Air Jordan 1 в красно-чёрном цвете.",
+    "description_kk": "Қызыл-қара түсті атақты Nike Air Jordan 1 кроссовкасы.",
+    "price": "149.99",
+    "stock_quantity": 60,
+    "brand": "Nike",
+    "gender": "men",
+    "image_url": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.566Z",
+    "updated_at": "2026-11-27T04:27:55.566Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 29,
+  "fields": {
+    "name_en": "Puma Future Rider Trainers",
+    "name_ru": "Кроссовки Puma Future Rider",
+    "name_kk": "Puma Future Rider кроссовкасы",
+    "category": 6,
+    "sku": "SH-PUMA",
+    "description_en": "The Puma Future Rider Trainers offer a blend of retro style and modern comfort. Perfect for casual wear, these trainers provide a fashionable and comfortable option for everyday use.",
+    "description_ru": "Кроссовки Puma Future Rider с мягкой подошвой на каждый день.",
+    "description_kk": "Күнделікті киюге арналған жұмсақ табанды Puma Future Rider кроссовкасы.",
+    "price": "89.99",
+    "stock_quantity": 28,
+    "brand": "Puma",
+    "gender": "men",
+    "image_url": "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.566Z",
+    "updated_at": "2026-11-27T04:27:55.566Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 30,
+  "fields": {
+    "name_en": "Sports Sneakers Off White & Red",
+    "name_ru": "Кеды Off White бело-красные",
+    "name_kk": "Off White ақ-қызыл кедтері",
+    "category": 6,
+    "sku": "SH-OFFWR",
+    "description_en": "The Sports Sneakers in Off White and Red combine style and functionality, making them a fashionable choice for sports enthusiasts. The red and off-white color combination adds a bold and energetic touch.",
+    "description_ru": "Бело-красные кеды Off White для смелых городских образов.",
+    "description_kk": "Батыл қалалық бейнеге арналған ақ-қызыл Off White кедтері.",
+    "price": "119.99",
+    "stock_quantity": 9,
+    "brand": "Off White",
+    "gender": "men",
+    "image_url": "https://cdn.dummyjson.com/product-images/mens-shoes/sports-sneakers-off-white-&-red/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.566Z",
+    "updated_at": "2026-11-27T04:27:55.566Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 31,
+  "fields": {
+    "name_en": "Calvin Klein Heel Shoes",
+    "name_ru": "Туфли на каблуке Calvin Klein",
+    "name_kk": "Calvin Klein өкшелі туфлиі",
+    "category": 6,
+    "sku": "SH-CKHEL",
+    "description_en": "Calvin Klein Heel Shoes are elegant and sophisticated, designed for formal occasions. With a classic design and high-quality materials, they complement your stylish ensemble.",
+    "description_ru": "Элегантные туфли на каблуке Calvin Klein для офиса и вечера.",
+    "description_kk": "Кеңсе мен кешке арналған сәнді Calvin Klein өкшелі туфлиі.",
+    "price": "79.99",
+    "stock_quantity": 13,
+    "brand": "Calvin Klein",
+    "gender": "women",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.567Z",
+    "updated_at": "2026-11-27T04:27:55.567Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 32,
+  "fields": {
+    "name_en": "Golden Shoes Woman",
+    "name_ru": "Золотые женские туфли",
+    "name_kk": "Алтын түсті әйелдер туфлиі",
+    "category": 6,
+    "sku": "SH-GOLD",
+    "description_en": "The Golden Shoes for Women are a glamorous choice for special occasions. Featuring a golden hue and stylish design, they add a touch of luxury to your outfit.",
+    "description_ru": "Золотые женские туфли, которые украсят праздничный образ.",
+    "description_kk": "Мерекелік бейнені безендіретін алтын түсті әйелдер туфлиі.",
+    "price": "49.99",
+    "stock_quantity": 17,
+    "brand": "Fashion Diva",
+    "gender": "women",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-shoes/golden-shoes-woman/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.567Z",
+    "updated_at": "2026-11-27T04:27:55.567Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 33,
+  "fields": {
+    "name_en": "Red Shoes",
+    "name_ru": "Красные туфли",
+    "name_kk": "Қызыл туфли",
+    "category": 6,
+    "sku": "SH-RED",
+    "description_en": "The Red Shoes make a bold statement with their vibrant red color. Whether for a party or a casual outing, these shoes add a pop of color and style to your wardrobe.",
+    "description_ru": "Яркие красные туфли с удобной колодкой.",
+    "description_kk": "Ыңғайлы қалыпты жарқын қызыл туфли.",
+    "price": "34.99",
+    "stock_quantity": 22,
+    "brand": "Fashion Express",
+    "gender": "women",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-shoes/red-shoes/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.567Z",
+    "updated_at": "2026-11-27T04:27:55.567Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 34,
+  "fields": {
+    "name_en": "Brown Leather Belt Watch",
+    "name_ru": "Часы с коричневым ремешком",
+    "name_kk": "Қоңыр белдікті сағат",
+    "category": 12,
+    "sku": "AC-BRWTC",
+    "description_en": "The Brown Leather Belt Watch is a stylish timepiece with a classic design. Featuring a genuine leather strap and a sleek dial, it adds a touch of sophistication to your look.",
+    "description_ru": "Классические часы с коричневым кожаным ремешком.",
+    "description_kk": "Қоңыр былғары белдікті классикалық сағат.",
+    "price": "89.99",
+    "stock_quantity": 24,
+    "brand": "Fashion Timepieces",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.568Z",
+    "updated_at": "2026-11-27T04:27:55.568Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 35,
+  "fields": {
+    "name_en": "Longines Master Collection",
+    "name_ru": "Часы Longines Master Collection",
+    "name_kk": "Longines Master Collection сағаты",
+    "category": 12,
+    "sku": "AC-LONGN",
+    "description_en": "The Longines Master Collection is an elegant and refined watch known for its precision and craftsmanship. With a timeless design, it's a symbol of luxury and sophistication.",
+    "description_ru": "Швейцарские часы Longines Master Collection с автоматическим механизмом.",
+    "description_kk": "Автоматты механизмі бар швейцариялық Longines Master Collection сағаты.",
+    "price": "1499.99",
+    "stock_quantity": 4,
+    "brand": "Longines",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/mens-watches/longines-master-collection/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.568Z",
+    "updated_at": "2026-11-27T04:27:55.568Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 36,
+  "fields": {
+    "name_en": "Watch Gold for Women",
+    "name_ru": "Золотые женские часы",
+    "name_kk": "Алтын түсті әйелдер сағаты",
+    "category": 12,
+    "sku": "AC-GLDWT",
+    "description_en": "The Gold Women's Watch is a stunning accessory that combines luxury and style. Featuring a gold-plated case and a chic design, it adds a touch of glamour to any outfit.",
+    "description_ru": "Золотые женские часы — элегантный подарок.",
+    "description_kk": "Алтын түсті әйелдер сағаты — сәнді сыйлық.",
+    "price": "799.99",
+    "stock_quantity": 8,
+    "brand": "Fashion Gold",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-watches/watch-gold-for-women/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.568Z",
+    "updated_at": "2026-11-27T04:27:55.568Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 37,
+  "fields": {
+    "name_en": "Black Sun Glasses",
+    "name_ru": "Чёрные солнцезащитные очки",
+    "name_kk": "Қара күннен қорғайтын көзілдірік",
+    "category": 7,
+    "sku": "AC-BLKSG",
+    "description_en": "The Black Sun Glasses are a classic and stylish choice, featuring a sleek black frame and tinted lenses. They provide both UV protection and a fashionable look.",
+    "description_ru": "Чёрные солнцезащитные очки с защитой UV400.",
+    "description_kk": "UV400 қорғанысы бар қара күннен қорғайтын көзілдірік.",
+    "price": "29.99",
+    "stock_quantity": 50,
+    "brand": "Fashion Shades",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.569Z",
+    "updated_at": "2026-11-27T04:27:55.569Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 38,
+  "fields": {
+    "name_en": "Classic Sun Glasses",
+    "name_ru": "Классические солнцезащитные очки",
+    "name_kk": "Классикалық күннен қорғайтын көзілдірік",
+    "category": 7,
+    "sku": "AC-CLSSG",
+    "description_en": "The Classic Sun Glasses offer a timeless design with a neutral frame and UV-protected lenses. These sunglasses are versatile and suitable for various occasions.",
+    "description_ru": "Классические солнцезащитные очки, которые подходят к любому образу.",
+    "description_kk": "Кез келген бейнеге сай келетін классикалық күннен қорғайтын көзілдірік.",
+    "price": "24.99",
+    "stock_quantity": 65,
+    "brand": "Fashion Shades",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.569Z",
+    "updated_at": "2026-11-27T04:27:55.569Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 39,
+  "fields": {
+    "name_en": "Blue Women's Handbag",
+    "name_ru": "Синяя женская сумка",
+    "name_kk": "Көк әйелдер сөмкесі",
+    "category": 7,
+    "sku": "AC-BLUBG",
+    "description_en": "The Blue Women's Handbag is a stylish and spacious accessory for everyday use. With a vibrant blue color and multiple compartments, it combines fashion and functionality.",
+    "description_ru": "Синяя женская сумка среднего размера с ремнём через плечо.",
+    "description_kk": "Иық белдігі бар орташа көлемді көк әйелдер сөмкесі.",
+    "price": "49.99",
+    "stock_quantity": 21,
+    "brand": "Fashionista",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-bags/blue-women's-handbag/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.571Z",
+    "updated_at": "2026-11-27T04:27:55.571Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 40,
+  "fields": {
+    "name_en": "White Faux Leather Backpack",
+    "name_ru": "Белый рюкзак из экокожи",
+    "name_kk": "Ақ эко-былғары рюкзак",
+    "category": 7,
+    "sku": "AC-BKPCK",
+    "description_en": "The White Faux Leather Backpack is a trendy and practical backpack for the modern woman. With a sleek white design and ample storage space, it's perfect for both casual and on-the-go styles.",
+    "description_ru": "Белый рюкзак из экокожи для учёбы и города.",
+    "description_kk": "Оқу мен қалаға арналған ақ эко-былғары рюкзак.",
+    "price": "39.99",
+    "stock_quantity": 33,
+    "brand": "Urban Chic",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.572Z",
+    "updated_at": "2026-11-27T04:27:55.572Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 41,
+  "fields": {
+    "name_en": "Heshe Women's Leather Bag",
+    "name_ru": "Кожаная сумка Heshe",
+    "name_kk": "Heshe былғары сөмкесі",
+    "category": 7,
+    "sku": "AC-HESHE",
+    "description_en": "The Heshe Women's Leather Bag is a luxurious and high-quality leather bag for the sophisticated woman. With a timeless design and durable craftsmanship, it's a versatile accessory.",
+    "description_ru": "Вместительная кожаная сумка Heshe на каждый день.",
+    "description_kk": "Күнделікті киюге арналған сыйымды Heshe былғары сөмкесі.",
+    "price": "129.99",
+    "stock_quantity": 10,
+    "brand": "Heshe",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-bags/heshe-women's-leather-bag/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.572Z",
+    "updated_at": "2026-11-27T04:27:55.572Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 42,
+  "fields": {
+    "name_en": "Calvin Klein CK One",
+    "name_ru": "Calvin Klein CK One",
+    "name_kk": "Calvin Klein CK One",
+    "category": 8,
+    "sku": "BE-CKONE",
+    "description_en": "CK One by Calvin Klein is a classic unisex fragrance, known for its fresh and clean scent. It's a versatile fragrance suitable for everyday wear.",
+    "description_ru": "Свежий аромат Calvin Klein CK One для мужчин и женщин.",
+    "description_kk": "Ерлер мен әйелдерге арналған Calvin Klein CK One сергек иісі.",
+    "price": "49.99",
+    "stock_quantity": 27,
+    "brand": "Calvin Klein",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.572Z",
+    "updated_at": "2026-11-27T04:27:55.572Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 43,
+  "fields": {
+    "name_en": "Dior J'adore",
+    "name_ru": "Dior J'adore",
+    "name_kk": "Dior J'adore",
+    "category": 8,
+    "sku": "BE-JADOR",
+    "description_en": "J'adore by Dior is a luxurious and floral fragrance, known for its blend of ylang-ylang, rose, and jasmine. It embodies femininity and sophistication.",
+    "description_ru": "Цветочный аромат Dior J'adore — классика женской парфюмерии.",
+    "description_kk": "Dior J'adore гүлді иісі — әйелдер парфюмериясының классикасы.",
+    "price": "89.99",
+    "stock_quantity": 12,
+    "brand": "Dior",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.573Z",
+    "updated_at": "2026-11-27T04:27:55.573Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 44,
+  "fields": {
+    "name_en": "Gucci Bloom Eau de",
+    "name_ru": "Gucci Bloom",
+    "name_kk": "Gucci Bloom",
+    "category": 8,
+    "sku": "BE-BLOOM",
+    "description_en": "Gucci Bloom by Gucci is a floral and captivating fragrance, with notes of tuberose, jasmine, and Rangoon creeper. It's a modern and romantic scent.",
+    "description_ru": "Gucci Bloom — нежный аромат белых цветов.",
+    "description_kk": "Gucci Bloom — ақ гүлдердің нәзік иісі.",
+    "price": "79.99",
+    "stock_quantity": 14,
+    "brand": "Gucci",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.573Z",
+    "updated_at": "2026-11-27T04:27:55.573Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 45,
+  "fields": {
+    "name_en": "Red Lipstick",
+    "name_ru": "Красная помада",
+    "name_kk": "Қызыл ерін далабы",
+    "category": 8,
+    "sku": "BE-LIPST",
+    "description_en": "The Red Lipstick is a classic and bold choice for adding a pop of color to your lips. With a creamy and pigmented formula, it provides a vibrant and long-lasting finish.",
+    "description_ru": "Красная помада с насыщенным цветом и стойкостью на весь день.",
+    "description_kk": "Күні бойы сақталатын қанық түсті қызыл ерін далабы.",
+    "price": "12.99",
+    "stock_quantity": 55,
+    "brand": "Chic Cosmetics",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/beauty/red-lipstick/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.573Z",
+    "updated_at": "2026-11-27T04:27:55.573Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 46,
+  "fields": {
+    "name_en": "Eyeshadow Palette with Mirror",
+    "name_ru": "Палетка теней с зеркалом",
+    "name_kk": "Айнасы бар көлеңке палеткасы",
+    "category": 8,
+    "sku": "BE-PALET",
+    "description_en": "The Eyeshadow Palette with Mirror offers a versatile range of eyeshadow shades for creating stunning eye looks. With a built-in mirror, it's convenient for on-the-go makeup application.",
+    "description_ru": "Палетка теней с зеркалом: матовые и сияющие оттенки.",
+    "description_kk": "Айнасы бар көлеңке палеткасы: күңгірт және жылтыр реңктер.",
+    "price": "19.99",
+    "stock_quantity": 38,
+    "brand": "Glamour Beauty",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.574Z",
+    "updated_at": "2026-11-27T04:27:55.574Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 47,
+  "fields": {
+    "name_en": "House Showpiece Plant",
+    "name_ru": "Декоративное растение",
+    "name_kk": "Сәндік өсімдік",
+    "category": 3,
+    "sku": "HM-PLANT",
+    "description_en": "The House Showpiece Plant is an artificial plant that brings a touch of nature to your home without the need for maintenance. It adds greenery and style to any space.",
+    "description_ru": "Декоративное растение в горшке, которому не нужен уход.",
+    "description_kk": "Күтімді қажет етпейтін құмырадағы сәндік өсімдік.",
+    "price": "39.99",
+    "stock_quantity": 30,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/home-decoration/house-showpiece-plant/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.574Z",
+    "updated_at": "2026-11-27T04:27:55.574Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 48,
+  "fields": {
+    "name_en": "Plant Pot",
+    "name_ru": "Цветочный горшок",
+    "name_kk": "Гүл құмырасы",
+    "category": 3,
+    "sku": "HM-POT",
+    "description_en": "The Plant Pot is a stylish container for your favorite plants. With a sleek design, it complements your indoor or outdoor garden, adding a modern touch to your plant display.",
+    "description_ru": "Керамический цветочный горшок для дома и офиса.",
+    "description_kk": "Үй мен кеңсеге арналған керамикалық гүл құмырасы.",
+    "price": "14.99",
+    "stock_quantity": 44,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.574Z",
+    "updated_at": "2026-11-27T04:27:55.574Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 49,
+  "fields": {
+    "name_en": "Family Tree Photo Frame",
+    "name_ru": "Фоторамка «Семейное древо»",
+    "name_kk": "«Отбасы ағашы» фоторамкасы",
+    "category": 3,
+    "sku": "HM-FRAME",
+    "description_en": "The Family Tree Photo Frame is a sentimental and stylish way to display your cherished family memories. With multiple photo slots, it tells the story of your loved ones.",
+    "description_ru": "Фоторамка «Семейное древо» для нескольких семейных фото.",
+    "description_kk": "Бірнеше отбасылық суретке арналған «Отбасы ағашы» фоторамкасы.",
+    "price": "29.99",
+    "stock_quantity": 18,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/home-decoration/family-tree-photo-frame/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.575Z",
+    "updated_at": "2026-11-27T04:27:55.575Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 50,
+  "fields": {
+    "name_en": "Knoll Saarinen Executive Conference Chair",
+    "name_ru": "Офисное кресло Knoll Saarinen",
+    "name_kk": "Knoll Saarinen кеңсе креслосы",
+    "category": 14,
+    "sku": "HM-CHAIR",
+    "description_en": "The Knoll Saarinen Executive Conference Chair is a modern and ergonomic chair, perfect for your office or conference room with its timeless design.",
+    "description_ru": "Мягкое офисное кресло Knoll Saarinen с поворотным основанием.",
+    "description_kk": "Айналмалы негізі бар жұмсақ Knoll Saarinen кеңсе креслосы.",
+    "price": "499.99",
+    "stock_quantity": 5,
+    "brand": "Knoll",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.575Z",
+    "updated_at": "2026-11-27T04:27:55.575Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 51,
+  "fields": {
+    "name_en": "Bedside Table African Cherry",
+    "name_ru": "Прикроватная тумба",
+    "name_kk": "Төсек жанындағы тумба",
+    "category": 14,
+    "sku": "HM-BEDTB",
+    "description_en": "The Bedside Table in African Cherry is a stylish and functional addition to your bedroom, providing convenient storage space and a touch of elegance.",
+    "description_ru": "Прикроватная тумба из дерева с ящиком.",
+    "description_kk": "Тартпасы бар ағаш төсек жанындағы тумба.",
+    "price": "299.99",
+    "stock_quantity": 7,
+    "brand": "Furniture Co.",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.575Z",
+    "updated_at": "2026-11-27T04:27:55.575Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 52,
+  "fields": {
+    "name_en": "Boxed Blender",
+    "name_ru": "Блендер",
+    "name_kk": "Блендер",
+    "category": 10,
+    "sku": "HM-BLEND",
+    "description_en": "The Boxed Blender is a powerful and compact blender perfect for smoothies, shakes, and more. Its convenient design and multiple functions make it a versatile kitchen appliance.",
+    "description_ru": "Мощный блендер для смузи, супов и соусов.",
+    "description_kk": "Смузи, сорпа және тұздықтарға арналған қуатты блендер.",
+    "price": "39.99",
+    "stock_quantity": 23,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.576Z",
+    "updated_at": "2026-11-27T04:27:55.576Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 53,
+  "fields": {
+    "name_en": "Microwave Oven",
+    "name_ru": "Микроволновая печь",
+    "name_kk": "Микротолқынды пеш",
+    "category": 10,
+    "sku": "HM-MICRO",
+    "description_en": "The Microwave Oven is a versatile kitchen appliance for quick and efficient cooking, reheating, and defrosting. Its compact size makes it suitable for various kitchen setups.",
+    "description_ru": "Микроволновая печь с разморозкой и таймером.",
+    "description_kk": "Жібіту және таймер функциялары бар микротолқынды пеш.",
+    "price": "89.99",
+    "stock_quantity": 11,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.576Z",
+    "updated_at": "2026-11-27T04:27:55.576Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 54,
+  "fields": {
+    "name_en": "Silver Pot With Glass Cap",
+    "name_ru": "Кастрюля со стеклянной крышкой",
+    "name_kk": "Шыны қақпақты кастрөл",
+    "category": 10,
+    "sku": "HM-SPOT",
+    "description_en": "The Silver Pot with Glass Cap is a stylish and functional cookware item for boiling, simmering, and preparing delicious meals. Its glass cap allows you to monitor cooking progress.",
+    "description_ru": "Кастрюля из нержавеющей стали со стеклянной крышкой.",
+    "description_kk": "Шыны қақпағы бар тот баспайтын болат кастрөл.",
+    "price": "39.99",
+    "stock_quantity": 26,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/silver-pot-with-glass-cap/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.576Z",
+    "updated_at": "2026-11-27T04:27:55.576Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 55,
+  "fields": {
+    "name_en": "Basketball",
+    "name_ru": "Баскетбольный мяч",
+    "name_kk": "Баскетбол добы",
+    "category": 9,
+    "sku": "SP-BASKB",
+    "description_en": "The Basketball is a standard ball used in basketball games. It is designed for dribbling, shooting, and passing in the game of basketball, suitable for both indoor and outdoor play.",
+    "description_ru": "Баскетбольный мяч размера 7 для зала и улицы.",
+    "description_kk": "Зал мен көшеге арналған 7-өлшемді баскетбол добы.",
+    "price": "14.99",
+    "stock_quantity": 40,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/sports-accessories/basketball/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.577Z",
+    "updated_at": "2026-11-27T04:27:55.577Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 56,
+  "fields": {
+    "name_en": "Football",
+    "name_ru": "Футбольный мяч",
+    "name_kk": "Футбол добы",
+    "category": 9,
+    "sku": "SP-FOOTB",
+    "description_en": "The Football, also known as a soccer ball, is the standard ball used in the sport of football (soccer). It is designed for kicking and passing in the game.",
+    "description_ru": "Футбольный мяч размера 5 с хорошим сцеплением.",
+    "description_kk": "Жақсы ұстайтын 5-өлшемді футбол добы.",
+    "price": "17.99",
+    "stock_quantity": 52,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/sports-accessories/football/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.577Z",
+    "updated_at": "2026-11-27T04:27:55.577Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 57,
+  "fields": {
+    "name_en": "Tennis Racket",
+    "name_ru": "Теннисная ракетка",
+    "name_kk": "Теннис ракеткасы",
+    "category": 9,
+    "sku": "SP-TENRK",
+    "description_en": "The Tennis Racket is an essential piece of equipment used in the sport of tennis. It features a frame with strings and a grip, allowing players to hit the tennis ball.",
+    "description_ru": "Лёгкая теннисная ракетка для начинающих и любителей.",
+    "description_kk": "Бастаушылар мен әуесқойларға арналған жеңіл теннис ракеткасы.",
+    "price": "49.99",
+    "stock_quantity": 15,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/sports-accessories/tennis-racket/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.578Z",
+    "updated_at": "2026-11-27T04:27:55.578Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 58,
+  "fields": {
+    "name_en": "Volleyball",
+    "name_ru": "Волейбольный мяч",
+    "name_kk": "Волейбол добы",
+    "category": 9,
+    "sku": "SP-VOLLB",
+    "description_en": "The Volleyball is a standard ball used in the sport of volleyball. It is designed for passing, setting, and spiking over the net during volleyball matches.",
+    "description_ru": "Мягкий волейбольный мяч для пляжа и зала.",
+    "description_kk": "Жағажай мен залға арналған жұмсақ волейбол добы.",
+    "price": "11.99",
+    "stock_quantity": 34,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/sports-accessories/volleyball/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.578Z",
+    "updated_at": "2026-11-27T04:27:55.578Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 59,
+  "fields": {
+    "name_en": "Baseball Glove",
+    "name_ru": "Бейсбольная перчатка",
+    "name_kk": "Бейсбол қолғабы",
+    "category": 9,
+    "sku": "SP-GLOVE",
+    "description_en": "The Baseball Glove is a protective glove worn by baseball players. It is designed to catch and field the baseball, providing players with comfort and control during the game.",
+    "description_ru": "Кожаная бейсбольная перчатка для тренировок и игр.",
+    "description_kk": "Жаттығу мен ойынға арналған былғары бейсбол қолғабы.",
+    "price": "24.99",
+    "stock_quantity": 12,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/sports-accessories/baseball-glove/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.578Z",
+    "updated_at": "2026-11-27T04:27:55.578Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 60,
+  "fields": {
+    "name_en": "Huawei Matebook X Pro",
+    "name_ru": "Ноутбук Huawei MateBook X Pro",
+    "name_kk": "Huawei MateBook X Pro ноутбугы",
+    "category": 1,
+    "sku": "EL-MATEX",
+    "description_en": "The Huawei Matebook X Pro is a slim and stylish laptop with a high-resolution touchscreen display, offering a premium experience for users on the go.",
+    "description_ru": "Тонкий и лёгкий ноутбук с сенсорным экраном высокого разрешения. Удобно брать с собой на учёбу и в поездки.",
+    "description_kk": "Жоғары ажыратымдылықты сенсорлы экраны бар жұқа әрі жеңіл ноутбук. Оқуға және сапарға алып жүруге ыңғайлы.",
+    "price": "1399.99",
+    "stock_quantity": 6,
+    "brand": "Huawei",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.801Z",
+    "updated_at": "2026-11-27T04:27:55.801Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 61,
+  "fields": {
+    "name_en": "New DELL XPS 13 9300 Laptop",
+    "name_ru": "Ноутбук Dell XPS 13",
+    "name_kk": "Dell XPS 13 ноутбугы",
+    "category": 1,
+    "sku": "EL-XPS13",
+    "description_en": "The New DELL XPS 13 9300 Laptop is a compact and powerful device, featuring a virtually borderless InfinityEdge display and high-end performance for various tasks.",
+    "description_ru": "Компактный и мощный ноутбук с почти безрамочным экраном InfinityEdge. Подходит для работы, учёбы и фильмов.",
+    "description_kk": "InfinityEdge жиексіз дерлік экраны бар шағын әрі қуатты ноутбук. Жұмысқа, оқуға және фильм көруге жарайды.",
+    "price": "1499.99",
+    "stock_quantity": 8,
+    "brand": "Dell",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.804Z",
+    "updated_at": "2026-11-27T04:27:55.804Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 62,
+  "fields": {
+    "name_en": "iPhone X",
+    "name_ru": "iPhone X",
+    "name_kk": "iPhone X",
+    "category": 1,
+    "sku": "EL-IPHX",
+    "description_en": "The iPhone X is a flagship smartphone featuring a bezel-less OLED display, facial recognition technology (Face ID), and impressive performance. It represents a milestone in iPhone design and innovation.",
+    "description_ru": "Смартфон с безрамочным OLED-экраном и разблокировкой по лицу Face ID. Быстрый и удобный в руке.",
+    "description_kk": "Жиексіз OLED экраны және Face ID арқылы бетпен ашылатын смартфон. Жылдам әрі қолға ыңғайлы.",
+    "price": "899.99",
+    "stock_quantity": 10,
+    "brand": "Apple",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.806Z",
+    "updated_at": "2026-11-27T04:27:55.806Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 63,
+  "fields": {
+    "name_en": "Oppo F19 Pro Plus",
+    "name_ru": "Oppo F19 Pro+",
+    "name_kk": "Oppo F19 Pro+",
+    "category": 1,
+    "sku": "EL-OPF19",
+    "description_en": "The Oppo F19 Pro Plus is a feature-rich smartphone with a focus on camera capabilities. It boasts advanced photography features and a powerful performance for a premium user experience.",
+    "description_ru": "Смартфон с сильной камерой: чёткие фото днём и ночью, быстрая зарядка и ёмкая батарея.",
+    "description_kk": "Камерасы мықты смартфон: күндіз де, түнде де анық фото, жылдам зарядтау және сыйымды батарея.",
+    "price": "399.99",
+    "stock_quantity": 22,
+    "brand": "Oppo",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.808Z",
+    "updated_at": "2026-11-27T04:27:55.808Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 64,
+  "fields": {
+    "name_en": "Samsung Galaxy S8",
+    "name_ru": "Samsung Galaxy S8",
+    "name_kk": "Samsung Galaxy S8",
+    "category": 1,
+    "sku": "EL-GS8",
+    "description_en": "The Samsung Galaxy S8 is a premium smartphone with an Infinity Display, offering a stunning visual experience. It boasts advanced camera capabilities and cutting-edge technology.",
+    "description_ru": "Смартфон с изогнутым экраном Infinity Display, хорошей камерой и защитой от воды.",
+    "description_kk": "Infinity Display иілген экраны, жақсы камерасы және судан қорғанысы бар смартфон.",
+    "price": "499.99",
+    "stock_quantity": 14,
+    "brand": "Samsung",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.809Z",
+    "updated_at": "2026-11-27T04:27:55.809Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 65,
+  "fields": {
+    "name_en": "Samsung Galaxy Tab White",
+    "name_ru": "Планшет Samsung Galaxy Tab белый",
+    "name_kk": "Samsung Galaxy Tab ақ планшеті",
+    "category": 1,
+    "sku": "EL-TABW",
+    "description_en": "The Samsung Galaxy Tab in White is a sleek and versatile Android tablet. With a vibrant display, long-lasting battery, and a range of features, it offers a great user experience for various tasks.",
+    "description_ru": "Лёгкий планшет на Android с ярким экраном и долгой батареей. Для фильмов, чтения и учёбы.",
+    "description_kk": "Ашық түсті экраны және ұзақ істейтін батареясы бар жеңіл Android планшеті. Фильм, кітап және оқу үшін.",
+    "price": "349.99",
+    "stock_quantity": 12,
+    "brand": "Samsung",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-white/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.811Z",
+    "updated_at": "2026-11-27T04:27:55.811Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 66,
+  "fields": {
+    "name_en": "Apple Airpower Wireless Charger",
+    "name_ru": "Беспроводная зарядка Apple",
+    "name_kk": "Apple сымсыз зарядтағышы",
+    "category": 1,
+    "sku": "EL-AIRPW",
+    "description_en": "The Apple AirPower Wireless Charger provides a convenient way to charge your compatible Apple devices wirelessly. Simply place your devices on the charging mat for effortless charging.",
+    "description_ru": "Положите телефон, часы и наушники на коврик, и они зарядятся без проводов.",
+    "description_kk": "Телефонды, сағатты және құлаққапты төсенішке қойсаңыз, олар сымсыз зарядталады.",
+    "price": "79.99",
+    "stock_quantity": 25,
+    "brand": "Apple",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpower-wireless-charger/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.813Z",
+    "updated_at": "2026-11-27T04:27:55.813Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 67,
+  "fields": {
+    "name_en": "Apple MagSafe Battery Pack",
+    "name_ru": "Внешний аккумулятор Apple MagSafe",
+    "name_kk": "Apple MagSafe сыртқы батареясы",
+    "category": 1,
+    "sku": "EL-MAGBP",
+    "description_en": "The Apple MagSafe Battery Pack is a portable and convenient way to add extra battery life to your MagSafe-compatible iPhone. Attach it magnetically for a secure connection.",
+    "description_ru": "Крепится к iPhone на магните и добавляет заряд в дороге. Без лишних проводов.",
+    "description_kk": "iPhone-ға магнитпен бекітіліп, жолда қосымша заряд береді. Артық сымсыз.",
+    "price": "99.99",
+    "stock_quantity": 18,
+    "brand": "Apple",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.814Z",
+    "updated_at": "2026-11-27T04:27:55.814Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 68,
+  "fields": {
+    "name_en": "Essence Mascara Lash Princess",
+    "name_ru": "Тушь Essence Lash Princess",
+    "name_kk": "Essence Lash Princess кірпік бояуы",
+    "category": 8,
+    "sku": "BE-MASCR",
+    "description_en": "The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.",
+    "description_ru": "Популярная тушь для объёма и длины ресниц. Держится весь день и не осыпается.",
+    "description_kk": "Кірпікке көлем мен ұзындық беретін танымал бояу. Күні бойы сақталады, шашылмайды.",
+    "price": "9.99",
+    "stock_quantity": 60,
+    "brand": "Essence",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.816Z",
+    "updated_at": "2026-11-27T04:27:55.816Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 69,
+  "fields": {
+    "name_en": "Powder Canister",
+    "name_ru": "Фиксирующая пудра",
+    "name_kk": "Бекіткіш опа",
+    "category": 8,
+    "sku": "BE-POWDR",
+    "description_en": "The Powder Canister is a finely milled setting powder designed to set makeup and control shine. With a lightweight and translucent formula, it provides a smooth and matte finish.",
+    "description_ru": "Лёгкая прозрачная пудра закрепляет макияж и убирает блеск. Кожа выглядит матовой и свежей.",
+    "description_kk": "Жеңіл мөлдір опа макияжды бекітіп, жылтырды кетіреді. Тері күңгірт әрі сергек көрінеді.",
+    "price": "14.99",
+    "stock_quantity": 35,
+    "brand": "Velvet Touch",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/beauty/powder-canister/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.817Z",
+    "updated_at": "2026-11-27T04:27:55.818Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 70,
+  "fields": {
+    "name_en": "Red Nail Polish",
+    "name_ru": "Красный лак для ногтей",
+    "name_kk": "Қызыл тырнақ лагы",
+    "category": 8,
+    "sku": "BE-NAILP",
+    "description_en": "The Red Nail Polish offers a rich and glossy red hue for vibrant and polished nails. With a quick-drying formula, it provides a salon-quality finish at home.",
+    "description_ru": "Насыщенный красный лак с глянцевым блеском. Быстро сохнет, покрытие как в салоне.",
+    "description_kk": "Жылтыр, қанық қызыл лак. Тез кебеді, салондағыдай әдемі жабын береді.",
+    "price": "8.99",
+    "stock_quantity": 48,
+    "brand": "Nail Couture",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.819Z",
+    "updated_at": "2026-11-27T04:27:55.819Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 71,
+  "fields": {
+    "name_en": "Chanel Coco Noir Eau De",
+    "name_ru": "Chanel Coco Noir",
+    "name_kk": "Chanel Coco Noir",
+    "category": 8,
+    "sku": "BE-COCON",
+    "description_en": "Coco Noir by Chanel is an elegant and mysterious fragrance, featuring notes of grapefruit, rose, and sandalwood. Perfect for evening occasions.",
+    "description_ru": "Элегантный вечерний аромат с нотами грейпфрута, розы и сандала.",
+    "description_kk": "Грейпфрут, раушан және сандал ноталары бар сәнді кешкі хош иіс.",
+    "price": "129.99",
+    "stock_quantity": 9,
+    "brand": "Chanel",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.820Z",
+    "updated_at": "2026-11-27T04:27:55.820Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 72,
+  "fields": {
+    "name_en": "Dolce Shine Eau de",
+    "name_ru": "Dolce & Gabbana Dolce Shine",
+    "name_kk": "Dolce & Gabbana Dolce Shine",
+    "category": 8,
+    "sku": "BE-DSHIN",
+    "description_en": "Dolce Shine by Dolce & Gabbana is a vibrant and fruity fragrance, featuring notes of mango, jasmine, and blonde woods. It's a joyful and youthful scent.",
+    "description_ru": "Яркий фруктовый аромат с нотами манго, жасмина и светлого дерева. Лёгкий и радостный.",
+    "description_kk": "Манго, жасмин және ашық ағаш ноталары бар жарқын жемісті хош иіс. Жеңіл әрі көңілді.",
+    "price": "69.99",
+    "stock_quantity": 16,
+    "brand": "Dolce & Gabbana",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/fragrances/dolce-shine-eau-de/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.821Z",
+    "updated_at": "2026-11-27T04:27:55.821Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 73,
+  "fields": {
+    "name_en": "Attitude Super Leaves Hand Soap",
+    "name_ru": "Жидкое мыло Attitude",
+    "name_kk": "Attitude сұйық сабыны",
+    "category": 8,
+    "sku": "BE-HSOAP",
+    "description_en": "Attitude Super Leaves Hand Soap is a natural and nourishing hand soap enriched with the goodness of super leaves. It cleanses and moisturizes your hands, leaving them feeling fresh and soft.",
+    "description_ru": "Натуральное мыло для рук с растительными экстрактами. Мягко очищает и не сушит кожу.",
+    "description_kk": "Өсімдік сығындылары бар табиғи қол сабыны. Теріні жұмсақ тазалайды, құрғатпайды.",
+    "price": "8.99",
+    "stock_quantity": 40,
+    "brand": "Attitude",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/skin-care/attitude-super-leaves-hand-soap/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.822Z",
+    "updated_at": "2026-11-27T04:27:55.822Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 74,
+  "fields": {
+    "name_en": "Olay Ultra Moisture Shea Butter Body Wash",
+    "name_ru": "Гель для душа Olay с маслом ши",
+    "name_kk": "Olay ши майы қосылған душ гелі",
+    "category": 8,
+    "sku": "BE-OLAYB",
+    "description_en": "Olay Ultra Moisture Shea Butter Body Wash is a luxurious body wash that hydrates and nourishes your skin with the moisturizing power of shea butter. Enjoy a rich lather and silky-smooth skin.",
+    "description_ru": "Гель для душа с маслом ши увлажняет и смягчает кожу. Нежная пена и приятный запах.",
+    "description_kk": "Ши майы қосылған душ гелі теріні ылғалдандырып, жұмсартады. Нәзік көбік, жағымды иіс.",
+    "price": "12.99",
+    "stock_quantity": 30,
+    "brand": "Olay",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/skin-care/olay-ultra-moisture-shea-butter-body-wash/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.823Z",
+    "updated_at": "2026-11-27T04:27:55.823Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 75,
+  "fields": {
+    "name_en": "Man Short Sleeve Shirt",
+    "name_ru": "Мужская рубашка с коротким рукавом",
+    "name_kk": "Қысқа жеңді ерлер жейдесі",
+    "category": 5,
+    "sku": "FA-SHORT",
+    "description_en": "The Man Short Sleeve Shirt is a breezy and stylish option for warm days. With a comfortable fit and short sleeves, it's perfect for a laid-back yet polished look.",
+    "description_ru": "Лёгкая рубашка для тёплых дней. Свободный крой, подходит и для прогулки, и для офиса.",
+    "description_kk": "Жылы күндерге арналған жеңіл жейде. Еркін пішім, серуенге де, кеңсеге де жарайды.",
+    "price": "19.99",
+    "stock_quantity": 34,
+    "brand": "Casual Comfort",
+    "gender": "men",
+    "image_url": "https://cdn.dummyjson.com/product-images/mens-shirts/man-short-sleeve-shirt/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.824Z",
+    "updated_at": "2026-11-27T04:27:55.824Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 76,
+  "fields": {
+    "name_en": "Men Check Shirt",
+    "name_ru": "Мужская рубашка в клетку",
+    "name_kk": "Ерлерге арналған торлы жейде",
+    "category": 5,
+    "sku": "FA-MCHCK",
+    "description_en": "The Men Check Shirt is a classic and versatile shirt featuring a stylish check pattern. Suitable for various occasions, it adds a smart and polished touch to your wardrobe.",
+    "description_ru": "Классическая рубашка в клетку, которая сочетается с джинсами и брюками.",
+    "description_kk": "Джинсымен де, шалбармен де үйлесетін классикалық торлы жейде.",
+    "price": "27.99",
+    "stock_quantity": 27,
+    "brand": "Urban Chic",
+    "gender": "men",
+    "image_url": "https://cdn.dummyjson.com/product-images/mens-shirts/men-check-shirt/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.825Z",
+    "updated_at": "2026-11-27T04:27:55.825Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 77,
+  "fields": {
+    "name_en": "Blue Frock",
+    "name_ru": "Голубое платье",
+    "name_kk": "Көгілдір көйлек",
+    "category": 5,
+    "sku": "FA-BLUFR",
+    "description_en": "The Blue Frock is a charming and stylish dress for various occasions. With a vibrant blue color and a comfortable design, it adds a touch of elegance to your wardrobe.",
+    "description_ru": "Нежное голубое платье удобного кроя. Для прогулок, встреч и праздников.",
+    "description_kk": "Ыңғайлы пішілген нәзік көгілдір көйлек. Серуенге, кездесуге және мерекеге.",
+    "price": "29.99",
+    "stock_quantity": 20,
+    "brand": "",
+    "gender": "women",
+    "image_url": "https://cdn.dummyjson.com/product-images/tops/blue-frock/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.826Z",
+    "updated_at": "2026-11-27T04:27:55.826Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 78,
+  "fields": {
+    "name_en": "Gray Dress",
+    "name_ru": "Серое платье",
+    "name_kk": "Сұр көйлек",
+    "category": 5,
+    "sku": "FA-GRAYD",
+    "description_en": "The Gray Dress is a versatile and chic option for various occasions. With a neutral gray color, it can be dressed up or down, making it a wardrobe staple for any fashion-forward individual.",
+    "description_ru": "Универсальное серое платье: с кедами на каждый день или с туфлями на вечер.",
+    "description_kk": "Әмбебап сұр көйлек: күнделікті кедпен немесе кешкі туфлимен киюге болады.",
+    "price": "34.99",
+    "stock_quantity": 18,
+    "brand": "",
+    "gender": "women",
+    "image_url": "https://cdn.dummyjson.com/product-images/tops/gray-dress/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.827Z",
+    "updated_at": "2026-11-27T04:27:55.827Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 79,
+  "fields": {
+    "name_en": "Corset Leather With Skirt",
+    "name_ru": "Кожаный корсет с юбкой",
+    "name_kk": "Былғары корсет пен юбка",
+    "category": 5,
+    "sku": "FA-CORST",
+    "description_en": "The Corset Leather With Skirt is a bold and edgy ensemble that combines a stylish corset with a matching skirt. Ideal for fashion-forward individuals, it makes a statement at any event.",
+    "description_ru": "Смелый комплект: корсет и юбка из кожи. Для тех, кто любит выделяться.",
+    "description_kk": "Батыл жиынтық: былғары корсет пен юбка. Көзге түскенді ұнататындар үшін.",
+    "price": "89.99",
+    "stock_quantity": 7,
+    "brand": "",
+    "gender": "women",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-dresses/corset-leather-with-skirt/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.829Z",
+    "updated_at": "2026-11-27T04:27:55.829Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 80,
+  "fields": {
+    "name_en": "Marni Red & Black Suit",
+    "name_ru": "Костюм Marni красно-чёрный",
+    "name_kk": "Marni қызыл-қара костюмі",
+    "category": 5,
+    "sku": "FA-MARNI",
+    "description_en": "The Marni Red & Black Suit is a sophisticated and fashion-forward suit ensemble. With a combination of red and black tones, it showcases a modern design for a bold and confident look.",
+    "description_ru": "Стильный костюм в красно-чёрных тонах. Современный крой для особых случаев.",
+    "description_kk": "Қызыл-қара түстегі сәнді костюм. Ерекше күндерге арналған заманауи пішім.",
+    "price": "179.99",
+    "stock_quantity": 5,
+    "brand": "",
+    "gender": "women",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-dresses/marni-red-&-black-suit/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.830Z",
+    "updated_at": "2026-11-27T04:27:55.830Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 81,
+  "fields": {
+    "name_en": "Nike Baseball Cleats",
+    "name_ru": "Бутсы Nike для бейсбола",
+    "name_kk": "Nike бейсбол бутсысы",
+    "category": 6,
+    "sku": "SH-CLEAT",
+    "description_en": "Nike Baseball Cleats are designed for maximum traction and performance on the baseball field. They provide stability and support for players during games and practices.",
+    "description_ru": "Бутсы с шипами для хорошего сцепления с полем. Держат стопу во время игры.",
+    "description_kk": "Алаңмен жақсы ұстасатын тікенді бутсы. Ойын кезінде аяқты мықты ұстайды.",
+    "price": "79.99",
+    "stock_quantity": 14,
+    "brand": "Nike",
+    "gender": "men",
+    "image_url": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-baseball-cleats/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.832Z",
+    "updated_at": "2026-11-27T04:27:55.832Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 82,
+  "fields": {
+    "name_en": "Black & Brown Slipper",
+    "name_ru": "Тапочки чёрно-коричневые",
+    "name_kk": "Қара-қоңыр тәпішке",
+    "category": 6,
+    "sku": "SH-SLIPR",
+    "description_en": "The Black & Brown Slipper is a comfortable and stylish choice for casual wear. Featuring a blend of black and brown colors, it adds a touch of sophistication to your relaxation.",
+    "description_ru": "Мягкие и удобные тапочки для дома. Сочетание чёрного и коричневого выглядит аккуратно.",
+    "description_kk": "Үйге арналған жұмсақ әрі ыңғайлы тәпішке. Қара мен қоңырдың үйлесімі ұқыпты көрінеді.",
+    "price": "19.99",
+    "stock_quantity": 45,
+    "brand": "Comfort Trends",
+    "gender": "women",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-shoes/black-&-brown-slipper/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.834Z",
+    "updated_at": "2026-11-27T04:27:55.834Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 83,
+  "fields": {
+    "name_en": "Pampi Shoes",
+    "name_ru": "Туфли Pampi",
+    "name_kk": "Pampi туфлиі",
+    "category": 6,
+    "sku": "SH-PAMPI",
+    "description_en": "Pampi Shoes offer a blend of comfort and style for everyday use. With a versatile design, they are suitable for various casual occasions, providing a trendy and relaxed look.",
+    "description_ru": "Удобные повседневные туфли универсального дизайна. Подходят к разным образам.",
+    "description_kk": "Әмбебап дизайндағы ыңғайлы күнделікті туфли. Әр түрлі киіммен үйлеседі.",
+    "price": "29.99",
+    "stock_quantity": 21,
+    "brand": "Pampi",
+    "gender": "women",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-shoes/pampi-shoes/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.835Z",
+    "updated_at": "2026-11-27T04:27:55.835Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 84,
+  "fields": {
+    "name_en": "Green and Black Glasses",
+    "name_ru": "Очки зелёно-чёрные",
+    "name_kk": "Жасыл-қара көзілдірік",
+    "category": 7,
+    "sku": "AC-GRNGL",
+    "description_en": "The Green and Black Glasses feature a bold combination of green and black colors, adding a touch of vibrancy to your eyewear collection. They are both stylish and eye-catching.",
+    "description_ru": "Яркая оправа в зелёно-чёрных тонах. Защищают от солнца и добавляют образу акцент.",
+    "description_kk": "Жасыл-қара түсті жарқын жиектеме. Күннен қорғап, бейнеге ерекшелік қосады.",
+    "price": "34.99",
+    "stock_quantity": 30,
+    "brand": "Fashion Shades",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/sunglasses/green-and-black-glasses/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.837Z",
+    "updated_at": "2026-11-27T04:27:55.837Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 85,
+  "fields": {
+    "name_en": "Sunglasses",
+    "name_ru": "Солнцезащитные очки",
+    "name_kk": "Күннен қорғайтын көзілдірік",
+    "category": 7,
+    "sku": "AC-SUNGL",
+    "description_en": "The Sunglasses offer a classic and simple design with a focus on functionality. These sunglasses provide essential UV protection while maintaining a timeless look.",
+    "description_ru": "Простые классические очки с защитой от ультрафиолета. На каждый день.",
+    "description_kk": "Ультракүлгін сәуледен қорғайтын қарапайым классикалық көзілдірік. Күнделікті киюге.",
+    "price": "22.99",
+    "stock_quantity": 42,
+    "brand": "Fashion Shades",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/sunglasses/sunglasses/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.839Z",
+    "updated_at": "2026-11-27T04:27:55.839Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 86,
+  "fields": {
+    "name_en": "Prada Women Bag",
+    "name_ru": "Сумка Prada",
+    "name_kk": "Prada сөмкесі",
+    "category": 7,
+    "sku": "AC-PRADA",
+    "description_en": "The Prada Women Bag is an iconic designer bag that exudes elegance and luxury. Crafted with precision and featuring the Prada logo, it's a statement piece for fashion enthusiasts.",
+    "description_ru": "Дизайнерская сумка с узнаваемым логотипом. Аккуратная работа и дорогие материалы.",
+    "description_kk": "Танымал логотипі бар дизайнерлік сөмке. Ұқыпты жұмыс және қымбат материалдар.",
+    "price": "599.99",
+    "stock_quantity": 3,
+    "brand": "Prada",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-bags/prada-women-bag/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.840Z",
+    "updated_at": "2026-11-27T04:27:55.840Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 87,
+  "fields": {
+    "name_en": "Women Handbag Black",
+    "name_ru": "Чёрная женская сумка",
+    "name_kk": "Қара әйелдер сөмкесі",
+    "category": 7,
+    "sku": "AC-BLKBG",
+    "description_en": "The Women Handbag in Black is a classic and versatile accessory that complements various outfits. With a timeless black color and functional design, it's a must-have in every woman's wardrobe.",
+    "description_ru": "Классическая чёрная сумка, которая подходит к любой одежде. Вмещает всё нужное.",
+    "description_kk": "Кез келген киімге жарасатын классикалық қара сөмке. Керектің бәрі сыяды.",
+    "price": "59.99",
+    "stock_quantity": 19,
+    "brand": "Elegance Collection",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-bags/women-handbag-black/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.841Z",
+    "updated_at": "2026-11-27T04:27:55.841Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 88,
+  "fields": {
+    "name_en": "Green Crystal Earring",
+    "name_ru": "Серьги с зелёным кристаллом",
+    "name_kk": "Жасыл кристалды сырғалар",
+    "category": 7,
+    "sku": "AC-GRNER",
+    "description_en": "The Green Crystal Earring is a dazzling accessory that features a vibrant green crystal. With a classic design, it adds a touch of elegance to your ensemble, perfect for formal or special occasions.",
+    "description_ru": "Изящные серьги с ярким зелёным кристаллом. Красиво смотрятся и днём, и вечером.",
+    "description_kk": "Жарқын жасыл кристалы бар әсем сырғалар. Күндіз де, кешке де әдемі көрінеді.",
+    "price": "29.99",
+    "stock_quantity": 24,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.842Z",
+    "updated_at": "2026-11-27T04:27:55.842Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 89,
+  "fields": {
+    "name_en": "Tropical Earring",
+    "name_ru": "Серьги «Тропики»",
+    "name_kk": "«Тропик» сырғалары",
+    "category": 7,
+    "sku": "AC-TRPER",
+    "description_en": "The Tropical Earring is a fun and playful accessory inspired by tropical elements. Featuring vibrant colors and a lively design, it's perfect for adding a touch of summer to your look.",
+    "description_ru": "Весёлые яркие серьги в тропическом стиле. Подарят летнее настроение.",
+    "description_kk": "Тропикалық стильдегі көңілді, жарқын сырғалар. Жазғы көңіл күй сыйлайды.",
+    "price": "19.99",
+    "stock_quantity": 28,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-jewellery/tropical-earring/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.843Z",
+    "updated_at": "2026-11-27T04:27:55.843Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 90,
+  "fields": {
+    "name_en": "Women's Wrist Watch",
+    "name_ru": "Женские наручные часы",
+    "name_kk": "Әйелдер қол сағаты",
+    "category": 7,
+    "sku": "AC-WWTCH",
+    "description_en": "The Women's Wrist Watch is a versatile and fashionable timepiece for everyday wear. With a comfortable strap and a simple yet elegant design, it complements various styles.",
+    "description_ru": "Лёгкие часы на удобном ремешке. Простой и элегантный дизайн на каждый день.",
+    "description_kk": "Ыңғайлы бауы бар жеңіл сағат. Күнделікті киюге арналған қарапайым, сәнді дизайн.",
+    "price": "129.99",
+    "stock_quantity": 17,
+    "brand": "Fashion Co.",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-watches/women's-wrist-watch/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.844Z",
+    "updated_at": "2026-11-27T04:27:55.844Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 91,
+  "fields": {
+    "name_en": "Annibale Colombo Sofa",
+    "name_ru": "Диван Annibale Colombo",
+    "name_kk": "Annibale Colombo диваны",
+    "category": 3,
+    "sku": "HM-SOFA",
+    "description_en": "The Annibale Colombo Sofa is a sophisticated and comfortable seating option, featuring exquisite design and premium upholstery for your living room.",
+    "description_ru": "Мягкий диван с дорогой обивкой и изящными линиями. Центр уютной гостиной.",
+    "description_kk": "Қымбат қаптамасы мен әсем сызықтары бар жұмсақ диван. Жайлы қонақ бөлмесінің орталығы.",
+    "price": "2499.99",
+    "stock_quantity": 3,
+    "brand": "Annibale Colombo",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.845Z",
+    "updated_at": "2026-11-27T04:27:55.845Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 92,
+  "fields": {
+    "name_en": "Annibale Colombo Bed",
+    "name_ru": "Кровать Annibale Colombo",
+    "name_kk": "Annibale Colombo төсегі",
+    "category": 3,
+    "sku": "HM-BED",
+    "description_en": "The Annibale Colombo Bed is a luxurious and elegant bed frame, crafted with high-quality materials for a comfortable and stylish bedroom.",
+    "description_ru": "Элегантная кровать из качественных материалов. Прочная и красивая для спальни.",
+    "description_kk": "Сапалы материалдан жасалған сәнді төсек. Жатын бөлмеге берік әрі әдемі.",
+    "price": "1899.99",
+    "stock_quantity": 4,
+    "brand": "Annibale Colombo",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.847Z",
+    "updated_at": "2026-11-27T04:27:55.847Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 93,
+  "fields": {
+    "name_en": "Decoration Swing",
+    "name_ru": "Декоративные качели",
+    "name_kk": "Сәндік әткеншек",
+    "category": 3,
+    "sku": "HM-SWING",
+    "description_en": "The Decoration Swing is a charming addition to your home decor. Crafted with intricate details, it adds a touch of elegance and whimsy to any room.",
+    "description_ru": "Небольшие декоративные качели с тонкими деталями. Добавят комнате уюта.",
+    "description_kk": "Нәзік бөлшектері бар шағын сәндік әткеншек. Бөлмеге жайлылық қосады.",
+    "price": "59.99",
+    "stock_quantity": 10,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/home-decoration/decoration-swing/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.848Z",
+    "updated_at": "2026-11-27T04:27:55.848Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 94,
+  "fields": {
+    "name_en": "Carbon Steel Wok",
+    "name_ru": "Сковорода вок",
+    "name_kk": "Вок табасы",
+    "category": 10,
+    "sku": "KT-WOK",
+    "description_en": "The Carbon Steel Wok is a versatile cooking pan suitable for stir-frying, sautéing, and deep frying. Its sturdy construction ensures even heat distribution for delicious meals.",
+    "description_ru": "Вок из углеродистой стали равномерно прогревается. Для жарки, тушения и овощей.",
+    "description_kk": "Көміртекті болаттан жасалған вок біркелкі қызады. Қуыруға, бұқтыруға және көкөніске.",
+    "price": "29.99",
+    "stock_quantity": 26,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/carbon-steel-wok/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.849Z",
+    "updated_at": "2026-11-27T04:27:55.849Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 95,
+  "fields": {
+    "name_en": "Chopping Board",
+    "name_ru": "Разделочная доска",
+    "name_kk": "Турағыш тақта",
+    "category": 10,
+    "sku": "KT-BOARD",
+    "description_en": "The Chopping Board is an essential kitchen accessory for food preparation. Made from durable material, it provides a safe and hygienic surface for cutting and chopping.",
+    "description_ru": "Прочная доска для нарезки овощей, мяса и хлеба. Легко моется.",
+    "description_kk": "Көкөніс, ет және нан турауға арналған берік тақта. Оңай жуылады.",
+    "price": "12.99",
+    "stock_quantity": 50,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/chopping-board/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.850Z",
+    "updated_at": "2026-11-27T04:27:55.850Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 96,
+  "fields": {
+    "name_en": "Electric Stove",
+    "name_ru": "Электроплита",
+    "name_kk": "Электр плитасы",
+    "category": 10,
+    "sku": "KT-STOVE",
+    "description_en": "The Electric Stove provides a portable and efficient cooking solution. Ideal for small kitchens or as an additional cooking surface for various culinary needs.",
+    "description_ru": "Компактная электроплита для небольшой кухни, общежития или дачи.",
+    "description_kk": "Шағын асүйге, жатақханаға немесе саяжайға арналған ықшам электр плитасы.",
+    "price": "49.99",
+    "stock_quantity": 9,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/electric-stove/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.851Z",
+    "updated_at": "2026-11-27T04:27:55.851Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 97,
+  "fields": {
+    "name_en": "Hand Blender",
+    "name_ru": "Погружной блендер",
+    "name_kk": "Батырмалы блендер",
+    "category": 10,
+    "sku": "KT-HBLND",
+    "description_en": "The Hand Blender is a versatile kitchen appliance for blending, pureeing, and mixing. Its compact design and powerful motor make it a convenient tool for various recipes.",
+    "description_ru": "Измельчает, взбивает и делает пюре за секунды. Компактный и мощный.",
+    "description_kk": "Бірнеше секундта ұсақтайды, көпіртеді және езбе жасайды. Ықшам әрі қуатты.",
+    "price": "34.99",
+    "stock_quantity": 20,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/hand-blender/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.852Z",
+    "updated_at": "2026-11-27T04:27:55.852Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 98,
+  "fields": {
+    "name_en": "Lunch Box",
+    "name_ru": "Ланч-бокс",
+    "name_kk": "Ланч-бокс",
+    "category": 10,
+    "sku": "KT-LUNCH",
+    "description_en": "The Lunch Box is a convenient and portable container for packing and carrying your meals. With compartments for different foods, it's perfect for on-the-go dining.",
+    "description_ru": "Контейнер с отделениями для еды. Удобно брать обед на учёбу и работу.",
+    "description_kk": "Бөлімдері бар тамақ контейнері. Түскі асты оқуға және жұмысқа алып жүруге ыңғайлы.",
+    "price": "12.99",
+    "stock_quantity": 55,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/lunch-box/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.853Z",
+    "updated_at": "2026-11-27T04:27:55.853Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 99,
+  "fields": {
+    "name_en": "Mug Tree Stand",
+    "name_ru": "Подставка для кружек",
+    "name_kk": "Саптыаяқ тұғыры",
+    "category": 10,
+    "sku": "KT-MUGST",
+    "description_en": "The Mug Tree Stand is a stylish and space-saving solution for organizing your mugs. Keep your favorite mugs easily accessible and neatly displayed in your kitchen.",
+    "description_ru": "Стильная подставка экономит место и держит любимые кружки под рукой.",
+    "description_kk": "Сәнді тұғыр орын үнемдеп, сүйікті саптыаяқтарды қол астында ұстайды.",
+    "price": "15.99",
+    "stock_quantity": 23,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/mug-tree-stand/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.854Z",
+    "updated_at": "2026-11-27T04:27:55.854Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 100,
+  "fields": {
+    "name_en": "Spice Rack",
+    "name_ru": "Полка для специй",
+    "name_kk": "Дәмдеуіш сөресі",
+    "category": 10,
+    "sku": "KT-SPICE",
+    "description_en": "The Spice Rack is a convenient organizer for your spices and seasonings. Keep your kitchen essentials within reach and neatly arranged with this stylish spice rack.",
+    "description_ru": "Удобный органайзер для специй. На кухне всё на своих местах.",
+    "description_kk": "Дәмдеуіштерге арналған ыңғайлы органайзер. Асүйде бәрі өз орнында.",
+    "price": "19.99",
+    "stock_quantity": 31,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/spice-rack/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.855Z",
+    "updated_at": "2026-11-27T04:27:55.855Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 101,
+  "fields": {
+    "name_en": "Honey Jar",
+    "name_ru": "Мёд в банке",
+    "name_kk": "Құтыдағы бал",
+    "category": 11,
+    "sku": "GR-HONEY",
+    "description_en": "Pure and natural honey in a convenient jar, perfect for sweetening beverages or drizzling over food.",
+    "description_ru": "Натуральный мёд для чая, выпечки и завтраков.",
+    "description_kk": "Шайға, тоқашқа және таңғы асқа арналған табиғи бал.",
+    "price": "6.99",
+    "stock_quantity": 40,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/groceries/honey-jar/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.856Z",
+    "updated_at": "2026-11-27T04:27:55.856Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 102,
+  "fields": {
+    "name_en": "Nescafe Coffee",
+    "name_ru": "Кофе Nescafe",
+    "name_kk": "Nescafe кофесі",
+    "category": 11,
+    "sku": "GR-COFEE",
+    "description_en": "Quality coffee from Nescafe, available in various blends for a rich and satisfying cup.",
+    "description_ru": "Растворимый кофе с насыщенным вкусом. Готов за минуту.",
+    "description_kk": "Дәмі қанық ерігіш кофе. Бір минутта дайын болады.",
+    "price": "7.99",
+    "stock_quantity": 65,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/groceries/nescafe-coffee/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.857Z",
+    "updated_at": "2026-11-27T04:27:55.857Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 103,
+  "fields": {
+    "name_en": "Strawberry",
+    "name_ru": "Клубника",
+    "name_kk": "Құлпынай",
+    "category": 11,
+    "sku": "GR-STRAW",
+    "description_en": "Sweet and succulent strawberries, great for snacking, desserts, or blending into smoothies.",
+    "description_ru": "Сладкая сочная клубника для перекуса, десертов и смузи.",
+    "description_kk": "Тәтті, шырынды құлпынай: жеңіл тамаққа, десертке және смузиге.",
+    "price": "3.99",
+    "stock_quantity": 30,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/groceries/strawberry/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.858Z",
+    "updated_at": "2026-11-27T04:27:55.858Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 104,
+  "fields": {
+    "name_en": "Kiwi",
+    "name_ru": "Киви",
+    "name_kk": "Киви",
+    "category": 11,
+    "sku": "GR-KIWI",
+    "description_en": "Nutrient-rich kiwi, perfect for snacking or adding a tropical twist to your dishes.",
+    "description_ru": "Спелые киви, богатые витамином C. Для перекуса и салатов.",
+    "description_kk": "С дәруменіне бай піскен киви. Жеңіл тамаққа және салатқа.",
+    "price": "2.49",
+    "stock_quantity": 45,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/groceries/kiwi/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.859Z",
+    "updated_at": "2026-11-27T04:27:55.859Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 105,
+  "fields": {
+    "name_en": "Ice Cream",
+    "name_ru": "Мороженое",
+    "name_kk": "Балмұздақ",
+    "category": 11,
+    "sku": "GR-ICECR",
+    "description_en": "Creamy and delicious ice cream, available in various flavors for a delightful treat.",
+    "description_ru": "Нежное сливочное мороженое разных вкусов.",
+    "description_kk": "Әр түрлі дәмдегі нәзік қаймақты балмұздақ.",
+    "price": "5.49",
+    "stock_quantity": 36,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/groceries/ice-cream/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.860Z",
+    "updated_at": "2026-11-27T04:27:55.860Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 106,
+  "fields": {
+    "name_en": "Juice",
+    "name_ru": "Фруктовый сок",
+    "name_kk": "Жеміс шырыны",
+    "category": 11,
+    "sku": "GR-JUICE",
+    "description_en": "Refreshing fruit juice, packed with vitamins and great for staying hydrated.",
+    "description_ru": "Освежающий фруктовый сок с витаминами.",
+    "description_kk": "Дәрумендері бар сергітетін жеміс шырыны.",
+    "price": "3.99",
+    "stock_quantity": 70,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/groceries/juice/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.861Z",
+    "updated_at": "2026-11-27T04:27:55.861Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 107,
+  "fields": {
+    "name_en": "Rice",
+    "name_ru": "Рис",
+    "name_kk": "Күріш",
+    "category": 11,
+    "sku": "GR-RICE",
+    "description_en": "High-quality rice, a staple for various cuisines and a versatile base for many dishes.",
+    "description_ru": "Качественный рис для плова, гарниров и супов.",
+    "description_kk": "Палауға, гарнирге және сорпаға арналған сапалы күріш.",
+    "price": "5.99",
+    "stock_quantity": 80,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/groceries/rice/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.862Z",
+    "updated_at": "2026-11-27T04:27:55.862Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 108,
+  "fields": {
+    "name_en": "Iron Golf",
+    "name_ru": "Клюшка для гольфа (айрон)",
+    "name_kk": "Гольф таяғы (айрон)",
+    "category": 9,
+    "sku": "SP-GOLFI",
+    "description_en": "The Iron Golf is a type of golf club designed for various golf shots. It features a solid metal head and is used for approach shots, chipping, and other golfing techniques.",
+    "description_ru": "Клюшка с металлической головкой для точных ударов на средней дистанции.",
+    "description_kk": "Орташа қашықтықтағы дәл соққыларға арналған металл басты таяқ.",
+    "price": "49.99",
+    "stock_quantity": 8,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/sports-accessories/iron-golf/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.863Z",
+    "updated_at": "2026-11-27T04:27:55.863Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 109,
+  "fields": {
+    "name_en": "Golf Ball",
+    "name_ru": "Мяч для гольфа",
+    "name_kk": "Гольф добы",
+    "category": 9,
+    "sku": "SP-GOLFB",
+    "description_en": "The Golf Ball is a small ball used in the sport of golf. It features dimples on its surface, providing aerodynamic lift and distance when struck by a golf club.",
+    "description_ru": "Мяч с ямочками на поверхности: летит дальше и ровнее.",
+    "description_kk": "Беті ойықты доп: алысқа әрі түзу ұшады.",
+    "price": "9.99",
+    "stock_quantity": 60,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/sports-accessories/golf-ball/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.864Z",
+    "updated_at": "2026-11-27T04:27:55.864Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 110,
+  "fields": {
+    "name_en": "Tennis Ball",
+    "name_ru": "Теннисный мяч",
+    "name_kk": "Теннис добы",
+    "category": 9,
+    "sku": "SP-TENBL",
+    "description_en": "The Tennis Ball is a standard ball used in the sport of tennis. It is designed for bouncing and hitting with tennis rackets during matches or practice sessions.",
+    "description_ru": "Стандартный мяч для тенниса: хороший отскок для игры и тренировок.",
+    "description_kk": "Тенниске арналған стандартты доп: ойын мен жаттығуға жақсы секіреді.",
+    "price": "6.99",
+    "stock_quantity": 90,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/sports-accessories/tennis-ball/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.865Z",
+    "updated_at": "2026-11-27T04:27:55.865Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 111,
+  "fields": {
+    "name_en": "Feather Shuttlecock",
+    "name_ru": "Волан для бадминтона",
+    "name_kk": "Бадминтон воланы",
+    "category": 9,
+    "sku": "SP-SHUTL",
+    "description_en": "The Feather Shuttlecock is used in the sport of badminton. It features natural feathers and is designed for high-speed play, providing stability and accuracy during matches.",
+    "description_ru": "Волан из натуральных перьев для быстрой и точной игры в бадминтон.",
+    "description_kk": "Бадминтонды жылдам әрі дәл ойнауға арналған табиғи қауырсын волан.",
+    "price": "5.99",
+    "stock_quantity": 75,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/sports-accessories/feather-shuttlecock/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.866Z",
+    "updated_at": "2026-11-27T04:27:55.866Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 112,
+  "fields": {
+    "name_en": "Rolex Cellini Date Black Dial",
+    "name_ru": "Rolex Cellini Date, чёрный циферблат",
+    "name_kk": "Rolex Cellini Date, қара циферблат",
+    "category": 12,
+    "sku": "WT-RLXCD",
+    "description_en": "The Rolex Cellini Date with Black Dial is a classic and prestigious watch. With a black dial and date complication, it exudes sophistication and is a symbol of Rolex's heritage.",
+    "description_ru": "Классические часы с чёрным циферблатом и окошком даты. Строгий дизайн для особых случаев.",
+    "description_kk": "Қара циферблаты және күн терезесі бар классикалық сағат. Ерекше күндерге арналған сәнді дизайн.",
+    "price": "8999.99",
+    "stock_quantity": 2,
+    "brand": "Rolex",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/mens-watches/rolex-cellini-date-black-dial/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.867Z",
+    "updated_at": "2026-11-27T04:27:55.867Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 113,
+  "fields": {
+    "name_en": "Rolex Datejust",
+    "name_ru": "Rolex Datejust",
+    "name_kk": "Rolex Datejust",
+    "category": 12,
+    "sku": "WT-RLXDJ",
+    "description_en": "The Rolex Datejust is an iconic and versatile timepiece with a date window. Known for its timeless design and reliability, it's a symbol of Rolex's watchmaking excellence.",
+    "description_ru": "Узнаваемые часы с датой, которые подходят и к костюму, и к повседневной одежде.",
+    "description_kk": "Күні көрсетілетін танымал сағат: костюммен де, күнделікті киіммен де жарасады.",
+    "price": "10999.99",
+    "stock_quantity": 2,
+    "brand": "Rolex",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/mens-watches/rolex-datejust/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.868Z",
+    "updated_at": "2026-11-27T04:27:55.868Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 114,
+  "fields": {
+    "name_en": "IWC Ingenieur Automatic Steel",
+    "name_ru": "IWC Ingenieur Automatic",
+    "name_kk": "IWC Ingenieur Automatic",
+    "category": 12,
+    "sku": "WT-IWCIN",
+    "description_en": "The IWC Ingenieur Automatic Steel watch is a durable and sophisticated timepiece. With a stainless steel case and automatic movement, it combines precision and style for watch enthusiasts.",
+    "description_ru": "Прочные часы из стали с автоматическим механизмом: заводятся сами от движения руки.",
+    "description_kk": "Автоматты механизмі бар берік болат сағат: қолдың қимылынан өзі оралады.",
+    "price": "4999.99",
+    "stock_quantity": 3,
+    "brand": "IWC",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-watches/iwc-ingenieur-automatic-steel/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.869Z",
+    "updated_at": "2026-11-27T04:27:55.869Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 115,
+  "fields": {
+    "name_en": "Rolex Datejust Women",
+    "name_ru": "Rolex Datejust женские",
+    "name_kk": "Rolex Datejust әйелдерге",
+    "category": 12,
+    "sku": "WT-RLXDW",
+    "description_en": "The Rolex Datejust Women's watch is an iconic timepiece designed for women. With a timeless design and a date complication, it offers both elegance and functionality.",
+    "description_ru": "Элегантная женская версия Datejust: изящный размер и вечный дизайн.",
+    "description_kk": "Datejust сағатының сәнді әйелдер нұсқасы: нәзік өлшем, мәңгі дизайн.",
+    "price": "10999.99",
+    "stock_quantity": 2,
+    "brand": "Rolex",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-watches/rolex-datejust-women/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.870Z",
+    "updated_at": "2026-11-27T04:27:55.870Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 116,
+  "fields": {
+    "name_en": "Green Oval Earring",
+    "name_ru": "Серьги «Зелёный овал»",
+    "name_kk": "«Жасыл сопақ» сырғалары",
+    "category": 13,
+    "sku": "JW-GRNOV",
+    "description_en": "The Green Oval Earring is a stylish and versatile accessory with a unique oval shape. Whether for casual or dressy occasions, its green hue and contemporary design make it a standout piece.",
+    "description_ru": "Серьги необычной овальной формы с зелёным акцентом. Легко сочетаются с разными образами.",
+    "description_kk": "Жасыл түсті ерекше сопақ сырғалар. Әр түрлі киіммен оңай үйлеседі.",
+    "price": "24.99",
+    "stock_quantity": 26,
+    "brand": "",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/womens-jewellery/green-oval-earring/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.871Z",
+    "updated_at": "2026-11-27T04:27:55.871Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 117,
+  "fields": {
+    "name_en": "Wooden Bathroom Sink With Mirror",
+    "name_ru": "Деревянная раковина с зеркалом",
+    "name_kk": "Айнасы бар ағаш раковина",
+    "category": 14,
+    "sku": "FU-SINK",
+    "description_en": "The Wooden Bathroom Sink with Mirror is a unique and stylish addition to your bathroom, featuring a wooden sink countertop and a matching mirror.",
+    "description_ru": "Тумба из дерева с раковиной и зеркалом. Делает ванную тёплой и уютной.",
+    "description_kk": "Раковинасы мен айнасы бар ағаш тумба. Жуынатын бөлмені жылы әрі жайлы етеді.",
+    "price": "799.99",
+    "stock_quantity": 4,
+    "brand": "Bath Trends",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/furniture/wooden-bathroom-sink-with-mirror/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.872Z",
+    "updated_at": "2026-11-27T04:27:55.872Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 118,
+  "fields": {
+    "name_en": "iPhone 12 Silicone Case with MagSafe Plum",
+    "name_ru": "Силиконовый чехол iPhone 12 MagSafe",
+    "name_kk": "iPhone 12 MagSafe силикон қабы",
+    "category": 15,
+    "sku": "PH-CASE",
+    "description_en": "The iPhone 12 Silicone Case with MagSafe in Plum is a stylish and protective case designed for the iPhone 12. It features MagSafe technology for easy attachment of accessories.",
+    "description_ru": "Мягкий чехол цвета сливы с магнитами MagSafe. Защищает телефон и приятен на ощупь.",
+    "description_kk": "MagSafe магниттері бар қара өрік түсті жұмсақ қап. Телефонды қорғайды, ұстауға жағымды.",
+    "price": "29.99",
+    "stock_quantity": 40,
+    "brand": "Apple",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/mobile-accessories/iphone-12-silicone-case-with-magsafe-plum/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.873Z",
+    "updated_at": "2026-11-27T04:27:55.873Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 119,
+  "fields": {
+    "name_en": "Monopod",
+    "name_ru": "Монопод",
+    "name_kk": "Монопод",
+    "category": 15,
+    "sku": "PH-MONO",
+    "description_en": "The Monopod is a versatile camera accessory for stable and adjustable shooting. Perfect for capturing selfies, group photos, and videos with ease.",
+    "description_ru": "Складная опора для телефона или камеры: ровные кадры и видео без дрожания.",
+    "description_kk": "Телефон мен камераға арналған жиналмалы тірек: тегіс кадр, дірілсіз бейне.",
+    "price": "19.99",
+    "stock_quantity": 33,
+    "brand": "TechGear",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/mobile-accessories/monopod/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.874Z",
+    "updated_at": "2026-11-27T04:27:55.874Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 120,
+  "fields": {
+    "name_en": "Selfie Lamp with iPhone",
+    "name_ru": "Селфи-лампа для телефона",
+    "name_kk": "Телефонға арналған селфи-шам",
+    "category": 15,
+    "sku": "PH-LAMP",
+    "description_en": "The Selfie Lamp with iPhone is a portable and adjustable LED light designed to enhance your selfies and video calls. Attach it to your iPhone for well-lit photos.",
+    "description_ru": "Компактная LED-подсветка на клипсе: красивый свет для селфи и видеозвонков.",
+    "description_kk": "Қысқышы бар шағын LED-жарық: селфи мен бейнеқоңырауға әдемі жарық.",
+    "price": "14.99",
+    "stock_quantity": 52,
+    "brand": "GadgetMaster",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/mobile-accessories/selfie-lamp-with-iphone/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.875Z",
+    "updated_at": "2026-11-27T04:27:55.875Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 121,
+  "fields": {
+    "name_en": "Selfie Stick Monopod",
+    "name_ru": "Селфи-палка",
+    "name_kk": "Селфи-таяқ",
+    "category": 15,
+    "sku": "PH-STICK",
+    "description_en": "The Selfie Stick Monopod is a extendable and foldable device for capturing the perfect selfie or group photo. Compatible with smartphones and cameras.",
+    "description_ru": "Раздвижная и складная палка для селфи и групповых фото.",
+    "description_kk": "Селфи мен топтық фотоға арналған ұзарып, жиналатын таяқ.",
+    "price": "12.99",
+    "stock_quantity": 60,
+    "brand": "SnapTech",
+    "gender": "",
+    "image_url": "https://cdn.dummyjson.com/product-images/mobile-accessories/selfie-stick-monopod/1.webp",
+    "is_active": true,
+    "created_at": "2026-11-27T04:27:55.876Z",
+    "updated_at": "2026-11-27T04:27:55.876Z"
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 1,
+  "fields": {
+    "product": 40,
+    "url": "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 2,
+  "fields": {
+    "product": 40,
+    "url": "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 3,
+  "fields": {
+    "product": 40,
+    "url": "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 4,
+  "fields": {
+    "product": 87,
+    "url": "https://cdn.dummyjson.com/product-images/womens-bags/women-handbag-black/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 5,
+  "fields": {
+    "product": 87,
+    "url": "https://cdn.dummyjson.com/product-images/womens-bags/women-handbag-black/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 6,
+  "fields": {
+    "product": 87,
+    "url": "https://cdn.dummyjson.com/product-images/womens-bags/women-handbag-black/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 7,
+  "fields": {
+    "product": 37,
+    "url": "https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 8,
+  "fields": {
+    "product": 37,
+    "url": "https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 9,
+  "fields": {
+    "product": 37,
+    "url": "https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 10,
+  "fields": {
+    "product": 34,
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 11,
+  "fields": {
+    "product": 34,
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 12,
+  "fields": {
+    "product": 34,
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 13,
+  "fields": {
+    "product": 38,
+    "url": "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 14,
+  "fields": {
+    "product": 38,
+    "url": "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 15,
+  "fields": {
+    "product": 38,
+    "url": "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 16,
+  "fields": {
+    "product": 36,
+    "url": "https://cdn.dummyjson.com/product-images/womens-watches/watch-gold-for-women/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 17,
+  "fields": {
+    "product": 36,
+    "url": "https://cdn.dummyjson.com/product-images/womens-watches/watch-gold-for-women/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 18,
+  "fields": {
+    "product": 36,
+    "url": "https://cdn.dummyjson.com/product-images/womens-watches/watch-gold-for-women/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 19,
+  "fields": {
+    "product": 88,
+    "url": "https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 20,
+  "fields": {
+    "product": 88,
+    "url": "https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 21,
+  "fields": {
+    "product": 88,
+    "url": "https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 22,
+  "fields": {
+    "product": 84,
+    "url": "https://cdn.dummyjson.com/product-images/sunglasses/green-and-black-glasses/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 23,
+  "fields": {
+    "product": 84,
+    "url": "https://cdn.dummyjson.com/product-images/sunglasses/green-and-black-glasses/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 24,
+  "fields": {
+    "product": 84,
+    "url": "https://cdn.dummyjson.com/product-images/sunglasses/green-and-black-glasses/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 25,
+  "fields": {
+    "product": 35,
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/longines-master-collection/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 26,
+  "fields": {
+    "product": 35,
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/longines-master-collection/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 27,
+  "fields": {
+    "product": 35,
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/longines-master-collection/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 28,
+  "fields": {
+    "product": 86,
+    "url": "https://cdn.dummyjson.com/product-images/womens-bags/prada-women-bag/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 29,
+  "fields": {
+    "product": 86,
+    "url": "https://cdn.dummyjson.com/product-images/womens-bags/prada-women-bag/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 30,
+  "fields": {
+    "product": 86,
+    "url": "https://cdn.dummyjson.com/product-images/womens-bags/prada-women-bag/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 31,
+  "fields": {
+    "product": 85,
+    "url": "https://cdn.dummyjson.com/product-images/sunglasses/sunglasses/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 32,
+  "fields": {
+    "product": 85,
+    "url": "https://cdn.dummyjson.com/product-images/sunglasses/sunglasses/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 33,
+  "fields": {
+    "product": 85,
+    "url": "https://cdn.dummyjson.com/product-images/sunglasses/sunglasses/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 34,
+  "fields": {
+    "product": 89,
+    "url": "https://cdn.dummyjson.com/product-images/womens-jewellery/tropical-earring/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 35,
+  "fields": {
+    "product": 89,
+    "url": "https://cdn.dummyjson.com/product-images/womens-jewellery/tropical-earring/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 36,
+  "fields": {
+    "product": 89,
+    "url": "https://cdn.dummyjson.com/product-images/womens-jewellery/tropical-earring/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 37,
+  "fields": {
+    "product": 90,
+    "url": "https://cdn.dummyjson.com/product-images/womens-watches/women's-wrist-watch/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 38,
+  "fields": {
+    "product": 90,
+    "url": "https://cdn.dummyjson.com/product-images/womens-watches/women's-wrist-watch/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 39,
+  "fields": {
+    "product": 90,
+    "url": "https://cdn.dummyjson.com/product-images/womens-watches/women's-wrist-watch/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 40,
+  "fields": {
+    "product": 44,
+    "url": "https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 41,
+  "fields": {
+    "product": 44,
+    "url": "https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 42,
+  "fields": {
+    "product": 44,
+    "url": "https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 43,
+  "fields": {
+    "product": 42,
+    "url": "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 44,
+  "fields": {
+    "product": 42,
+    "url": "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 45,
+  "fields": {
+    "product": 42,
+    "url": "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 46,
+  "fields": {
+    "product": 71,
+    "url": "https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 47,
+  "fields": {
+    "product": 71,
+    "url": "https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 48,
+  "fields": {
+    "product": 71,
+    "url": "https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 49,
+  "fields": {
+    "product": 72,
+    "url": "https://cdn.dummyjson.com/product-images/fragrances/dolce-shine-eau-de/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 50,
+  "fields": {
+    "product": 72,
+    "url": "https://cdn.dummyjson.com/product-images/fragrances/dolce-shine-eau-de/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 51,
+  "fields": {
+    "product": 72,
+    "url": "https://cdn.dummyjson.com/product-images/fragrances/dolce-shine-eau-de/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 52,
+  "fields": {
+    "product": 73,
+    "url": "https://cdn.dummyjson.com/product-images/skin-care/attitude-super-leaves-hand-soap/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 53,
+  "fields": {
+    "product": 73,
+    "url": "https://cdn.dummyjson.com/product-images/skin-care/attitude-super-leaves-hand-soap/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 54,
+  "fields": {
+    "product": 73,
+    "url": "https://cdn.dummyjson.com/product-images/skin-care/attitude-super-leaves-hand-soap/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 55,
+  "fields": {
+    "product": 68,
+    "url": "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 56,
+  "fields": {
+    "product": 70,
+    "url": "https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 57,
+  "fields": {
+    "product": 74,
+    "url": "https://cdn.dummyjson.com/product-images/skin-care/olay-ultra-moisture-shea-butter-body-wash/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 58,
+  "fields": {
+    "product": 74,
+    "url": "https://cdn.dummyjson.com/product-images/skin-care/olay-ultra-moisture-shea-butter-body-wash/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 59,
+  "fields": {
+    "product": 74,
+    "url": "https://cdn.dummyjson.com/product-images/skin-care/olay-ultra-moisture-shea-butter-body-wash/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 60,
+  "fields": {
+    "product": 69,
+    "url": "https://cdn.dummyjson.com/product-images/beauty/powder-canister/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 61,
+  "fields": {
+    "product": 16,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 62,
+  "fields": {
+    "product": 16,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 63,
+  "fields": {
+    "product": 16,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 64,
+  "fields": {
+    "product": 66,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpower-wireless-charger/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 65,
+  "fields": {
+    "product": 18,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 66,
+  "fields": {
+    "product": 18,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 67,
+  "fields": {
+    "product": 18,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 68,
+  "fields": {
+    "product": 1,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-iphone-charger/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 69,
+  "fields": {
+    "product": 1,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-iphone-charger/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 70,
+  "fields": {
+    "product": 19,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/amazon-echo-plus/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 71,
+  "fields": {
+    "product": 19,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/amazon-echo-plus/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 72,
+  "fields": {
+    "product": 10,
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 73,
+  "fields": {
+    "product": 10,
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 74,
+  "fields": {
+    "product": 10,
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 75,
+  "fields": {
+    "product": 64,
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 76,
+  "fields": {
+    "product": 64,
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 77,
+  "fields": {
+    "product": 64,
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 78,
+  "fields": {
+    "product": 14,
+    "url": "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 79,
+  "fields": {
+    "product": 14,
+    "url": "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 80,
+  "fields": {
+    "product": 14,
+    "url": "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 81,
+  "fields": {
+    "product": 14,
+    "url": "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 82,
+  "fields": {
+    "product": 9,
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 83,
+  "fields": {
+    "product": 9,
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 84,
+  "fields": {
+    "product": 9,
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 85,
+  "fields": {
+    "product": 62,
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 86,
+  "fields": {
+    "product": 62,
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 87,
+  "fields": {
+    "product": 62,
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 88,
+  "fields": {
+    "product": 67,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 89,
+  "fields": {
+    "product": 67,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 90,
+  "fields": {
+    "product": 60,
+    "url": "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 91,
+  "fields": {
+    "product": 60,
+    "url": "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 92,
+  "fields": {
+    "product": 60,
+    "url": "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 93,
+  "fields": {
+    "product": 12,
+    "url": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 94,
+  "fields": {
+    "product": 12,
+    "url": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 95,
+  "fields": {
+    "product": 12,
+    "url": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 96,
+  "fields": {
+    "product": 63,
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 97,
+  "fields": {
+    "product": 63,
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 98,
+  "fields": {
+    "product": 63,
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 99,
+  "fields": {
+    "product": 11,
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 100,
+  "fields": {
+    "product": 11,
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 101,
+  "fields": {
+    "product": 11,
+    "url": "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 102,
+  "fields": {
+    "product": 15,
+    "url": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 103,
+  "fields": {
+    "product": 15,
+    "url": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 104,
+  "fields": {
+    "product": 15,
+    "url": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 105,
+  "fields": {
+    "product": 15,
+    "url": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 106,
+  "fields": {
+    "product": 65,
+    "url": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-white/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 107,
+  "fields": {
+    "product": 65,
+    "url": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-white/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 108,
+  "fields": {
+    "product": 65,
+    "url": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-white/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 109,
+  "fields": {
+    "product": 65,
+    "url": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-white/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 110,
+  "fields": {
+    "product": 61,
+    "url": "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 111,
+  "fields": {
+    "product": 61,
+    "url": "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 112,
+  "fields": {
+    "product": 61,
+    "url": "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 113,
+  "fields": {
+    "product": 13,
+    "url": "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 114,
+  "fields": {
+    "product": 13,
+    "url": "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 115,
+  "fields": {
+    "product": 13,
+    "url": "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 116,
+  "fields": {
+    "product": 23,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/gigabyte-aorus-men-tshirt/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 117,
+  "fields": {
+    "product": 23,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/gigabyte-aorus-men-tshirt/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 118,
+  "fields": {
+    "product": 23,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/gigabyte-aorus-men-tshirt/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 119,
+  "fields": {
+    "product": 23,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/gigabyte-aorus-men-tshirt/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 120,
+  "fields": {
+    "product": 77,
+    "url": "https://cdn.dummyjson.com/product-images/tops/blue-frock/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 121,
+  "fields": {
+    "product": 77,
+    "url": "https://cdn.dummyjson.com/product-images/tops/blue-frock/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 122,
+  "fields": {
+    "product": 77,
+    "url": "https://cdn.dummyjson.com/product-images/tops/blue-frock/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 123,
+  "fields": {
+    "product": 77,
+    "url": "https://cdn.dummyjson.com/product-images/tops/blue-frock/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 124,
+  "fields": {
+    "product": 21,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 125,
+  "fields": {
+    "product": 21,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 126,
+  "fields": {
+    "product": 21,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 127,
+  "fields": {
+    "product": 21,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 128,
+  "fields": {
+    "product": 79,
+    "url": "https://cdn.dummyjson.com/product-images/womens-dresses/corset-leather-with-skirt/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 129,
+  "fields": {
+    "product": 79,
+    "url": "https://cdn.dummyjson.com/product-images/womens-dresses/corset-leather-with-skirt/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 130,
+  "fields": {
+    "product": 79,
+    "url": "https://cdn.dummyjson.com/product-images/womens-dresses/corset-leather-with-skirt/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 131,
+  "fields": {
+    "product": 79,
+    "url": "https://cdn.dummyjson.com/product-images/womens-dresses/corset-leather-with-skirt/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 132,
+  "fields": {
+    "product": 27,
+    "url": "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 133,
+  "fields": {
+    "product": 27,
+    "url": "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 134,
+  "fields": {
+    "product": 27,
+    "url": "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 135,
+  "fields": {
+    "product": 27,
+    "url": "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 136,
+  "fields": {
+    "product": 78,
+    "url": "https://cdn.dummyjson.com/product-images/tops/gray-dress/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 137,
+  "fields": {
+    "product": 78,
+    "url": "https://cdn.dummyjson.com/product-images/tops/gray-dress/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 138,
+  "fields": {
+    "product": 78,
+    "url": "https://cdn.dummyjson.com/product-images/tops/gray-dress/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 139,
+  "fields": {
+    "product": 78,
+    "url": "https://cdn.dummyjson.com/product-images/tops/gray-dress/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 140,
+  "fields": {
+    "product": 80,
+    "url": "https://cdn.dummyjson.com/product-images/womens-dresses/marni-red-&-black-suit/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 141,
+  "fields": {
+    "product": 80,
+    "url": "https://cdn.dummyjson.com/product-images/womens-dresses/marni-red-&-black-suit/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 142,
+  "fields": {
+    "product": 80,
+    "url": "https://cdn.dummyjson.com/product-images/womens-dresses/marni-red-&-black-suit/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 143,
+  "fields": {
+    "product": 80,
+    "url": "https://cdn.dummyjson.com/product-images/womens-dresses/marni-red-&-black-suit/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 144,
+  "fields": {
+    "product": 76,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/men-check-shirt/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 145,
+  "fields": {
+    "product": 76,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/men-check-shirt/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 146,
+  "fields": {
+    "product": 76,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/men-check-shirt/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 147,
+  "fields": {
+    "product": 76,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/men-check-shirt/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 148,
+  "fields": {
+    "product": 22,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 149,
+  "fields": {
+    "product": 22,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 150,
+  "fields": {
+    "product": 22,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 151,
+  "fields": {
+    "product": 22,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 152,
+  "fields": {
+    "product": 75,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/man-short-sleeve-shirt/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 153,
+  "fields": {
+    "product": 75,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/man-short-sleeve-shirt/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 154,
+  "fields": {
+    "product": 75,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/man-short-sleeve-shirt/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 155,
+  "fields": {
+    "product": 75,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shirts/man-short-sleeve-shirt/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 156,
+  "fields": {
+    "product": 24,
+    "url": "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 157,
+  "fields": {
+    "product": 24,
+    "url": "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 158,
+  "fields": {
+    "product": 24,
+    "url": "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 159,
+  "fields": {
+    "product": 24,
+    "url": "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 160,
+  "fields": {
+    "product": 25,
+    "url": "https://cdn.dummyjson.com/product-images/tops/tartan-dress/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 161,
+  "fields": {
+    "product": 25,
+    "url": "https://cdn.dummyjson.com/product-images/tops/tartan-dress/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 162,
+  "fields": {
+    "product": 25,
+    "url": "https://cdn.dummyjson.com/product-images/tops/tartan-dress/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 163,
+  "fields": {
+    "product": 25,
+    "url": "https://cdn.dummyjson.com/product-images/tops/tartan-dress/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 164,
+  "fields": {
+    "product": 117,
+    "url": "https://cdn.dummyjson.com/product-images/furniture/wooden-bathroom-sink-with-mirror/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 165,
+  "fields": {
+    "product": 117,
+    "url": "https://cdn.dummyjson.com/product-images/furniture/wooden-bathroom-sink-with-mirror/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 166,
+  "fields": {
+    "product": 117,
+    "url": "https://cdn.dummyjson.com/product-images/furniture/wooden-bathroom-sink-with-mirror/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 167,
+  "fields": {
+    "product": 102,
+    "url": "https://cdn.dummyjson.com/product-images/groceries/nescafe-coffee/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 168,
+  "fields": {
+    "product": 101,
+    "url": "https://cdn.dummyjson.com/product-images/groceries/honey-jar/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 169,
+  "fields": {
+    "product": 105,
+    "url": "https://cdn.dummyjson.com/product-images/groceries/ice-cream/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 170,
+  "fields": {
+    "product": 105,
+    "url": "https://cdn.dummyjson.com/product-images/groceries/ice-cream/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 171,
+  "fields": {
+    "product": 105,
+    "url": "https://cdn.dummyjson.com/product-images/groceries/ice-cream/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 172,
+  "fields": {
+    "product": 105,
+    "url": "https://cdn.dummyjson.com/product-images/groceries/ice-cream/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 173,
+  "fields": {
+    "product": 106,
+    "url": "https://cdn.dummyjson.com/product-images/groceries/juice/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 174,
+  "fields": {
+    "product": 104,
+    "url": "https://cdn.dummyjson.com/product-images/groceries/kiwi/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 175,
+  "fields": {
+    "product": 107,
+    "url": "https://cdn.dummyjson.com/product-images/groceries/rice/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 176,
+  "fields": {
+    "product": 103,
+    "url": "https://cdn.dummyjson.com/product-images/groceries/strawberry/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 177,
+  "fields": {
+    "product": 92,
+    "url": "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 178,
+  "fields": {
+    "product": 92,
+    "url": "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 179,
+  "fields": {
+    "product": 92,
+    "url": "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 180,
+  "fields": {
+    "product": 51,
+    "url": "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 181,
+  "fields": {
+    "product": 51,
+    "url": "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 182,
+  "fields": {
+    "product": 51,
+    "url": "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 183,
+  "fields": {
+    "product": 52,
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 184,
+  "fields": {
+    "product": 52,
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 185,
+  "fields": {
+    "product": 52,
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 186,
+  "fields": {
+    "product": 52,
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 187,
+  "fields": {
+    "product": 50,
+    "url": "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 188,
+  "fields": {
+    "product": 50,
+    "url": "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 189,
+  "fields": {
+    "product": 50,
+    "url": "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 190,
+  "fields": {
+    "product": 53,
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 191,
+  "fields": {
+    "product": 53,
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 192,
+  "fields": {
+    "product": 53,
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 193,
+  "fields": {
+    "product": 53,
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 194,
+  "fields": {
+    "product": 47,
+    "url": "https://cdn.dummyjson.com/product-images/home-decoration/house-showpiece-plant/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 195,
+  "fields": {
+    "product": 47,
+    "url": "https://cdn.dummyjson.com/product-images/home-decoration/house-showpiece-plant/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 196,
+  "fields": {
+    "product": 47,
+    "url": "https://cdn.dummyjson.com/product-images/home-decoration/house-showpiece-plant/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 197,
+  "fields": {
+    "product": 48,
+    "url": "https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 198,
+  "fields": {
+    "product": 48,
+    "url": "https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 199,
+  "fields": {
+    "product": 48,
+    "url": "https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 200,
+  "fields": {
+    "product": 48,
+    "url": "https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 201,
+  "fields": {
+    "product": 91,
+    "url": "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 202,
+  "fields": {
+    "product": 91,
+    "url": "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 203,
+  "fields": {
+    "product": 91,
+    "url": "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 204,
+  "fields": {
+    "product": 93,
+    "url": "https://cdn.dummyjson.com/product-images/home-decoration/decoration-swing/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 205,
+  "fields": {
+    "product": 93,
+    "url": "https://cdn.dummyjson.com/product-images/home-decoration/decoration-swing/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 206,
+  "fields": {
+    "product": 93,
+    "url": "https://cdn.dummyjson.com/product-images/home-decoration/decoration-swing/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 207,
+  "fields": {
+    "product": 116,
+    "url": "https://cdn.dummyjson.com/product-images/womens-jewellery/green-oval-earring/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 208,
+  "fields": {
+    "product": 116,
+    "url": "https://cdn.dummyjson.com/product-images/womens-jewellery/green-oval-earring/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 209,
+  "fields": {
+    "product": 116,
+    "url": "https://cdn.dummyjson.com/product-images/womens-jewellery/green-oval-earring/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 210,
+  "fields": {
+    "product": 95,
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/chopping-board/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 211,
+  "fields": {
+    "product": 97,
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/hand-blender/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 212,
+  "fields": {
+    "product": 98,
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/lunch-box/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 213,
+  "fields": {
+    "product": 99,
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/mug-tree-stand/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 214,
+  "fields": {
+    "product": 99,
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/mug-tree-stand/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 215,
+  "fields": {
+    "product": 100,
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/spice-rack/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 216,
+  "fields": {
+    "product": 96,
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/electric-stove/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 217,
+  "fields": {
+    "product": 96,
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/electric-stove/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 218,
+  "fields": {
+    "product": 96,
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/electric-stove/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 219,
+  "fields": {
+    "product": 96,
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/electric-stove/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 220,
+  "fields": {
+    "product": 94,
+    "url": "https://cdn.dummyjson.com/product-images/kitchen-accessories/carbon-steel-wok/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 221,
+  "fields": {
+    "product": 118,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/iphone-12-silicone-case-with-magsafe-plum/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 222,
+  "fields": {
+    "product": 118,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/iphone-12-silicone-case-with-magsafe-plum/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 223,
+  "fields": {
+    "product": 118,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/iphone-12-silicone-case-with-magsafe-plum/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 224,
+  "fields": {
+    "product": 118,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/iphone-12-silicone-case-with-magsafe-plum/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 225,
+  "fields": {
+    "product": 120,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/selfie-lamp-with-iphone/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 226,
+  "fields": {
+    "product": 119,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/monopod/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 227,
+  "fields": {
+    "product": 119,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/monopod/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 228,
+  "fields": {
+    "product": 121,
+    "url": "https://cdn.dummyjson.com/product-images/mobile-accessories/selfie-stick-monopod/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 229,
+  "fields": {
+    "product": 28,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 230,
+  "fields": {
+    "product": 28,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 231,
+  "fields": {
+    "product": 28,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 232,
+  "fields": {
+    "product": 28,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 233,
+  "fields": {
+    "product": 31,
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 234,
+  "fields": {
+    "product": 31,
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 235,
+  "fields": {
+    "product": 31,
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 236,
+  "fields": {
+    "product": 31,
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 237,
+  "fields": {
+    "product": 81,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-baseball-cleats/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 238,
+  "fields": {
+    "product": 81,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-baseball-cleats/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 239,
+  "fields": {
+    "product": 81,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-baseball-cleats/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 240,
+  "fields": {
+    "product": 81,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-baseball-cleats/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 241,
+  "fields": {
+    "product": 32,
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/golden-shoes-woman/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 242,
+  "fields": {
+    "product": 32,
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/golden-shoes-woman/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 243,
+  "fields": {
+    "product": 32,
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/golden-shoes-woman/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 244,
+  "fields": {
+    "product": 32,
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/golden-shoes-woman/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 245,
+  "fields": {
+    "product": 30,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/sports-sneakers-off-white-&-red/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 246,
+  "fields": {
+    "product": 30,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/sports-sneakers-off-white-&-red/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 247,
+  "fields": {
+    "product": 30,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/sports-sneakers-off-white-&-red/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 248,
+  "fields": {
+    "product": 30,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/sports-sneakers-off-white-&-red/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 249,
+  "fields": {
+    "product": 83,
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/pampi-shoes/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 250,
+  "fields": {
+    "product": 83,
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/pampi-shoes/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 251,
+  "fields": {
+    "product": 83,
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/pampi-shoes/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 252,
+  "fields": {
+    "product": 83,
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/pampi-shoes/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 253,
+  "fields": {
+    "product": 29,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 254,
+  "fields": {
+    "product": 29,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 255,
+  "fields": {
+    "product": 29,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 256,
+  "fields": {
+    "product": 29,
+    "url": "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 257,
+  "fields": {
+    "product": 33,
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/red-shoes/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 258,
+  "fields": {
+    "product": 33,
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/red-shoes/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 259,
+  "fields": {
+    "product": 33,
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/red-shoes/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 260,
+  "fields": {
+    "product": 33,
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/red-shoes/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 261,
+  "fields": {
+    "product": 82,
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/black-&-brown-slipper/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 262,
+  "fields": {
+    "product": 82,
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/black-&-brown-slipper/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 263,
+  "fields": {
+    "product": 82,
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/black-&-brown-slipper/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 264,
+  "fields": {
+    "product": 82,
+    "url": "https://cdn.dummyjson.com/product-images/womens-shoes/black-&-brown-slipper/4.webp",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 265,
+  "fields": {
+    "product": 59,
+    "url": "https://cdn.dummyjson.com/product-images/sports-accessories/baseball-glove/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 266,
+  "fields": {
+    "product": 59,
+    "url": "https://cdn.dummyjson.com/product-images/sports-accessories/baseball-glove/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 267,
+  "fields": {
+    "product": 59,
+    "url": "https://cdn.dummyjson.com/product-images/sports-accessories/baseball-glove/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 268,
+  "fields": {
+    "product": 109,
+    "url": "https://cdn.dummyjson.com/product-images/sports-accessories/golf-ball/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 269,
+  "fields": {
+    "product": 108,
+    "url": "https://cdn.dummyjson.com/product-images/sports-accessories/iron-golf/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 270,
+  "fields": {
+    "product": 111,
+    "url": "https://cdn.dummyjson.com/product-images/sports-accessories/feather-shuttlecock/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 271,
+  "fields": {
+    "product": 110,
+    "url": "https://cdn.dummyjson.com/product-images/sports-accessories/tennis-ball/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 272,
+  "fields": {
+    "product": 114,
+    "url": "https://cdn.dummyjson.com/product-images/womens-watches/iwc-ingenieur-automatic-steel/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 273,
+  "fields": {
+    "product": 114,
+    "url": "https://cdn.dummyjson.com/product-images/womens-watches/iwc-ingenieur-automatic-steel/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 274,
+  "fields": {
+    "product": 114,
+    "url": "https://cdn.dummyjson.com/product-images/womens-watches/iwc-ingenieur-automatic-steel/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 275,
+  "fields": {
+    "product": 112,
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/rolex-cellini-date-black-dial/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 276,
+  "fields": {
+    "product": 112,
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/rolex-cellini-date-black-dial/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 277,
+  "fields": {
+    "product": 112,
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/rolex-cellini-date-black-dial/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 278,
+  "fields": {
+    "product": 113,
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/rolex-datejust/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 279,
+  "fields": {
+    "product": 113,
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/rolex-datejust/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 280,
+  "fields": {
+    "product": 113,
+    "url": "https://cdn.dummyjson.com/product-images/mens-watches/rolex-datejust/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 281,
+  "fields": {
+    "product": 115,
+    "url": "https://cdn.dummyjson.com/product-images/womens-watches/rolex-datejust-women/1.webp",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 282,
+  "fields": {
+    "product": 115,
+    "url": "https://cdn.dummyjson.com/product-images/womens-watches/rolex-datejust-women/2.webp",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 283,
+  "fields": {
+    "product": 115,
+    "url": "https://cdn.dummyjson.com/product-images/womens-watches/rolex-datejust-women/3.webp",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 1,
+  "fields": {
+    "product": 23,
+    "label": "S",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 2,
+  "fields": {
+    "product": 23,
+    "label": "M",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 3,
+  "fields": {
+    "product": 23,
+    "label": "L",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 4,
+  "fields": {
+    "product": 23,
+    "label": "XL",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 5,
+  "fields": {
+    "product": 23,
+    "label": "XXL",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 6,
+  "fields": {
+    "product": 77,
+    "label": "XS",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 7,
+  "fields": {
+    "product": 77,
+    "label": "S",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 8,
+  "fields": {
+    "product": 77,
+    "label": "M",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 9,
+  "fields": {
+    "product": 77,
+    "label": "L",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 10,
+  "fields": {
+    "product": 77,
+    "label": "XL",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 11,
+  "fields": {
+    "product": 21,
+    "label": "S",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 12,
+  "fields": {
+    "product": 21,
+    "label": "M",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 13,
+  "fields": {
+    "product": 21,
+    "label": "L",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 14,
+  "fields": {
+    "product": 21,
+    "label": "XL",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 15,
+  "fields": {
+    "product": 21,
+    "label": "XXL",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 16,
+  "fields": {
+    "product": 79,
+    "label": "XS",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 17,
+  "fields": {
+    "product": 79,
+    "label": "S",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 18,
+  "fields": {
+    "product": 79,
+    "label": "M",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 19,
+  "fields": {
+    "product": 79,
+    "label": "L",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 20,
+  "fields": {
+    "product": 79,
+    "label": "XL",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 21,
+  "fields": {
+    "product": 27,
+    "label": "XS",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 22,
+  "fields": {
+    "product": 27,
+    "label": "S",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 23,
+  "fields": {
+    "product": 27,
+    "label": "M",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 24,
+  "fields": {
+    "product": 27,
+    "label": "L",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 25,
+  "fields": {
+    "product": 27,
+    "label": "XL",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 26,
+  "fields": {
+    "product": 26,
+    "label": "XS",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 27,
+  "fields": {
+    "product": 26,
+    "label": "S",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 28,
+  "fields": {
+    "product": 26,
+    "label": "M",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 29,
+  "fields": {
+    "product": 26,
+    "label": "L",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 30,
+  "fields": {
+    "product": 26,
+    "label": "XL",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 31,
+  "fields": {
+    "product": 78,
+    "label": "XS",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 32,
+  "fields": {
+    "product": 78,
+    "label": "S",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 33,
+  "fields": {
+    "product": 78,
+    "label": "M",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 34,
+  "fields": {
+    "product": 78,
+    "label": "L",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 35,
+  "fields": {
+    "product": 78,
+    "label": "XL",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 36,
+  "fields": {
+    "product": 80,
+    "label": "XS",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 37,
+  "fields": {
+    "product": 80,
+    "label": "S",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 38,
+  "fields": {
+    "product": 80,
+    "label": "M",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 39,
+  "fields": {
+    "product": 80,
+    "label": "L",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 40,
+  "fields": {
+    "product": 80,
+    "label": "XL",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 41,
+  "fields": {
+    "product": 76,
+    "label": "S",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 42,
+  "fields": {
+    "product": 76,
+    "label": "M",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 43,
+  "fields": {
+    "product": 76,
+    "label": "L",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 44,
+  "fields": {
+    "product": 76,
+    "label": "XL",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 45,
+  "fields": {
+    "product": 76,
+    "label": "XXL",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 46,
+  "fields": {
+    "product": 22,
+    "label": "S",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 47,
+  "fields": {
+    "product": 22,
+    "label": "M",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 48,
+  "fields": {
+    "product": 22,
+    "label": "L",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 49,
+  "fields": {
+    "product": 22,
+    "label": "XL",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 50,
+  "fields": {
+    "product": 22,
+    "label": "XXL",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 51,
+  "fields": {
+    "product": 75,
+    "label": "S",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 52,
+  "fields": {
+    "product": 75,
+    "label": "M",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 53,
+  "fields": {
+    "product": 75,
+    "label": "L",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 54,
+  "fields": {
+    "product": 75,
+    "label": "XL",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 55,
+  "fields": {
+    "product": 75,
+    "label": "XXL",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 56,
+  "fields": {
+    "product": 24,
+    "label": "XS",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 57,
+  "fields": {
+    "product": 24,
+    "label": "S",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 58,
+  "fields": {
+    "product": 24,
+    "label": "M",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 59,
+  "fields": {
+    "product": 24,
+    "label": "L",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 60,
+  "fields": {
+    "product": 24,
+    "label": "XL",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 61,
+  "fields": {
+    "product": 25,
+    "label": "XS",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 62,
+  "fields": {
+    "product": 25,
+    "label": "S",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 63,
+  "fields": {
+    "product": 25,
+    "label": "M",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 64,
+  "fields": {
+    "product": 25,
+    "label": "L",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 65,
+  "fields": {
+    "product": 25,
+    "label": "XL",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 66,
+  "fields": {
+    "product": 28,
+    "label": "40",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 67,
+  "fields": {
+    "product": 28,
+    "label": "41",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 68,
+  "fields": {
+    "product": 28,
+    "label": "42",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 69,
+  "fields": {
+    "product": 28,
+    "label": "43",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 70,
+  "fields": {
+    "product": 28,
+    "label": "44",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 71,
+  "fields": {
+    "product": 28,
+    "label": "45",
+    "position": 5
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 72,
+  "fields": {
+    "product": 31,
+    "label": "35",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 73,
+  "fields": {
+    "product": 31,
+    "label": "36",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 74,
+  "fields": {
+    "product": 31,
+    "label": "37",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 75,
+  "fields": {
+    "product": 31,
+    "label": "38",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 76,
+  "fields": {
+    "product": 31,
+    "label": "39",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 77,
+  "fields": {
+    "product": 31,
+    "label": "40",
+    "position": 5
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 78,
+  "fields": {
+    "product": 81,
+    "label": "40",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 79,
+  "fields": {
+    "product": 81,
+    "label": "41",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 80,
+  "fields": {
+    "product": 81,
+    "label": "42",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 81,
+  "fields": {
+    "product": 81,
+    "label": "43",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 82,
+  "fields": {
+    "product": 81,
+    "label": "44",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 83,
+  "fields": {
+    "product": 81,
+    "label": "45",
+    "position": 5
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 84,
+  "fields": {
+    "product": 32,
+    "label": "35",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 85,
+  "fields": {
+    "product": 32,
+    "label": "36",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 86,
+  "fields": {
+    "product": 32,
+    "label": "37",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 87,
+  "fields": {
+    "product": 32,
+    "label": "38",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 88,
+  "fields": {
+    "product": 32,
+    "label": "39",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 89,
+  "fields": {
+    "product": 32,
+    "label": "40",
+    "position": 5
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 90,
+  "fields": {
+    "product": 30,
+    "label": "40",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 91,
+  "fields": {
+    "product": 30,
+    "label": "41",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 92,
+  "fields": {
+    "product": 30,
+    "label": "42",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 93,
+  "fields": {
+    "product": 30,
+    "label": "43",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 94,
+  "fields": {
+    "product": 30,
+    "label": "44",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 95,
+  "fields": {
+    "product": 30,
+    "label": "45",
+    "position": 5
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 96,
+  "fields": {
+    "product": 83,
+    "label": "35",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 97,
+  "fields": {
+    "product": 83,
+    "label": "36",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 98,
+  "fields": {
+    "product": 83,
+    "label": "37",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 99,
+  "fields": {
+    "product": 83,
+    "label": "38",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 100,
+  "fields": {
+    "product": 83,
+    "label": "39",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 101,
+  "fields": {
+    "product": 83,
+    "label": "40",
+    "position": 5
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 102,
+  "fields": {
+    "product": 29,
+    "label": "40",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 103,
+  "fields": {
+    "product": 29,
+    "label": "41",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 104,
+  "fields": {
+    "product": 29,
+    "label": "42",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 105,
+  "fields": {
+    "product": 29,
+    "label": "43",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 106,
+  "fields": {
+    "product": 29,
+    "label": "44",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 107,
+  "fields": {
+    "product": 29,
+    "label": "45",
+    "position": 5
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 108,
+  "fields": {
+    "product": 33,
+    "label": "35",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 109,
+  "fields": {
+    "product": 33,
+    "label": "36",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 110,
+  "fields": {
+    "product": 33,
+    "label": "37",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 111,
+  "fields": {
+    "product": 33,
+    "label": "38",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 112,
+  "fields": {
+    "product": 33,
+    "label": "39",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 113,
+  "fields": {
+    "product": 33,
+    "label": "40",
+    "position": 5
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 114,
+  "fields": {
+    "product": 82,
+    "label": "35",
+    "position": 0
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 115,
+  "fields": {
+    "product": 82,
+    "label": "36",
+    "position": 1
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 116,
+  "fields": {
+    "product": 82,
+    "label": "37",
+    "position": 2
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 117,
+  "fields": {
+    "product": 82,
+    "label": "38",
+    "position": 3
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 118,
+  "fields": {
+    "product": 82,
+    "label": "39",
+    "position": 4
+  }
+},
+{
+  "model": "shop.productsize",
+  "pk": 119,
+  "fields": {
+    "product": 82,
+    "label": "40",
+    "position": 5
+  }
+},
+{
+  "model": "shop.city",
+  "pk": 1,
+  "fields": {
+    "name_en": "Almaty",
+    "name_ru": "Алматы",
+    "name_kk": "Алматы",
+    "delivery_days_min": 1,
+    "delivery_days_max": 2,
+    "sort_order": 0,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.city",
+  "pk": 2,
+  "fields": {
+    "name_en": "Astana",
+    "name_ru": "Астана",
+    "name_kk": "Астана",
+    "delivery_days_min": 2,
+    "delivery_days_max": 3,
+    "sort_order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.city",
+  "pk": 3,
+  "fields": {
+    "name_en": "Shymkent",
+    "name_ru": "Шымкент",
+    "name_kk": "Шымкент",
+    "delivery_days_min": 2,
+    "delivery_days_max": 4,
+    "sort_order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.city",
+  "pk": 4,
+  "fields": {
+    "name_en": "Karaganda",
+    "name_ru": "Караганда",
+    "name_kk": "Қарағанды",
+    "delivery_days_min": 2,
+    "delivery_days_max": 4,
+    "sort_order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.city",
+  "pk": 5,
+  "fields": {
+    "name_en": "Aktobe",
+    "name_ru": "Актобе",
+    "name_kk": "Ақтөбе",
+    "delivery_days_min": 3,
+    "delivery_days_max": 5,
+    "sort_order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.city",
+  "pk": 6,
+  "fields": {
+    "name_en": "Taraz",
+    "name_ru": "Тараз",
+    "name_kk": "Тараз",
+    "delivery_days_min": 2,
+    "delivery_days_max": 4,
+    "sort_order": 5,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.city",
+  "pk": 7,
+  "fields": {
+    "name_en": "Pavlodar",
+    "name_ru": "Павлодар",
+    "name_kk": "Павлодар",
+    "delivery_days_min": 3,
+    "delivery_days_max": 5,
+    "sort_order": 6,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.city",
+  "pk": 8,
+  "fields": {
+    "name_en": "Oskemen",
+    "name_ru": "Усть-Каменогорск",
+    "name_kk": "Өскемен",
+    "delivery_days_min": 3,
+    "delivery_days_max": 5,
+    "sort_order": 7,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.city",
+  "pk": 9,
+  "fields": {
+    "name_en": "Semey",
+    "name_ru": "Семей",
+    "name_kk": "Семей",
+    "delivery_days_min": 3,
+    "delivery_days_max": 5,
+    "sort_order": 8,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.city",
+  "pk": 10,
+  "fields": {
+    "name_en": "Atyrau",
+    "name_ru": "Атырау",
+    "name_kk": "Атырау",
+    "delivery_days_min": 3,
+    "delivery_days_max": 6,
+    "sort_order": 9,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.city",
+  "pk": 11,
+  "fields": {
+    "name_en": "Kostanay",
+    "name_ru": "Костанай",
+    "name_kk": "Қостанай",
+    "delivery_days_min": 3,
+    "delivery_days_max": 5,
+    "sort_order": 10,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.city",
+  "pk": 12,
+  "fields": {
+    "name_en": "Kyzylorda",
+    "name_ru": "Кызылорда",
+    "name_kk": "Қызылорда",
+    "delivery_days_min": 3,
+    "delivery_days_max": 5,
+    "sort_order": 11,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.city",
+  "pk": 13,
+  "fields": {
+    "name_en": "Oral",
+    "name_ru": "Уральск",
+    "name_kk": "Орал",
+    "delivery_days_min": 4,
+    "delivery_days_max": 6,
+    "sort_order": 12,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.city",
+  "pk": 14,
+  "fields": {
+    "name_en": "Petropavl",
+    "name_ru": "Петропавловск",
+    "name_kk": "Петропавл",
+    "delivery_days_min": 3,
+    "delivery_days_max": 5,
+    "sort_order": 13,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.city",
+  "pk": 15,
+  "fields": {
+    "name_en": "Aktau",
+    "name_ru": "Актау",
+    "name_kk": "Ақтау",
+    "delivery_days_min": 4,
+    "delivery_days_max": 6,
+    "sort_order": 14,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.city",
+  "pk": 16,
+  "fields": {
+    "name_en": "Turkistan",
+    "name_ru": "Туркестан",
+    "name_kk": "Түркістан",
+    "delivery_days_min": 2,
+    "delivery_days_max": 4,
+    "sort_order": 15,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.city",
+  "pk": 17,
+  "fields": {
+    "name_en": "Taldykorgan",
+    "name_ru": "Талдыкорган",
+    "name_kk": "Талдықорған",
+    "delivery_days_min": 1,
+    "delivery_days_max": 3,
+    "sort_order": 16,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.city",
+  "pk": 18,
+  "fields": {
+    "name_en": "Kokshetau",
+    "name_ru": "Кокшетау",
+    "name_kk": "Көкшетау",
+    "delivery_days_min": 3,
+    "delivery_days_max": 5,
+    "sort_order": 17,
+    "is_active": true
+  }
+}
+]
