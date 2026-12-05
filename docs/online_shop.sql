@@ -6,6 +6,12 @@
 --
 
 --
+-- Name: pg_trgm; Type: EXTENSION; Schema: -; Owner: -
+--
+
+CREATE EXTENSION IF NOT EXISTS pg_trgm WITH SCHEMA public;
+
+--
 -- Name: addresses; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1850,6 +1856,12 @@ CREATE INDEX orders_user_id_7e2523fb ON public.orders USING btree (user_id);
 CREATE INDEX payments_saved_card_id_8ef5ab54 ON public.payments USING btree (saved_card_id);
 
 --
+-- Name: product_brand_trgm_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX product_brand_trgm_idx ON public.products USING gin (upper((brand)::text) public.gin_trgm_ops);
+
+--
 -- Name: product_category_active_idx; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1862,10 +1874,34 @@ CREATE INDEX product_category_active_idx ON public.products USING btree (categor
 CREATE INDEX product_images_product_id_28ebf5f0 ON public.product_images USING btree (product_id);
 
 --
+-- Name: product_name_en_trgm_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX product_name_en_trgm_idx ON public.products USING gin (upper((name_en)::text) public.gin_trgm_ops);
+
+--
+-- Name: product_name_kk_trgm_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX product_name_kk_trgm_idx ON public.products USING gin (upper((name_kk)::text) public.gin_trgm_ops);
+
+--
+-- Name: product_name_ru_trgm_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX product_name_ru_trgm_idx ON public.products USING gin (upper((name_ru)::text) public.gin_trgm_ops);
+
+--
 -- Name: product_sizes_product_id_2be7dd32; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX product_sizes_product_id_2be7dd32 ON public.product_sizes USING btree (product_id);
+
+--
+-- Name: product_sku_trgm_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX product_sku_trgm_idx ON public.products USING gin (upper((sku)::text) public.gin_trgm_ops);
 
 --
 -- Name: products_category_id_a7a3a156; Type: INDEX; Schema: public; Owner: -
@@ -2400,4 +2436,3 @@ ALTER TABLE ONLY public.users_user_permissions
 --
 -- PostgreSQL database dump complete
 --
-
