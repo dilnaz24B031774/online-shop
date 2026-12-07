@@ -45,7 +45,13 @@ SECRET_KEY = os.environ.get("SECRET_KEY", "")
 if not SECRET_KEY:
     if not DEBUG:
         raise ImproperlyConfigured("SECRET_KEY is not set: add SECRET_KEY=... to .env on the server.")
-    SECRET_KEY = "local-development-key-not-secret"
+    # Laptop without SECRET_KEY in .env: a random key is made once and kept in src/.dev_secret_key
+    # (ignored by git), so no key is ever written in the code.
+    _key_file = BASE_DIR / ".dev_secret_key"
+    if not _key_file.exists():
+        import secrets
+        _key_file.write_text(secrets.token_urlsafe(50), encoding="utf-8")
+    SECRET_KEY = _key_file.read_text(encoding="utf-8").strip()
 
 # DEBUG: any host, so a phone in the same Wi-Fi can open http://<laptop-ip>:8000 (QR payment from a phone)
 ALLOWED_HOSTS = ["*"] if DEBUG else os.environ.get("ALLOWED_HOSTS", "localhost").split(",")

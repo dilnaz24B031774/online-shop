@@ -3,8 +3,7 @@
 The API searches with icontains ("phone" anywhere in the name), which PostgreSQL turns into
 UPPER(name) LIKE '%PHONE%'. A normal B-tree index cannot help with a leading %, so every search read
 the whole products table. GIN trigram indexes (pg_trgm) on the same UPPER(...) expressions let
-PostgreSQL find the rows through the index. Measured with `manage.py db_explain` on 100 000 products:
-see docs/05_indexes.md.
+PostgreSQL find the rows through the index. Check it with `manage.py db_explain.
 
 Only for PostgreSQL. If the extension cannot be created (no rights), the migration skips the indexes
 and search still works, just without them.
