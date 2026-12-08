@@ -13,6 +13,7 @@ dist/
 .DS_Store
 .idea/
 .env
+.dev_secret_key
 
 # Database backups (may contain personal data)
 backups/
