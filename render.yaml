@@ -1,0 +1,29 @@
+# Render Blueprint: one free web service (Django + the built Angular site) and one free PostgreSQL.
+# Render -> New -> Blueprint -> pick this repository.
+databases:
+  - name: saudago-db
+    plan: free
+    databaseName: saudago
+    user: saudago
+
+services:
+  - type: web
+    name: saudago
+    runtime: python
+    plan: free
+    rootDir: src
+    buildCommand: bash build.sh
+    startCommand: gunicorn config.wsgi:application
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: saudago-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "0"
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: NODE_VERSION
+        value: "20.18.0"

@@ -54,5 +54,22 @@ urlpatterns = [
     path("api/", include("shop.urls")),
 ]
 
-if settings.DEBUG:      # photos from reviews (in production a web server gives them)
+if settings.DEBUG:      # photos from reviews
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+else:
+    # Server: review photos, and every page of the Angular site (/catalog, /product/5 ...) gets index.html,
+    # so a link opened directly or a page reload works. /api, /admin, /staff, /static stay Django's.
+    from django.http import FileResponse, Http404
+    from django.urls import re_path
+    from django.views.static import serve
+
+    def angular_index(request):
+        index = settings.FRONTEND_DIST / "index.html"
+        if not index.exists():
+            raise Http404("The Angular site is not built (npm run build).")
+        return FileResponse(open(index, "rb"), content_type="text/html")
+
+    urlpatterns += [
+        re_path(r"^media/(?P<path>.*)$", serve, {"document_root": settings.MEDIA_ROOT}),
+        re_path(r"^(?!api/|admin/|staff/|static/|media/).*$", angular_index),
+    ]

@@ -54,7 +54,20 @@ if not SECRET_KEY:
     SECRET_KEY = _key_file.read_text(encoding="utf-8").strip()
 
 # DEBUG: any host, so a phone in the same Wi-Fi can open http://<laptop-ip>:8000 (QR payment from a phone)
-ALLOWED_HOSTS = ["*"] if DEBUG else os.environ.get("ALLOWED_HOSTS", "localhost").split(",")
+ALLOWED_HOSTS = ["*"] if DEBUG else [h.strip() for h in os.environ.get("ALLOWED_HOSTS", "localhost").split(",") if h.strip()]
+
+# Hosting (Render): the site's own address is given by the host in RENDER_EXTERNAL_HOSTNAME / RENDER_EXTERNAL_URL
+RENDER_HOST = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "")
+if RENDER_HOST and RENDER_HOST not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(RENDER_HOST)
+SITE_URL = os.environ.get("RENDER_EXTERNAL_URL", "")      # e.g. https://saudago.onrender.com
+CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",") if o] + (
+    [SITE_URL] if SITE_URL else [])
+if not DEBUG:
+    # the host ends HTTPS and forwards the request; this header tells Django it was https
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
 
 
 # Application definition
@@ -74,6 +87,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",      # static files and the Angular build on the server
     "django.contrib.sessions.middleware.SessionMiddleware",
     "shop.middleware.StaffLanguageMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -108,7 +122,22 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 # PostgreSQL settings come from .env (copy .env.example to .env).
 # SQLite is used ONLY when USE_SQLITE=1 is written on purpose, never silently.
-if os.environ.get("POSTGRES_DB"):
+if os.environ.get("DATABASE_URL"):
+    # Hosting gives one address: postgresql://user:password@host:port/name
+    from urllib.parse import unquote, urlparse
+    _db = urlparse(os.environ["DATABASE_URL"])
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": _db.path.lstrip("/"),
+            "USER": unquote(_db.username or ""),
+            "PASSWORD": unquote(_db.password or ""),
+            "HOST": _db.hostname or "",
+            "PORT": str(_db.port or 5432),
+            "CONN_MAX_AGE": 60,
+        }
+    }
+elif os.environ.get("POSTGRES_DB"):
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
@@ -172,6 +201,13 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 
 STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"          # collectstatic puts admin/staff CSS here (server only)
+
+# The built Angular site (npm run build). On the server Django gives it at "/" through WhiteNoise.
+FRONTEND_DIST = BASE_DIR / "frontend" / "dist" / "frontend" / "browser"
+if FRONTEND_DIST.exists():
+    WHITENOISE_ROOT = FRONTEND_DIST
+    WHITENOISE_INDEX_FILE = True
 
 # Default primary key field type
 
@@ -205,7 +241,8 @@ CORS_EXPOSE_HEADERS = ["Retry-After"]
 
 # SMTP settings can be supplied in .env or exported before starting Django.
 # Without EMAIL_HOST, the console backend only prints local recovery emails.
-FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:4200")
+FRONTEND_URL = os.environ.get("FRONTEND_URL", SITE_URL or "http://localhost:4200")
+PUBLIC_FRONTEND_URL = os.environ.get("PUBLIC_FRONTEND_URL", SITE_URL)
 EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
 EMAIL_BACKEND = os.environ.get("EMAIL_BACKEND", (
     "django.core.mail.backends.smtp.EmailBackend" if EMAIL_HOST
