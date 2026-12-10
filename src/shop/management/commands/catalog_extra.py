@@ -75,8 +75,11 @@ NEW_PRODUCTS = [
     ('PH-STICK', 'Phone accessories', 'Selfie Stick Monopod', 'Селфи-палка', 'Селфи-таяқ', '12.99', 60, 'SnapTech', ['https://cdn.dummyjson.com/product-images/mobile-accessories/selfie-stick-monopod/1.webp'], 'The Selfie Stick Monopod is a extendable and foldable device for capturing the perfect selfie or group photo. Compatible with smartphones and cameras.', 'Раздвижная и складная палка для селфи и групповых фото.', 'Селфи мен топтық фотоға арналған ұзарып, жиналатын таяқ.'),
 ]
 
-# books: real editions, covers from Open Library (https://openlibrary.org, Covers API)
-OL = "https://covers.openlibrary.org/b/id/{}-L.jpg"
+# books: real editions (data checked in Open Library)
+BOOK_COVERS = {      # cover photos inside the website (frontend/public/catalog)
+    "BK-1984": "/catalog/bk-1984.jpg", "BK-CRIME": "/catalog/bk-crime.jpg", "BK-ALCHM": "/catalog/bk-alchm.jpg",
+    "BK-PRINC": "/catalog/bk-princ.jpg", "BK-MOCKB": "/catalog/bk-mockb.jpg",
+}
 
 
 def _book(annotation, author, publisher, year, pages, isbn, labels):
@@ -165,55 +168,97 @@ BOOKS = [
 ]
 
 NEW_PRODUCTS += [
-    (sku, "Books", en, ru, kk, price, stock, author, [OL.format(cover)],
+    (sku, "Books", en, ru, kk, price, stock, author, [BOOK_COVERS[sku]],
      _book(text[0], author, publisher, year, pages, isbn, EN),
      _book(text[1], author, publisher, year, pages, isbn, RU),
      _book(text[2], author, publisher, year, pages, isbn, KK))
     for sku, en, ru, kk, price, stock, author, cover, publisher, year, pages, isbn, text in BOOKS
 ]
 
-# stationery: own pictures inside the website (frontend/public/catalog)
+# stationery: photos inside the website (frontend/public/catalog); descriptions in the style of an online
+# bookshop: a short text, then the characteristics, one per line.
+def _spec(text, rows):
+    return text + "\n\n" + "\n".join(f"{k}: {v}" for k, v in rows)
+
+
 NEW_PRODUCTS += [
-    ("ST-HIGHL", "Stationery", "Highlighter Set (6 colours)", "Набор текстовыделителей (6 цветов)",
-     "Мәтін бөлгіштер жиынтығы (6 түс)", "4.50", 120, "", ["/catalog/st-highl.jpg"],
-     "Six bright highlighters: yellow, orange, pink, green, blue and purple. Chisel tip for thin and wide lines, "
-     "water-based ink that does not show through ordinary paper.",
-     "Шесть ярких маркеров: жёлтый, оранжевый, розовый, зелёный, синий и фиолетовый. Скошенный наконечник "
-     "для тонких и широких линий, чернила на водной основе не просвечивают через обычную бумагу.",
-     "Алты жарқын маркер: сары, қызғылт сары, қызғылт, жасыл, көк және күлгін. Жіңішке және жалпақ сызықтарға "
-     "арналған қиғаш ұшы, су негізіндегі сия қарапайым қағаздан өтпейді."),
-    ("ST-STICK", "Stationery", "Sticky Notes 76×76 mm (3 pads)", "Стикеры 76×76 мм (3 блока)",
-     "Жапсырма қағаздар 76×76 мм (3 блок)", "3.20", 150, "", ["/catalog/st-sticky.jpg"],
-     "Three pads of 100 sheets in yellow, pink and blue. The sheets stick to paper, monitors and walls "
-     "and come off without marks.",
-     "Три блока по 100 листов: жёлтый, розовый и голубой. Листочки клеятся к бумаге, монитору и стене "
-     "и снимаются без следов.",
-     "Әрқайсысы 100 парақтан тұратын үш блок: сары, қызғылт және көгілдір. Парақтар қағазға, мониторға және "
-     "қабырғаға жабысады, ешқандай із қалдырмай алынады."),
+    ("ST-HIGHL", "Stationery", "STABILO BOSS ORIGINAL Highlighters, 6 colours",
+     "Текстовыделители STABILO BOSS ORIGINAL, 6 цветов", "STABILO BOSS ORIGINAL мәтін бөлгіштері, 6 түс",
+     "4.50", 120, "STABILO", ["/catalog/st-highl.jpg"],
+     _spec("The classic highlighter in a wallet of 6 colours. The chisel tip draws a wide 5 mm line to highlight "
+           "text and a thin 2 mm line to underline it; the text under the colour stays easy to read. "
+           "The cap can stay off for up to 4 hours without the tip drying out.",
+           [("Brand", "STABILO"), ("Series", "BOSS ORIGINAL"), ("Article", "70/6"),
+            ("Colours", "yellow, blue, green, red, orange, pink"), ("Line width", "2 mm and 5 mm"),
+            ("Tip", "chisel"), ("Refillable", "yes"), ("In the pack", "6 highlighters")]),
+     _spec("Классический текстовыделитель в наборе из 6 цветов. Скошенный наконечник даёт широкую линию 5 мм, "
+           "чтобы выделять текст, и тонкую 2 мм, чтобы подчёркивать; текст под цветом хорошо читается. "
+           "Без колпачка не высыхает до 4 часов.",
+           [("Бренд", "STABILO"), ("Серия", "BOSS ORIGINAL"), ("Артикул", "70/6"),
+            ("Цвета", "жёлтый, синий, зелёный, красный, оранжевый, розовый"), ("Толщина линии", "2 мм и 5 мм"),
+            ("Наконечник", "скошенный"), ("Перезаправляемый", "да"), ("В наборе", "6 маркеров")]),
+     _spec("6 түстен тұратын жиынтықтағы классикалық мәтін бөлгіш. Қиғаш ұшы мәтінді белгілеу үшін 5 мм жалпақ "
+           "сызық, асты сызу үшін 2 мм жіңішке сызық береді; түс астындағы мәтін оңай оқылады. "
+           "Қалпақшасыз 4 сағатқа дейін кеппейді.",
+           [("Бренд", "STABILO"), ("Сериясы", "BOSS ORIGINAL"), ("Артикулы", "70/6"),
+            ("Түстері", "сары, көк, жасыл, қызыл, қызғылт сары, қызғылт"), ("Сызық қалыңдығы", "2 мм және 5 мм"),
+            ("Ұшы", "қиғаш"), ("Қайта толтырылады", "иә"), ("Жиынтықта", "6 маркер")])),
+    ("ST-STICK", "Stationery", "Post-it Notes 654, 76×76 mm (3 pads)", "Стикеры Post-it 654, 76×76 мм (3 блока)",
+     "Post-it 654 жапсырма қағаздары, 76×76 мм (3 блок)", "3.20", 150, "Post-it", ["/catalog/st-sticky.jpg"],
+     _spec("The original Canary Yellow notes for reminders, plans, bookmarks and labels. The notes stick "
+           "securely and come off cleanly: the adhesive is made for paper.",
+           [("Brand", "Post-it (3M)"), ("Model", "654"), ("Colour", "Canary Yellow"), ("Size", "76 × 76 mm"),
+            ("Sheets", "100 per pad"), ("In the pack", "3 pads")]),
+     _spec("Классические жёлтые стикеры Canary Yellow для напоминаний, планов, закладок и подписей. "
+           "Надёжно держатся и снимаются без следов: клей рассчитан на бумагу.",
+           [("Бренд", "Post-it (3M)"), ("Модель", "654"), ("Цвет", "Canary Yellow (жёлтый)"),
+            ("Размер", "76 × 76 мм"), ("Листов", "100 в блоке"), ("В наборе", "3 блока")]),
+     _spec("Еске салғыштарға, жоспарларға, бетбелгілер мен жазуларға арналған классикалық сары Canary Yellow "
+           "жапсырмалары. Берік жабысады және із қалдырмай алынады: желімі қағазға арналған.",
+           [("Бренд", "Post-it (3M)"), ("Үлгісі", "654"), ("Түсі", "Canary Yellow (сары)"),
+            ("Өлшемі", "76 × 76 мм"), ("Парақтар", "блокта 100"), ("Жиынтықта", "3 блок")])),
     ("ST-PLANR", "Stationery", "Planner A5 2027", "Ежедневник A5 на 2027 год", "2027 жылға арналған A5 күнделік",
      "8.90", 60, "", ["/catalog/st-planner.jpg"],
-     "Dated planner for 2027: one day per page, monthly overviews and a page for notes. Hard cover, "
-     "ribbon bookmark and an elastic band.",
-     "Датированный ежедневник на 2027 год: один день на странице, обзор каждого месяца и страницы для "
-     "заметок. Твёрдая обложка, ляссе и резинка.",
-     "2027 жылға арналған күні көрсетілген күнделік: бір бетте бір күн, әр айға шолу және жазбаларға арналған "
-     "беттер. Қатты мұқаба, бетбелгі таспа және резеңке."),
+     _spec("A dated planner for the whole year 2027: one day per page, a monthly overview before each month "
+           "and pages for notes at the end.",
+           [("Format", "A5 (148 × 210 mm)"), ("Year", "2027, dated"), ("Layout", "one day per page"),
+            ("Cover", "hard"), ("Extras", "ribbon bookmark, elastic band")]),
+     _spec("Датированный ежедневник на весь 2027 год: один день на странице, обзор месяца перед каждым месяцем "
+           "и страницы для заметок в конце.",
+           [("Формат", "A5 (148 × 210 мм)"), ("Год", "2027, датированный"), ("Разворот", "один день на странице"),
+            ("Обложка", "твёрдая"), ("Дополнительно", "ляссе, резинка")]),
+     _spec("2027 жылдың барлығына арналған күні көрсетілген күнделік: бір бетте бір күн, әр ай алдында айға шолу "
+           "және соңында жазбаларға арналған беттер.",
+           [("Пішімі", "A5 (148 × 210 мм)"), ("Жылы", "2027, күні көрсетілген"), ("Беті", "бір бетте бір күн"),
+            ("Мұқабасы", "қатты"), ("Қосымша", "бетбелгі таспа, резеңке")])),
     ("ST-PCASE", "Stationery", "Zip Pencil Case", "Пенал на молнии", "Сырғыма ілгекті пенал", "6.40", 70, "",
      ["/catalog/st-pencase.jpg"],
-     "Roomy soft pencil case with one zip compartment: holds about 30 pens and pencils, a ruler up to "
-     "20 cm and an eraser. Water-repellent fabric.",
-     "Вместительный мягкий пенал с одним отделением на молнии: помещается около 30 ручек и карандашей, "
-     "линейка до 20 см и ластик. Водоотталкивающая ткань.",
-     "Бір бөлімі бар сыйымды жұмсақ пенал: шамамен 30 қалам мен қарындаш, 20 см-ге дейінгі сызғыш және "
-     "өшіргіш сыяды. Су өткізбейтін мата."),
-    ("ST-COLOR", "Stationery", "Coloured Pencils (12)", "Цветные карандаши (12)", "Түрлі түсті қарындаштар (12)",
-     "5.60", 90, "", ["/catalog/st-pencil.jpg"],
-     "Twelve coloured pencils with soft, bright leads and an eraser on the end. Already sharpened, "
-     "for drawing at school and at home.",
-     "Двенадцать цветных карандашей с мягким ярким грифелем и ластиком на конце. Уже заточены, "
-     "для рисования в школе и дома.",
-     "Ұшында өшіргіші бар, жұмсақ әрі жарқын графитті он екі түрлі түсті қарындаш. Ұшталған күйде, "
-     "мектепте және үйде сурет салуға арналған."),
+     _spec("A soft pencil case with one roomy zip compartment for pens, pencils, a ruler and an eraser.",
+           [("Type", "soft, one compartment"), ("Closure", "zip"), ("Holds", "about 30 pens and pencils"),
+            ("Ruler", "up to 20 cm"), ("Material", "water-repellent fabric")]),
+     _spec("Мягкий пенал с одним вместительным отделением на молнии для ручек, карандашей, линейки и ластика.",
+           [("Тип", "мягкий, одно отделение"), ("Застёжка", "молния"), ("Вмещает", "около 30 ручек и карандашей"),
+            ("Линейка", "до 20 см"), ("Материал", "водоотталкивающая ткань")]),
+     _spec("Қалам, қарындаш, сызғыш және өшіргішке арналған бір сыйымды бөлімі бар жұмсақ пенал.",
+           [("Түрі", "жұмсақ, бір бөлім"), ("Ілгегі", "сырғыма ілгек"), ("Сыйымдылығы", "шамамен 30 қалам мен қарындаш"),
+            ("Сызғыш", "20 см-ге дейін"), ("Материалы", "су өткізбейтін мата")])),
+    ("ST-COLOR", "Stationery", "Faber-Castell Classic Colour Pencils (12)", "Цветные карандаши Faber-Castell Classic Colour (12)",
+     "Faber-Castell Classic Colour түрлі түсті қарындаштары (12)", "5.60", 90, "Faber-Castell", ["/catalog/st-pencil.jpg"],
+     _spec("Hexagonal colour pencils with brilliant colours for school and drawing at home. A special bonding "
+           "process (SV) makes the leads very break-resistant.",
+           [("Brand", "Faber-Castell"), ("Series", "Classic Colour"), ("Article", "111212"),
+            ("Pencils", "12 colours"), ("Shape", "hexagonal"), ("Wood", "from certified sustainable forestry"),
+            ("Pack", "cardboard wallet")]),
+     _spec("Шестигранные цветные карандаши с яркими цветами для школы и рисования дома. Специальная технология "
+           "склейки (SV) делает грифели очень устойчивыми к поломке.",
+           [("Бренд", "Faber-Castell"), ("Серия", "Classic Colour"), ("Артикул", "111212"),
+            ("Карандаши", "12 цветов"), ("Форма", "шестигранная"), ("Древесина", "из сертифицированных лесов"),
+            ("Упаковка", "картонная коробка")]),
+     _spec("Мектепке және үйде сурет салуға арналған жарқын түсті алты қырлы қарындаштар. Арнайы желімдеу "
+           "технологиясы (SV) графитті сынуға өте төзімді етеді.",
+           [("Бренд", "Faber-Castell"), ("Сериясы", "Classic Colour"), ("Артикулы", "111212"),
+            ("Қарындаштар", "12 түс"), ("Пішіні", "алты қырлы"), ("Ағашы", "сертификатталған ормандардан"),
+            ("Қаптамасы", "картон қорап")])),
 ]
 
 # more photos for products that are already in the shop (first photo = main photo)
@@ -262,7 +307,6 @@ GALLERIES = {
 LOCAL_PHOTOS = {
     "ST-NOTE-A5": "/catalog/st-note-a5.jpg",
     "ST-PEN-10": "/catalog/st-pen-10.jpg",
-    "BK-DB-SYS": "/catalog/bk-db-sys.jpg",
     "EL-MOUSE-01": "/catalog/el-mouse-01.jpg",
     "HM-BOTTLE": "/catalog/hm-bottle.jpg",
 }

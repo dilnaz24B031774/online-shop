@@ -48,7 +48,6 @@ PRODUCTS = [
     ("ST-PEN-10",   "Stationery",  "Pen Set (10)",    "Набор ручек (10)",    "Қалам жиынтығы (10)",     "5.00",  80),
     ("HM-BOTTLE",   "Home",        "Water Bottle",    "Бутылка для воды",    "Су бөтелкесі",            "8.00",  45),
     ("HM-LAMP-01",  "Home",        "Desk Lamp",       "Настольная лампа",    "Үстел шамы",             "20.00",   8),
-    ("BK-DB-SYS",   "Books",       "Database Systems", "Системы баз данных", "Деректер қоры жүйелері", "30.00",  15),
 ]
 
 # (customer, days ago, status, method, [(sku, qty), ...])
@@ -57,7 +56,7 @@ ORDERS = [
     ("dana",    15, "delivered", "cash_on_delivery", [("EL-CABLE-01", 37), ("HM-BOTTLE", 21)]),
     ("aigerim",  9, "cancelled", "card",             [("EL-MOUSE-01", 5)]),
     ("timur",    5, "shipped",   "bank_transfer",    [("EL-MOUSE-01", 22), ("ST-NOTE-A5", 30)]),
-    ("dana",     1, "paid",      "card",             [("BK-DB-SYS", 2), ("ST-PEN-10", 4)]),
+    ("dana",     1, "paid",      "card",             [("HM-BOTTLE", 2), ("ST-PEN-10", 4)]),
     # orders for the mock catalogue with photos
     ("aigerim", 18, "delivered", "card",             [("EL-AIRPD", 30), ("SH-AJ1", 20), ("AC-CLSSG", 15)]),
     ("dana",    12, "delivered", "card",             [("EL-AIRPD", 30), ("FA-SUMDR", 25), ("AC-CLSSG", 20)]),
